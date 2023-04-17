@@ -1,0 +1,1 @@
+import"../../_astro/app.a1e0bf58.js";const t=()=>{document.querySelectorAll("pre code:not(.hljs)").forEach(e=>{hljs.highlightElement(e)})};document.addEventListener("DOMContentLoaded",()=>{t(),window.barba&&window.barba.hooks.after(e=>{t()})},!1);
