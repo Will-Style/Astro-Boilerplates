@@ -1,0 +1,12 @@
+@use 'destyle.css/destyle.min.css';
+
+@use './foundation/*';
+
+@use './Boilerplate/component/*';
+@use './Boilerplate/utility/*';
+@use './Boilerplate/form/*';
+
+@use './global/default';
+@use './component/*';
+@use './layout/*';
+@use './project/*';

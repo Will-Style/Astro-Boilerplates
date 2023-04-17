@@ -1,0 +1,255 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Pagination">
+<h1 class="t-page__title">Pagination</h1>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Config</h3>
+    <p><span class="em">src/assets/scss/global/config.scss</span>ファイルでページネーションを使用するかどうかを設定可能です。</p>
+<pre class="code">
+<code class="SCSS">// src/scss/global/config.scss
+$enable-pagination:true;</code></pre>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Usage</h3>
+    <nav aria-label="Page navigation">
+        <ul class="c-pagination">
+            <li class="c-pagination__item"><span class="pages">1 / 4</span></li>
+            <li class="c-pagination__item"><a class="first" aria-label="First Page" href="#">« 先頭</a></li>
+            <li class="c-pagination__item"><a class="previouspostslink" rel="prev" href="#">«</a></li>
+            <li class="c-pagination__item"><a class="page larger" href="#">1</a></li>
+            <li class="c-pagination__item"><span class="current">2</span></li>
+            <li class="c-pagination__item"><a class="page larger" href="#">3</a></li>
+            <li class="c-pagination__item"><a class="page larger" href="#">4</a></li>
+            <li class="c-pagination__item"><span class="extend">...</span></li>
+            <li class="c-pagination__item"><a class="page larger" href="#">33</a></li>
+            <li class="c-pagination__item"><a class="page larger" href="#">333</a></li>
+            <li class="c-pagination__item"><a class="nextpostslink" rel="next" href="#">»</a></li>
+            <li class="c-pagination__item"><a class="last" aria-label="Last Page" href="#">最後 »</a></li>
+        </ul>
+    </nav>
+<pre class="code mt-20">
+<code class="html">&lt;nav aria-label=&quot;Page navigation&quot;&gt;
+    &lt;ul class=&quot;c-pagination&quot;&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;first&quot; aria-label=&quot;First Page&quot; href=&quot;#&quot;&gt;« 先頭&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;span class=&quot;pages&quot;&gt;1 / 4&lt;/span&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;previouspostslink&quot; rel=&quot;prev&quot; href=&quot;#&quot;&gt;«&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;page larger&quot; href=&quot;#&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;span class=&quot;current&quot;&gt;2&lt;/span&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;page larger&quot; href=&quot;#&quot;&gt;3&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;page larger&quot; href=&quot;#&quot;&gt;4&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;span class=&quot;extend&quot;&gt;...&lt;/span&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;page larger&quot; href=&quot;#&quot;&gt;33&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;page larger&quot; href=&quot;#&quot;&gt;333&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;nextpostslink&quot; rel=&quot;next&quot; href=&quot;#&quot;&gt;»&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;last&quot; aria-label=&quot;Last Page&quot; href=&quot;#&quot;&gt;最後 »&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+
+<p>
+    WP Pagenaviにスタイルを当てるためにはfunctions.phpに下記のコードを指定してください。
+</p>
+
+<pre class="code mt-20"><code class="PHP">add_filter( &#039;wp_pagenavi&#039;, function($html)&#123;
+    $html = trim(preg_replace(&#039;/&lt;\/?div([^&gt;]*)?&gt;/u&#039;, &#039;&#039;, $html));
+    $html = preg_replace(&#039;/(&lt;a[^&gt;]*&gt;[^&lt;]*&lt;\/a&gt;)/u&#039;, &#039;&lt;li&gt;$1&lt;/li&gt;&#039;, $html);
+    $html = preg_replace_callback(&#039;/&lt;span([^&gt;]*?)&gt;[^&lt;]*&lt;\/span&gt;/u&#039;, function($matches)&#123;
+        $current = &#039;&#039;;
+        if( false !== strpos($matches[1], &#039;current&#039;) )&#123;
+            $current = &#039;aria-current=&quot;page&quot;&#039;;
+        &#125;
+        return &quot;&lt;li class=\&quot;c-pagination__item\&quot;&#123;$current&#125;&gt;&#123;$matches[0]&#125;&lt;/li&gt;&quot;;
+    &#125;, $html);
+    
+    return &lt;&lt;&lt;HTML
+&lt;div aria-label=&quot;Page navigation&quot;&gt;
+    &lt;ul class=&quot;c-pagination&quot;&gt;&#123;$html&#125;&lt;/ul&gt;
+&lt;/div&gt;
+HTML;
+&#125;, 10, 2 );</code></pre>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Variables</h3>
+    
+    <p>
+        下記のように変数を上書きし、拡張させることも可能です。
+    </p>
+    
+    <pre class="code mt-20">
+<code class="SCSS">.c-pagination__ex&#123;
+    --pagination-justify-content:center;
+    --pagination-border-radius:30px;
+    --pagination-padding-top:6px;
+    --pagination-padding-bottom:5px;
+    --pagination-min-width:35px;
+    --pagination-font-size:calc(13 / 16 * 1rem);
+    --pagination-color:#fff;
+    --pagination-bg-color:#666;
+    --pagination-border-color:#666;
+    --pagination-current-bg-color:#000;
+    --pagination-current-border-color:#000;
+    --pagination-link-color:#fff;
+    --pagination-link-hover-bg-color:#000;
+    --pagination-link-hover-border-color:#000;
+&#125;
+</code></pre>
+
+<pre class="code mt-20">
+<code class="html">&lt;nav aria-label=&quot;Page navigation&quot;&gt;
+    &lt;ul class=&quot;c-pagination c-pagination__ex&quot;&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;span class=&quot;pages&quot;&gt;1 / 4&lt;/span&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;previouspostslink&quot; rel=&quot;prev&quot; href=&quot;#&quot;&gt;«&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;page larger&quot; href=&quot;#&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;span class=&quot;current&quot;&gt;2&lt;/span&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;page larger&quot; href=&quot;#&quot;&gt;3&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;page larger&quot; href=&quot;#&quot;&gt;4&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;span class=&quot;extend&quot;&gt;...&lt;/span&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;page larger&quot; href=&quot;#&quot;&gt;33&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;page larger&quot; href=&quot;#&quot;&gt;333&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-pagination__item&quot;&gt;&lt;a class=&quot;nextpostslink&quot; rel=&quot;next&quot; href=&quot;#&quot;&gt;»&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+
+<nav aria-label="Page navigation">
+    <ul class="c-pagination" style="
+        --pagination-justify-content:center;
+        --pagination-border-radius:30px;
+        --pagination-padding-top:6px;
+        --pagination-padding-bottom:5px;
+        --pagination-min-width:35px;
+        --pagination-font-size:calc(13 / 16 * 1rem);
+        --pagination-color:#fff;
+        --pagination-bg-color:#666;
+        --pagination-border-color:#666;
+        --pagination-current-bg-color:#000;
+        --pagination-current-border-color:#000;
+        --pagination-link-color:#fff;
+        --pagination-link-hover-bg-color:#000;
+        --pagination-link-hover-border-color:#000;
+    ">
+        <li class="c-pagination__item"><span class="pages">1 / 4</span></li>
+        <li class="c-pagination__item"><a class="first" aria-label="First Page" href="#">« 先頭</a></li>
+        <li class="c-pagination__item"><a class="previouspostslink" rel="prev" href="#">«</a></li>
+        <li class="c-pagination__item"><a class="page larger" href="#">1</a></li>
+        <li class="c-pagination__item"><span class="current">2</span></li>
+        <li class="c-pagination__item"><a class="page larger" href="#">3</a></li>
+        <li class="c-pagination__item"><a class="page larger" href="#">4</a></li>
+        <li class="c-pagination__item"><span class="extend">...</span></li>
+        <li class="c-pagination__item"><a class="page larger" href="#">33</a></li>
+        <li class="c-pagination__item"><a class="page larger" href="#">333</a></li>
+        <li class="c-pagination__item"><a class="nextpostslink" rel="next" href="#">»</a></li>
+        <li class="c-pagination__item"><a class="last" aria-label="Last Page" href="#">最後 »</a></li>
+    </ul>
+</nav>
+
+<pre class="code mt-20">
+    <code class="css">--pagination-justify-content:center;
+--pagination-border-radius:6px;
+--pagination-padding-top:6px;
+--pagination-padding-bottom:5px;
+--pagination-min-width:35px;
+--pagination-font-size:calc(13 / 16 * 1rem);
+--pagination-color:var(--color);
+--pagination-bg-color:transparent;
+--pagination-border-color:transparent;
+--pagination-link-color:var(--color);
+--pagination-link-hover-color:var(--color);
+--pagination-link-hover-bg-color:#f2f2f2;
+--pagination-link-hover-border-color:#f2f2f2;</code></pre>
+<nav aria-label="Page navigation">
+    <ul class="c-pagination" style="
+        --pagination-justify-content:center;
+        --pagination-border-radius:6px;
+        --pagination-padding-top:6px;
+        --pagination-padding-bottom:5px;
+        --pagination-min-width:35px;
+        --pagination-font-size:calc(13 / 16 * 1rem);
+        --pagination-color:var(--color);
+        --pagination-bg-color:transparent;
+        --pagination-border-color:transparent;
+        --pagination-link-color:var(--color);
+        --pagination-link-hover-color:var(--color);
+        --pagination-link-hover-bg-color:#f2f2f2;
+        --pagination-link-hover-border-color:#f2f2f2;
+    ">
+        <li class="c-pagination__item"><span class="pages">1 / 4</span></li>
+        <li class="c-pagination__item"><a class="first" aria-label="First Page" href="#">« 先頭</a></li>
+        <li class="c-pagination__item"><a class="previouspostslink" rel="prev" href="#">«</a></li>
+        <li class="c-pagination__item"><a class="page larger" href="#">1</a></li>
+        <li class="c-pagination__item"><span class="current">2</span></li>
+        <li class="c-pagination__item"><a class="page larger" href="#">3</a></li>
+        <li class="c-pagination__item"><a class="page larger" href="#">4</a></li>
+        <li class="c-pagination__item"><span class="extend">...</span></li>
+        <li class="c-pagination__item"><a class="page larger" href="#">33</a></li>
+        <li class="c-pagination__item"><a class="page larger" href="#">333</a></li>
+        <li class="c-pagination__item"><a class="nextpostslink" rel="next" href="#">»</a></li>
+        <li class="c-pagination__item"><a class="last" aria-label="Last Page" href="#">最後 »</a></li>
+    </ul>
+</nav>
+
+
+<p class="mt-20">
+    <span class="em">src/scss/global/root.scss</span>ファイルで細かなスタイリングが可能です。
+</p>
+<pre class="code mt-20">
+<code class="SCSS">/**
+*   Pagenantion
+*/
+--pagination-wrapper-margin:0;
+--pagination-wrapper-padding:1rem 0 0;
+
+--pagination-justify-content:flex-start;
+
+--pagination-gap:8px;
+
+--pagination-padding-top:2px;
+--pagination-padding-bottom:2px;
+--pagination-padding-x:10px;
+
+--pagination-border-color:#dfdfdf;
+--pagination-border-radius:3px;
+
+--pagination-min-width:34px;
+--pagination-font-size:1rem;
+
+--pagination-color:var(--color);
+--pagination-bg-color:var(--background-color);
+
+--pagination-link-color:var(--link-color);
+--pagination-link-hover-color:var(--background-color);
+--pagination-link-hover-bg-color:var(--link-color);
+--pagination-link-hover-border-color:var(--link-color);
+
+// 現在ページの設定
+--pagination-current-color:#fff;
+--pagination-current-border-color:var(--link-color);
+--pagination-current-bg-color:var(--link-color);
+
+// [...]マークの設定
+--pagination-omission-padding-x:0;
+--pagination-omission-padding-x:0;
+--pagination-omission-color:var(--color);
+--pagination-omission-border-color:transparent;
+--pagination-omission-bg:transparent;
+
+// 矢印アイコンのサイズ
+--pagination-arrow-size: calc(15 / 16 * 1rem);
+--pagination-first-last-size: calc(15 / 16 * 1rem);
+
+// 最初リンクの矢印
+--pagination-arrow-first: "\f100";
+
+// 前へリンクの矢印
+--pagination-arrow-prev: "\f104";
+
+// 次へリンクの矢印
+--pagination-arrow-next: "\f105";
+
+// 最後リンクの矢印
+--pagination-arrow-last: "\f101";</code></pre>
+</section>
+
+</Layout>

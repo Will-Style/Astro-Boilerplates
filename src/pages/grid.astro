@@ -1,0 +1,381 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Grid System">
+    <h1 class="t-page__title">Grid System</h1>
+    <h2 class="t-section__heading">Configuration</h2>
+    <p><span class="em">src/assets/scss/global/_config.scss</span>ファイルでGrid Systemを使用するかどうかを設定可能です。</p>
+    <pre class="code" data-file-path="src/assets/scss/global/_config.scss"><code class="SCSS">// Grid System Utility を使うかどうか
+$enable-grid: true;</code></pre>
+
+    <p><span class="em">src/assets/scss/global/_variables.scss</span>ファイルでグリッドのカラム数やグリッドのデフォルトのGapを設定可能です。</p>
+    <pre class="code" data-file-path="src/assets/scss/global/_variables.scss"><code class="SCSS">// グリッドのカラム数
+$grid-columns: 12;
+// グリッドの縦Gap
+$grid-rows-gap: 15px;
+// グリッドの横Gap
+$grid-columns-gap: 15px;
+</code></pre>
+
+    <section class="t-section">
+        <h2 class="t-section__heading">Cols</h2>
+          
+        <p class="mt-10">
+            <span class="em">.grid.cols-[number]</span>で子要素を横並びにできます。
+        </p>
+        <section>
+            <h3 class="t-section__title">2つ横並び</h3>
+            <pre class="code mt-10"><code>&lt;div class=&quot;grid cols-2&quot;&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <div class="grid cols-2 gap-20">
+                <div class="t-dummy">1</div>
+                <div class="t-dummy">2</div>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="t-section__title">5つ横並び</h3>
+            <pre class="code mt-10 language-html"><code>&lt;div class=&quot;grid cols-5&quot;&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+    &lt;div&gt;4&lt;/div&gt;
+    &lt;div&gt;5&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <div class="grid cols-5 gap-20">
+                <div class="t-dummy">1</div>
+                <div class="t-dummy">2</div>
+                <div class="t-dummy">3</div>
+                <div class="t-dummy">4</div>
+                <div class="t-dummy">5</div>
+            </div>
+        </section>
+
+
+        <section>
+            <h3 class="t-section__title">最大12カラム</h3>
+            <pre class="code mt-10 language-html"><code>&lt;div class=&quot;grid cols-12&quot;&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+    &lt;div&gt;4&lt;/div&gt;
+    &lt;div&gt;5&lt;/div&gt;
+    &lt;div&gt;6&lt;/div&gt;
+    &lt;div&gt;7&lt;/div&gt;
+    &lt;div&gt;8&lt;/div&gt;
+    &lt;div&gt;9&lt;/div&gt;
+    &lt;div&gt;10&lt;/div&gt;
+    &lt;div&gt;11&lt;/div&gt;
+    &lt;div&gt;12&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <div class="grid cols-12 mt-20">
+                <div class="t-dummy">1</div>
+                <div class="t-dummy">2</div>
+                <div class="t-dummy">3</div>
+                <div class="t-dummy">4</div>
+                <div class="t-dummy">5</div>
+                <div class="t-dummy">6</div>
+                <div class="t-dummy">7</div>
+                <div class="t-dummy">8</div>
+                <div class="t-dummy">9</div>
+                <div class="t-dummy">10</div>
+                <div class="t-dummy">11</div>
+                <div class="t-dummy">12</div>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="t-section__title">CSS変数対応</h3>
+            <p>style属性に直接変数を指定することでカラム数を変更することができます。<br>
+            <small class="t-note">※デフォルトでは.colsが12カラム分のclassしか存在しないことに注意してください。</small></p>
+            <pre class="code mt-10 language-html"><code>&lt;div class=&quot;grid cols-6&quot; style=&quot;--grid-columns:6&quot;&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+    &lt;div&gt;4&lt;/div&gt;
+    &lt;div&gt;5&lt;/div&gt;
+    &lt;div&gt;6&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <div class="grid cols-6 mt-20" style="--grid-columns:6">
+                <div class="t-dummy">1</div>
+                <div class="t-dummy">2</div>
+                <div class="t-dummy">3</div>
+                <div class="t-dummy">4</div>
+                <div class="t-dummy">5</div>
+                <div class="t-dummy">6</div>
+            </div>
+        </section>
+        
+        <section>
+            <h3 class="t-section__title">レスポンシブ対応</h3>
+                <p class="mt-10">
+                    <span class="em">.(xs|sm|md|lg|xl|2xl|3xl):cols-[number]</span>で対応したブレイクポイント以上で横並びにできます。
+                </p>
+                <pre class="code language-html"><code>&lt;!-- 768px以上で2つ、1280px以上で4つの横並び --&gt;
+&lt;div class=&quot;grid md:cols-2 xl:cols-4&quot;&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+    &lt;div&gt;4&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <div class="grid md:cols-2 xl:cols-4">
+            <div class="t-dummy">1</div>
+            <div class="t-dummy">2</div>
+            <div class="t-dummy">3</div>
+            <div class="t-dummy">4</div>
+        </div>
+        </section>
+    </section>
+    
+    <section class="t-section">
+        <h3 class="t-section__heading">Col / Row</h3>
+        <p class="mt-10">
+            従来のGrid System同様、子要素に12分割のいくつ分を使用するかを指定することでサイズを指定することができます。
+        </p>
+
+        <pre class="code language-html"><code>&lt;div class=&quot;grid&quot;&gt;
+    &lt;div class=&quot;col-2&quot;&gt;1&lt;/div&gt;
+    &lt;div class=&quot;col-4&quot;&gt;2&lt;/div&gt;
+    &lt;div class=&quot;col-6&quot;&gt;3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+        <div class="grid mt-20">
+            <div class="t-dummy col-2">1</div>
+            <div class="t-dummy col-4">2</div>
+            <div class="t-dummy col-6">3</div>
+        </div>
+
+        <pre class="code language-html mt-40"><code>&lt;!-- 1024px以上で 4/12 と 8/12 の横並び --&gt;
+&lt;div class=&quot;grid&quot;&gt;
+    &lt;div class=&quot;lg:col-4&quot;&gt;1&lt;/div&gt;
+    &lt;div class=&quot;lg:col-8&quot;&gt;
+        &lt;div class=&quot;grid&quot;&gt;
+            &lt;div class=&quot;col-4&quot;&gt;2&lt;/div&gt;
+            &lt;div class=&quot;col-8&quot;&gt;3&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+        <div class="grid mt-20">
+            <div class="t-dummy lg:col-4">1</div>
+            <div class="t-dummy lg:col-8">
+
+                <div class="grid">
+                    <div class="t-dummy col-4">2</div>
+                    <div class="t-dummy col-8">3</div>
+                </div>
+            </div>
+        </div>
+
+        <p class="mt-40">
+            縦をいくつ分使用するかを<span class="em">.row-[number]</span>で指定できます。
+        </p>
+        <pre class="code language-html"><code>&lt;div class=&quot;grid cols-2&quot;&gt;
+    &lt;div class=&quot;row-2&quot;&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <div class="grid cols-2 mt-20">
+            <div class="t-dummy row-2">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus dicta officiis tenetur ab nam, possimus praesentium provident et suscipit natus, molestiae magni tempore laborum culpa reiciendis eius esse sit tempora.Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus dicta officiis tenetur ab nam, possimus praesentium provident et suscipit natus, molestiae magni tempore laborum culpa reiciendis eius esse sit tempora.</div>
+            <div class="t-dummy">2</div>
+            <div class="t-dummy">3</div>
+        </div>
+
+        <h3 class="t-section__heading">Auto Rows</h3>
+        <p class="mt-10">
+            すべての高さを揃えたい場合は<span class="em">.auto-rows-1fr</span>を指定することで高さを揃えることができます。
+        </p>
+        <pre class="code language-html"><code>&lt;div class=&quot;grid cols-2 auto-rows-1fr&quot;&gt;
+    &lt;div class=&quot;row-2&quot;&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;Lorem, ipsum dolor...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <div class="grid cols-2 auto-rows-1fr mt-20">
+            <div class="t-dummy row-2">1</div>
+            <div class="t-dummy">2</div>
+            <div class="t-dummy">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus dicta officiis tenetur ab nam, possimus praesentium provident et suscipit natus, molestiae magni tempore laborum culpa reiciendis eius esse sit tempora.</div>
+        </div>
+
+        <p class="mt-40">
+            <span class="em">auto-rows</span>もレスポンシブに対応しています。<br>
+            <span class="em">.auto-rows-min</span>で行ごとの高さに揃います。
+        </p>
+        <pre class="code language-html"><code>&lt;!-- 全体では高さを揃え、768px〜1023.98pxで高さを揃えない --&gt;
+&lt;div class=&quot;grid md:cols-3 auto-rows-1fr md:auto-rows-min lg:auto-rows-1fr&quot;&gt;
+    &lt;div&gt;Lorem, ipsum dolor...&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+    &lt;div&gt;4&lt;/div&gt;
+    &lt;div&gt;5&lt;/div&gt;
+    &lt;div&gt;6&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <div class="grid md:cols-3 auto-rows-1fr md:auto-rows-min lg:auto-rows-1fr mt-20">
+            <div class="t-dummy">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus dicta officiis tenetur ab nam, possimus praesentium provident et suscipit natus, molestiae magni tempore laborum culpa reiciendis eius esse sit tempora.</div>
+            <div class="t-dummy">2</div>
+            <div class="t-dummy">3</div>
+            <div class="t-dummy">4</div>
+            <div class="t-dummy">5</div>
+            <div class="t-dummy">6</div>
+        </div>
+
+    </section>
+
+    <section class="t-section">
+        <h3 class="t-section__heading">Gap</h3>
+        <p>
+            .gap-[size]で各要素の隙間を設定できます。<br>
+            <small class="t-note">※こちらは一定の余白にしか対応していないので離れた要素を横並びにしたい場合はFlexboxのspace-betweenなど、個別のスタイルを使用してください。</small>
+        </p>
+        <pre class="code language-html"><code>&lt;div class=&quot;grid cols-3 gap-50&quot;&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <div class="grid cols-3 gap-50">
+            <div class="t-dummy">1</div>
+            <div class="t-dummy">2</div>
+            <div class="t-dummy">3</div>
+        </div>
+
+        <section>
+            <h3 class="t-section__title">Col Gap / Row Gap</h3>
+                <p class="mt-10">
+                    上下/左右を個別で取りたい場合は<span class="em">.gap-(x|y)-[size]</span>で指定可能です。
+                </p>
+                <pre class="code language-html"><code>&lt;div class=&quot;grid cols-3 gap-x-20 gap-y-0&quot;&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+    &lt;div&gt;4&lt;/div&gt;
+    &lt;div&gt;5&lt;/div&gt;
+    &lt;div&gt;6&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <div class="grid cols-3 gap-x-20 gap-y-0">
+                <div class="t-dummy">1</div>
+                <div class="t-dummy">2</div>
+                <div class="t-dummy">3</div>
+                <div class="t-dummy">4</div>
+                <div class="t-dummy">5</div>
+                <div class="t-dummy">6</div>
+            </div>
+        </section>
+
+        <section>
+            <h3 class="t-section__title">レスポンシブ対応</h3>
+                <p class="mt-10">
+                    <span class="em">.(xs|sm|md|lg|xl|2xl|3xl):gap-(x|y)-[number]</span>で対応したブレイクポイント以上での余白を指定できます。
+                </p>
+                <pre class="code language-html"><code>&lt;!-- 768px以上で左右の余白が30px、1400px以上で上下の余白が20px --&gt;
+&lt;div class=&quot;grid cols-3 gap-10 md:gap-x-30 2xl:gap-y-20&quot;&gt;
+    &lt;div&gt;1&lt;/div&gt;
+    &lt;div&gt;2&lt;/div&gt;
+    &lt;div&gt;3&lt;/div&gt;
+    &lt;div&gt;4&lt;/div&gt;
+    &lt;div&gt;5&lt;/div&gt;
+    &lt;div&gt;6&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <div class="grid md:cols-2 xl:cols-4 ap-10 md:gap-x-30 2xl:gap-y-20">
+            <div class="t-dummy">1</div>
+            <div class="t-dummy">2</div>
+            <div class="t-dummy">3</div>
+            <div class="t-dummy">4</div>
+            <div class="t-dummy">5</div>
+            <div class="t-dummy">6</div>
+        </div>
+        </section>
+
+        <section>
+            <h3 class="t-section__title">Sass変数での設定</h3>
+                <p class="mt-10">
+                    <span class="em">src/assets/scss/global/_valiables.scss</span>でGapの設定が可能です。
+                </p>
+                <pre class="code language-SCSS" data-file-path="src/assets/scss/global/_valiables.scss"><code>// Grid gapの設定 keyがClass名になる
+$gaps: (
+    0: 0px,
+    5: 5px,
+    10: 10px,
+    15: 15px,
+    20: 20px,
+    25: 25px,
+    30: 30px,
+    35: 35px,
+    40: 40px,
+    45: 45px,
+    50: 50px
+    // ... any
+);</code></pre>
+        </section>
+
+    </section>
+
+  
+    <section class="t-section">
+        <h3 class="t-section__heading">Starts</h3>
+        <p class="mt-10">
+            <span class="em">.start-[number]</span>でオフセットを指定できます。
+        </p>
+        <pre class="code"><code>&lt;div class=&quot;grid&quot;&gt;
+    &lt;div class=&quot;col-10 start-1&quot;&gt;1&lt;/div&gt;
+    &lt;div class=&quot;col-8 start-2&quot;&gt;2&lt;/div&gt;
+    &lt;div class=&quot;col-6 start-3&quot;&gt;3&lt;/div&gt;
+    &lt;div class=&quot;col-4 start-4&quot;&gt;4&lt;/div&gt;
+    &lt;div class=&quot;col-2 start-5&quot;&gt;5&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <div class="grid gap-y-5">
+            <div class="t-dummy col-10 start-1">1</div>
+            <div class="t-dummy col-8 start-2">2</div>
+            <div class="t-dummy col-6 start-3">3</div>
+            <div class="t-dummy col-4 start-4">4</div>
+            <div class="t-dummy col-2 start-5">5</div>
+        </div>
+        <pre class="code mt-40"><code>&lt;div class=&quot;grid&quot;&gt;
+    &lt;div class=&quot;lg:col-6 lg:start-6&quot;&gt;1&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <div class="grid mt-20">
+            <div class="t-dummy lg:col-6 lg:start-6">1</div>
+        </div>
+    
+    </section>   
+    
+    <section class="t-section">
+        <h3 class="t-section__heading">Order</h3>   
+        <p class="mt-10">
+            <span class="em">.order-[number]</span>で並び順を指定できます。<br>
+            数値を指定した場合、全てにしてしないと先頭に持ってこられない場合があります。
+        </p>
+        <pre class="code"><code>&lt;div class=&quot;grid cols-3&quot;&gt;
+    &lt;div class=&quot;order-6&quot;&gt;1&lt;/div&gt;
+    &lt;div class=&quot;order-5&quot;&gt;2&lt;/div&gt;
+    &lt;div class=&quot;order-4&quot;&gt;3&lt;/div&gt;
+    &lt;div class=&quot;order-3&quot;&gt;4&lt;/div&gt;
+    &lt;div class=&quot;order-2&quot;&gt;5&lt;/div&gt;
+    &lt;div class=&quot;order-1&quot;&gt;6&lt;/div&gt;
+&lt;/div&gt; </code></pre>
+        <div class="grid cols-3 mt-20">
+            <div class="t-dummy order-6">1</div>
+            <div class="t-dummy order-5">2</div>
+            <div class="t-dummy order-4">3</div>
+            <div class="t-dummy order-3">4</div>
+            <div class="t-dummy order-2">5</div>
+            <div class="t-dummy order-1">6</div>
+        </div>
+        <p class="mt-40">
+            <span class="em">.order-first</span>と<span class="em">.order-last</span>で先頭と末尾に移動させることができます。
+        </p>
+        <pre class="code"><code>&lt;div class=&quot;grid lg:cols-2&quot;&gt;
+    &lt;div class=&quot;lg:order-last&quot;&gt;1&lt;/div&gt;
+    &lt;div class=&quot;lg:order-first&quot;&gt;2&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        
+        <div class="grid lg:cols-2 mt-20">
+            <div class="t-dummy lg:order-last">1</div>
+            <div class="t-dummy lg:order-first">2</div>
+        </div>
+        
+        
+    </section>
+
+
+</Layout>

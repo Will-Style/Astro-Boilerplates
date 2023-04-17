@@ -1,0 +1,97 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Flexbox">
+<h1 class="t-page__title">Flexbox</h1>
+
+<section class="t-section">
+    <h2 class="t-section__heading">Configuration</h2>
+    <p><span class="em">src/assets/scss/global/_config.scss</span>ファイルでHideを使用するかどうかを設定可能です。</p>
+    <pre class="code" data-file-path="src/assets/scss/global/_config.scss"><code class="SCSS">// Text Utility を使うかどうか
+$enable-text: true;</code></pre>
+   
+</section>
+<section class="t-section">
+    <div class="flex -lg:flex-column lg:justify-content-between">
+        <div class="t-dummy" style="width: 100px;"></div>
+        <div class="t-dummy" style="width: 100px;"></div>
+    </div>
+    <h3 class="t-section__title">Text alignment</h3>
+    <p><span class="em">.(xs|sm|md|lg|xl|2xl|3xl):text-(left|center|right|justify)</span>で指定可能です。</p>
+    <pre class="code language-HTML mt-10"><code>&lt;div class=&quot;text-center&quot;&gt;text-center&lt;/div&gt;
+&lt;!-- 常にtext-align:center --&gt;
+
+&lt;div class=&quot;xs:text-center&quot;&gt;xs:text-center&lt;/div&gt;
+&lt;!-- 414px以上でtext-align:center --&gt;
+
+&lt;div class=&quot;sm:text-center&quot;&gt;sm:text-center&lt;/div&gt;
+&lt;!-- 576px以上でtext-align:center --&gt;
+
+&lt;div class=&quot;md:text-center&quot;&gt;md:text-center&lt;/div&gt;
+&lt;!-- 768px以上でtext-align:center --&gt;
+
+&lt;div class=&quot;lg:text-center&quot;&gt;lg:text-center&lt;/div&gt;
+&lt;!-- 1024px以上でtext-align:center --&gt;
+
+&lt;div class=&quot;xl:text-center&quot;&gt;xl:text-center&lt;/div&gt;
+&lt;!-- 1280px以上でtext-align:center --&gt;
+
+&lt;div class=&quot;2xl:text-center&quot;&gt;2xl:text-center&lt;/div&gt;
+&lt;!-- 1300px以上でtext-align:center --&gt;
+
+&lt;div class=&quot;3xl:text-center&quot;&gt;3xl:text-center&lt;/div&gt;
+&lt;!-- 1500px以上でtext-align:center --&gt;</code></pre>
+
+    <div class="text-center">text-center</div>
+    <div class="xs:text-center">xs:text-center</div>
+    <div class="sm:text-center">sm:text-center</div>
+    <div class="md:text-center">md:text-center</div>
+    <div class="lg:text-center">lg:text-center</div>
+    <div class="xl:text-center">xl:text-center</div>
+    <div class="2xl:text-center">2xl:text-center</div>
+    <div class="3xl:text-center">3xl:text-center</div>
+
+    <h3 class="t-section__title">指定したWindow幅以下で適用させたい場合</h3>
+    <p>指定したWindow幅以下で適用させたい場合は<span class="em">.-(xs|sm|md|lg|xl|2xl|3xl):text-(left|center|right|justify)</span>で指定可能です。</p>
+    
+    <pre class="code language-HTML mt-10"><code>&lt;div class=&quot;-xs:text-right&quot;&gt;-xs:text-right&lt;/div&gt;
+&lt;!-- 413.98px以下でtext-align:right --&gt;
+
+&lt;div class=&quot;-sm:text-right&quot;&gt;-sm:text-right&lt;/div&gt;
+&lt;!-- 575.98px以下でtext-align:right --&gt;
+
+&lt;div class=&quot;-md:text-right&quot;&gt;-md:text-right&lt;/div&gt;
+&lt;!-- 767.98px以下でtext-align:right --&gt;
+
+&lt;div class=&quot;-lg:text-right&quot;&gt;-lg:text-right&lt;/div&gt;
+&lt;!-- 1023.98px以下でtext-align:right --&gt;
+
+&lt;div class=&quot;-xl:text-right&quot;&gt;-xl:text-right&lt;/div&gt;
+&lt;!-- 1279.98px以下でtext-align:right --&gt;
+
+&lt;div class=&quot;-2xl:text-right&quot;&gt;-2xl:text-right&lt;/div&gt;
+&lt;!-- 1399.98px以下でtext-align:right --&gt;
+
+&lt;div class=&quot;-3xl:text-right&quot;&gt;-3xl:text-right&lt;/div&gt;
+&lt;!-- 1599.98px以下でtext-align:right --&gt;</code></pre>
+
+<div class="-xs:text-right">-xs:text-right</div>
+<div class="-sm:text-right">-sm:text-right</div>
+<div class="-md:text-right">-md:text-right</div>
+<div class="-lg:text-right">-lg:text-right</div>
+<div class="-xl:text-right">-xl:text-right</div>
+<div class="-2xl:text-right">-2xl:text-right</div>
+<div class="-3xl:text-right">-3xl:text-right</div>
+
+    <h3 class="t-section__title">Text transform</h3>
+    <p>英字の大文字・小文字・単語の先頭を大文字にするには.text-(upper|lower|cap)を指定します。</p>
+    <pre class="code language-HTML mt-10"><code>&lt;div class=&quot;text-upper&quot;&gt;Text Transform Uppercase&lt;/div&gt;
+&lt;div class=&quot;text-lower&quot;&gt;Text Transform Lowercase&lt;/div&gt;
+&lt;div class=&quot;text-cap&quot;&gt;text transform capitalize&lt;/div&gt;</code></pre>
+    <div class="text-upper">Text Transform Uppercase</div>
+    <div class="text-lower">Text Transform Lowercase</div>
+    <div class="text-cap">text transform capitalize</div>
+
+</section>
+
+</Layout>

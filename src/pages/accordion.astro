@@ -1,0 +1,104 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Welcome to Astro.">
+<h1 class="t-page__title"></h1>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Default</h3>
+    <div data-accordion class="c-accordion">
+        <details data-accordion-details open>
+            <summary class="c-accordion__summary" data-accordion-summary>Accordion01</summary>
+            <div id="accordion-1" data-accordion-content class="c-accordion__content">
+                <div class="c-accordion__inner">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates est harum atque sapiente corporis, quis ullam laboriosam debitis veritatis, animi ab omnis placeat temporibus facilis? Cumque excepturi nulla cum earum!
+                </div>
+            </div>
+        </details>
+        <details data-accordion-details>
+            <summary class="c-accordion__summary" data-accordion-summary>Accordion02</summary>
+            <div id="accordion-2" data-accordion-content class="c-accordion__content">
+                <div class="c-accordion__inner">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates est harum atque sapiente corporis, quis ullam laboriosam debitis veritatis, animi ab omnis placeat temporibus facilis? Cumque excepturi nulla cum earum!
+                </div>
+            </div>
+        </details>
+    </div>
+    <div class="pt-20">
+        <p>
+            <code class="em">[data-accordion]</code>ごとに<code class="em">details[data-accordion-details]</code>でwrapした要素内にある<code class="em">[data-accordion-summary]</code>をトリガーとし、<code class="em">[data-accordion-summary]</code>の次に来る<code class="em">[data-accordion-content]</code>要素を開閉します。<br>
+            初期で開いたままにしておきたい場合はに<code class="em">[data-accordion-details]</code>に<code class="em">open</code>属性を付与します。
+        </p>
+    </div>
+<pre class="code"><code class="html">&lt;div data-accordion&gt;
+    &lt;details data-accordion-details open&gt;
+        &lt;summary data-accordion-summary&gt;Accordion01&lt;/summary&gt;
+        &lt;div id=&quot;accordion-1&quot; data-accordion-content&gt;
+            &lt;div&gt;
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates est harum atque sapiente corporis, quis ullam laboriosam debitis veritatis, animi ab omnis placeat temporibus facilis? Cumque excepturi nulla cum earum!
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/details&gt;
+    &lt;details data-accordion-details&gt;
+        &lt;summary data-accordion-summary&gt;Accordion02&lt;/summary&gt;
+        &lt;div id=&quot;accordion-2&quot; data-accordion-content&gt;
+            &lt;div&gt;
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates est harum atque sapiente corporis, quis ullam laboriosam debitis veritatis, animi ab omnis placeat temporibus facilis? Cumque excepturi nulla cum earum!
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/details&gt;
+&lt;/div&gt;</code></pre>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Toggle</h3>
+    
+    <div class="c-accordion" data-accordion="true">
+        <details data-accordion-details open>
+            <summary class="c-accordion__summary" data-accordion-summary>Accordion.A</summary>
+            <div id="accordion-a" data-accordion-content class="c-accordion__content">
+                <div class="c-accordion__inner">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates est harum atque sapiente corporis, quis ullam laboriosam debitis veritatis, animi ab omnis placeat temporibus facilis? Cumque excepturi nulla cum earum!
+                </div>
+            </div>
+        </details>
+        <details data-accordion-details>
+            <summary class="c-accordion__summary" data-accordion-summary>Accordion.B</summary>
+            <div id="accordion-b" data-accordion-content class="c-accordion__content">
+                <div class="c-accordion__inner">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates est harum atque sapiente corporis, quis ullam laboriosam debitis veritatis, animi ab omnis placeat temporibus facilis? Cumque excepturi nulla cum earum!
+                </div>
+            </div>
+        </details>
+    </div>
+    <p>
+        data-accordionにtrueを入れるとアコーディオンがToggleします。
+    </p>
+<pre class="code"><code class="html">&lt;div class=&quot;c-accordion&quot; data-accordion=&quot;true&quot;&gt;</code></pre>
+</section>
+<section class="t-section">
+    <div class="mb-20">
+        <h3 class="t-section__heading">Duraion</h3>
+        <div class="c-accordion" data-accordion data-duration=".8">
+            <details data-accordion-details open>
+                <summary class="c-accordion__summary" data-accordion-summary>Accordion.A</summary>
+                <div id="accordion-c" data-accordion-content class="c-accordion__content">
+                    <div class="c-accordion__inner">
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates est harum atque sapiente corporis, quis ullam laboriosam debitis veritatis, animi ab omnis placeat temporibus facilis? Cumque excepturi nulla cum earum!
+                    </div>
+                </div>
+            </details>
+            <details data-accordion-details>
+                <summary class="c-accordion__summary" data-accordion-summary>Accordion.B</summary>
+                <div id="accordion-d" data-accordion-content class="c-accordion__content">
+                    <div class="c-accordion__inner">
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates est harum atque sapiente corporis, quis ullam laboriosam debitis veritatis, animi ab omnis placeat temporibus facilis? Cumque excepturi nulla cum earum!
+                    </div>
+                </div>
+            </details>
+        </div>
+    </div>
+<pre class="code"><code class="html">&lt;div class=&quot;c-accordion&quot; data-accordion data-duration=".8"&gt;</code></pre>
+</section>
+
+</Layout>

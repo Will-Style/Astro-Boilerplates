@@ -1,0 +1,90 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Spacing">
+<h1 class="t-page__title">Spacing</h1>
+
+<section class="t-section">
+    <h2 class="t-section__heading">Configuration</h2>
+    <p><span class="em">src/assets/scss/global/_config.scss</span>ファイルでSpacingを使用するかどうかを設定可能です。</p>
+    <pre class="code" data-file-path="src/assets/scss/global/_config.scss"><code class="SCSS">// Spacing Utility を使うかどうか（.mb-10等...）
+$enable-spacing: true;</code></pre>
+
+    <p><span class="em">src/assets/scss/global/_variables.scss</span>で細かい設定が可能です。Key（左側の値）に指定した名前がそのままClass名に使用されます。</p>
+    <pre class="code" data-file-path="src/assets/scss/global/_variables.scss"><code class="SCSS">// Spacingを使う際の設定 keyがClass名になる
+$spacers: (
+    0: 0,
+    5: 5px,
+    10: 10px,
+    15: 15px,
+    20: 20px,
+    25: 25px,
+    30: 30px,
+    35: 35px,
+    40: 40px,
+    45: 45px,
+    50: 50px,
+    60: 60px,
+    70: 70px,
+    80: 80px,
+    90: 90px,
+    100: 100px,
+    120: 120px,
+    140: 140px,
+    160: 160px,
+    180: 180px,
+    200: 200px,
+);</code></pre>
+   
+</section>
+<section class="t-section">
+    <h2 class="t-section__heading">Usage</h2>
+    <p><span class="em">.m(margin)|p(padding)(t|r|b|l x|y)-[number]</span>を指定することで余白を指定できます。<br>
+    <small class="t-note">※xとｙは左右、上下に指定することができます。</small></p>
+<pre class="code language-HTML"><code>&lt;div class=&quot;mt-20&quot;&gt;&lt;/div&gt;
+&lt;!-- margin-top:20px; --&gt;
+
+&lt;div class=&quot;ml-20&quot;&gt;&lt;/div&gt;
+&lt;!-- margin-left:20px; --&gt;
+
+&lt;div class=&quot;pr-20&quot;&gt;&lt;/div&gt;
+&lt;!-- padding-right:20px; --&gt;
+
+&lt;div class=&quot;pb-20&quot;&gt;&lt;/div&gt;
+&lt;!-- padding-bottom:20px; --&gt;
+
+&lt;div class=&quot;my-20&quot;&gt;&lt;/div&gt;
+&lt;!-- margin-top:20px; margin-bottom:20px; --&gt;
+
+&lt;div class=&quot;mx-20&quot;&gt;&lt;/div&gt;
+&lt;!-- margin-left:20px; margin-right:20px; --&gt;
+
+&lt;div class=&quot;m-20&quot;&gt;&lt;/div&gt;
+&lt;!-- margin:20px; --&gt;</code></pre>
+<p class="mt-20"><span class="em">.m(t|r|b|l x|y)-auto</span>を指定することでmarginがautoになります。</p>
+<pre class="code language-HTML"><code>&lt;div class=&quot;mr-auto&quot;&gt;&lt;/div&gt;
+&lt;!-- margin-right:auto; --&gt;
+
+&lt;div class=&quot;ml-auto&quot;&gt;&lt;/div&gt;
+&lt;!-- margin-left:auto; --&gt;
+
+&lt;div class=&quot;mx-auto&quot;&gt;&lt;/div&gt;
+&lt;!-- margin-left:auto; margin-right:auto; --&gt;
+
+&lt;div class=&quot;my-auto&quot;&gt;&lt;/div&gt;
+&lt;!-- margin-top:auto; margin-bottom:auto; --&gt;
+
+&lt;div class=&quot;m-auto&quot;&gt;&lt;/div&gt;
+&lt;!-- margin:auto; --&gt;</code></pre>
+
+<h3 class="t-section__title">Responsive</h3>
+
+<p class="mt-20"><span class="em">.(xs|sm|md|lg|xl|2xl|3xl):(m|p)(t|r|b|l x|y)-(number|auto)</span>を指定することでレスポンシブに対応可能です。</p>
+<pre class="code language-HTML"><code>&lt;div class=&quot;lg:mb-20&quot;&gt;&lt;/div&gt;
+&lt;!-- 1024px以上でmargin-bottom:20px; --&gt;
+
+&lt;div class=&quot;xl:py-40&quot;&gt;&lt;/div&gt;
+&lt;!-- 1280px以上でpadding-top:40px;padding-bottom:40px; --&gt;</code></pre>
+</section>
+
+</Layout>

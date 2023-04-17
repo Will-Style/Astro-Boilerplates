@@ -1,0 +1,150 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Breakpoints">
+<h1 class="t-page__title">Breakpoints</h1>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Overview</h3>
+    <p>
+        Breakpointのデフォルトは以下の表の通りです。
+    </p>
+    
+    <table class="t-table">
+        <thead>
+            <tr>
+                <th>Breakpoint</th>
+                <th>Class infix</th>
+                <th>Dimensions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Extra small</td>
+                <td><code>xs</code></td>
+                <td><span class="em">≥414px</span></td>
+            </tr>
+            <tr>
+                <td>Small</td>
+                <td><code>sm</code></td>
+                <td><span class="em">≥576px</span></td>
+            </tr>
+            <tr>
+                <td>Medium</td>
+                <td><code>md</code></td>
+                <td><span class="em">≥768px</span></td>
+            </tr>
+            <tr>
+                <td>Large</td>
+                <td><code>lg</code></td>
+                <td><span class="em">≥1024px</span></td>
+            </tr>
+            <tr>
+                <td>Extra large</td>
+                <td><code>xl</code></td>
+                <td><span class="em">≥1280px</span></td>
+            </tr>
+            <tr>
+                <td>2 Extra large</td>
+                <td><code>2xl</code></td>
+                <td><span class="em">≥1400px</span></td>
+            </tr>
+            <tr>
+                <td>3 Extra large</td>
+                <td><code>3xl</code></td>
+                <td><span class="em">≥1600px</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+</section>
+<section class="t-section">
+    <h3 class="t-section__heading">Variables</h3>
+    <p>細かく変更したい場合は <span class="em">src/assets/scss/global/_variables.scss</span> の値を変更してください。</p>
+<pre class="code language-SCSS" data-file-path="src/assets/scss/global/_variables.scss"><code class="SCSS">$grid-breakpoints: (
+    'min': 0,
+    'xs': 414px,
+    'sm': 576px,
+    'md': 768px,
+    'lg': 1024px,
+    'xl': 1280px,
+    '2xl': 1400px,
+    '3xl': 1600px
+);</code></pre>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Mixins</h3>
+    <p>メディアクエリのmixinを使用する場合は下記のようにします。</p>
+
+<h4 class="t-section__title">Min</h4>
+<p class="mt-10">Breakpoint以上に適用させたい場合</p>
+<pre class="code">
+<code class="SCSS">// ※mixinや変数の使用にはファイルの先頭に下記が必須です
+&#064;use "../global" as *;
+
+.foo&#123;
+    &#064;include mq-up(lg)&#123;
+        ...
+    &#125;
+&#125;
+
+// 1024px以上に適用
+&#064;media(min-width:1024px)&#123;
+    .foo&#123;
+        ...
+    &#125;
+&#125;
+</code></pre>
+
+<h4 class="t-section__title">Max</h4>
+<p class="mt-10">Breakpoint以下に適用させたい場合</p>
+<pre class="code"><code class="SCSS">.foo&#123;
+    &#064;include mq-max(lg)&#123;
+        ...
+    &#125;
+&#125;
+
+// 1023.98px以下に適用
+&#064;media(max-width:1023.98px)&#123;
+    .foo&#123;
+        ...
+    &#125;
+&#125;
+</code></pre>
+
+<h4 class="t-section__title">Only</h4>
+<p class="mt-10">Breakpointのときだけに適用させたい場合</p>
+<pre class="code"><code class="SCSS">.foo&#123;
+    &#064;include mq-only(md)&#123;
+        ...
+    &#125;
+&#125;
+
+// 768px〜1023.98pxまでの間に適用
+&#064;media(min-width: 768px) and (max-width: 1023.98px) &#123;
+    .foo&#123;
+        ...
+    &#125;
+&#125;
+</code></pre>
+
+<h4 class="t-section__title">Between</h4>
+<p class="mt-10">指定したBreakpointの間だけに適用させたい場合</p>
+<pre class="code"><code class="SCSS">.foo&#123;
+    &#064;include mq-between(md, xl)&#123;
+        ...
+    &#125;
+&#125;
+
+// 768px〜1279.98pxまでの間に適用
+&#064;media (min-width: 768px) and (max-width: 1279.98px) &#123;
+    .foo&#123;
+        ...
+    &#125;
+&#125;
+</code></pre>
+</section>
+
+
+</Layout>

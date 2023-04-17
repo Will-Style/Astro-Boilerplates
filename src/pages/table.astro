@@ -1,0 +1,101 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Table">
+
+<h1 class="t-page__title">Table</h1>
+
+    <div class="t-wrapper">
+        <div class="mb-20">
+            <h3 class="t-page__heading">Default</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>A</th>
+                        <th>B</th>
+                        <th>C</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Apple</td>
+                        <td>Banana</td>
+                        <td>Cake</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        <div class="mb-20">
+            <h3 class="t-page__heading">Border less</h3>
+            <table data-border="none" data-background="none">
+                <thead>
+                    <tr>
+                        <th>A</th>
+                        <th>B</th>
+                        <th>C</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Apple</td>
+                        <td>Banana</td>
+                        <td>Cake</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mb-20">
+            <h3 class="t-page__heading">Background transparent</h3>
+            <table data-background="none">
+                <thead>
+                    <tr>
+                        <th>A</th>
+                        <th>B</th>
+                        <th>C</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Apple</td>
+                        <td>Banana</td>
+                        <td>Cake</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mb-20">
+            <h3 class="t-page__heading">Table Responsive</h3>
+            <div data-table-responsive="xl">
+                <table >
+                    <thead>
+                        <tr>
+                            <th>A</th>
+                            <th>B</th>
+                            <th>C</th>
+                            <th>D</th>
+                            <th>E</th>
+                            <th>F</th>
+                            <th>G</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lorem ipsum dolor sit amet consectetur adipisicing elit.</td>
+                            <td>Lorem ipsum dolor sit amet consectetur adipisicing elit.</td>
+                            <td>Lorem ipsum dolor sit amet consectetur adipisicing elit.</td>
+                            <td>Lorem ipsum dolor sit amet consectetur adipisicing elit.</td>
+                            <td>Lorem ipsum dolor sit amet consectetur adipisicing elit.</td>
+                            <td>Lorem ipsum dolor sit amet consectetur adipisicing elit.</td>
+                            <td>Lorem ipsum dolor sit amet consectetur adipisicing elit.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</Layout>

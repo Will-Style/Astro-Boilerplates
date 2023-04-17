@@ -1,0 +1,107 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Hide">
+<h1 class="t-page__title">Hide</h1>
+
+<section class="t-section">
+    <h2 class="t-section__heading">Configuration</h2>
+    <p><span class="em">src/assets/scss/global/_config.scss</span>ファイルでHideを使用するかどうかを設定可能です。</p>
+    <pre class="code" data-file-path="src/assets/scss/global/_config.scss"><code class="SCSS">// Hide Utility を使うかどうか
+$enable-hide: true;</code></pre>
+   
+</section>
+<section class="t-section">
+
+    <h3 class="t-section__title">指定したWindow幅以上で非表示</h3>
+    <pre class="code language-HTML mt-10"><code>&lt;div class=&quot;hide&quot;&gt;hide&lt;/div&gt;
+&lt;!-- 常に非表示 --&gt;
+
+&lt;div class=&quot;xs:hide&quot;&gt;xs:hide&lt;/div&gt;
+&lt;!-- 414px以上で非表示 --&gt;
+
+&lt;div class=&quot;sm:hide&quot;&gt;sm:hide&lt;/div&gt;
+&lt;!-- 576px以上で非表示 --&gt;
+
+&lt;div class=&quot;md:hide&quot;&gt;md:hide&lt;/div&gt;
+&lt;!-- 768px以上で非表示 --&gt;
+
+&lt;div class=&quot;lg:hide&quot;&gt;lg:hide&lt;/div&gt;
+&lt;!-- 1024px以上で非表示 --&gt;
+
+&lt;div class=&quot;xl:hide&quot;&gt;xl:hide&lt;/div&gt;
+&lt;!-- 1280px以上で非表示 --&gt;
+
+&lt;div class=&quot;2xl:hide&quot;&gt;2xl:hide&lt;/div&gt;
+&lt;!-- 1400px以上で非表示 --&gt;
+
+&lt;div class=&quot;3xl:hide&quot;&gt;3xl:hide&lt;/div&gt;
+&lt;!-- 1600px以上で非表示 --&gt;</code></pre>
+
+    <div class="t-dummy hide">hide</div>
+    <div class="t-dummy xs:hide">xs:hide</div>
+    <div class="t-dummy sm:hide">sm:hide</div>
+    <div class="t-dummy md:hide">md:hide</div>
+    <div class="t-dummy lg:hide">lg:hide</div>
+    <div class="t-dummy xl:hide">xl:hide</div>
+    <div class="t-dummy 2xl:hide">2xl:hide</div>
+    <div class="t-dummy 3xl:hide">3xl:hide</div>
+
+    <h3 class="t-section__title">指定したWindow幅以下で非表示</h3>
+    <pre class="code language-HTML mt-10"><code>&lt;div class=&quot;-xs:hide&quot;&gt;-xs:hide&lt;/div&gt;
+&lt;!-- 413.98px以下で非表示 --&gt;
+
+&lt;div class=&quot;-sm:hide&quot;&gt;-sm:hide&lt;/div&gt;
+&lt;!-- 575.98px以下で非表示 --&gt;
+
+&lt;div class=&quot;-md:hide&quot;&gt;-md:hide&lt;/div&gt;
+&lt;!-- 767.98px以下で非表示 --&gt;
+
+&lt;div class=&quot;-lg:hide&quot;&gt;-lg:hide&lt;/div&gt;
+&lt;!-- 1023.98px以下で非表示 --&gt;
+
+&lt;div class=&quot;-xl:hide&quot;&gt;-xl:hide&lt;/div&gt;
+&lt;!-- 1279.98px以下で非表示 --&gt;
+
+&lt;div class=&quot;-2xl:hide&quot;&gt;-2xl:hide&lt;/div&gt;
+&lt;!-- 1399.98px以下で非表示 --&gt;
+
+&lt;div class=&quot;-3xl:hide&quot;&gt;-3xl:hide&lt;/div&gt;
+&lt;!-- 1599.98px以下で非表示 --&gt;</code></pre>
+
+    <div class="t-dummy -xs:hide">-xs:hide</div>
+    <div class="t-dummy -sm:hide">-sm:hide</div>
+    <div class="t-dummy -md:hide">-md:hide</div>
+    <div class="t-dummy -lg:hide">-lg:hide</div>
+    <div class="t-dummy -xl:hide">-xl:hide</div>
+    <div class="t-dummy -2xl:hide">-2xl:hide</div>
+    <div class="t-dummy -3xl:hide">-3xl:hide</div>
+    
+    <h3 class="t-section__title">指定したWindow幅の間で非表示</h3>
+    <pre class="code language-HTML mt-10"><code>&lt;div class=&quot;xs:only-hide&quot;&gt;xs:only-hide&lt;/div&gt;
+&lt;!-- 414px 〜 575.98pxで非表示 --&gt;
+
+&lt;div class=&quot;sm:only-hide&quot;&gt;sm:only-hide&lt;/div&gt;
+&lt;!-- 576px 〜 767.98pxで非表示 --&gt;
+
+&lt;div class=&quot;md:only-hide&quot;&gt;md:only-hide&lt;/div&gt;
+&lt;!-- 768px 〜 1023.98pxで非表示 --&gt;
+
+&lt;div class=&quot;lg:only-hide&quot;&gt;lg:only-hide&lt;/div&gt;
+&lt;!-- 1024px 〜 1279.98pxで非表示 --&gt;
+
+&lt;div class=&quot;xl:only-hide&quot;&gt;xl:only-hide&lt;/div&gt;
+&lt;!-- 1280px 〜 1399.98pxで非表示 --&gt;
+
+&lt;div class=&quot;2xl:only-hide&quot;&gt;2xl:only-hide&lt;/div&gt;
+&lt;!-- 1400px 〜 1599.98pxで非表示 --&gt;</code></pre>
+    <div class="t-dummy xs:only-hide">xs:only-hide</div>
+    <div class="t-dummy sm:only-hide">sm:only-hide</div>
+    <div class="t-dummy md:only-hide">md:only-hide</div>
+    <div class="t-dummy lg:only-hide">lg:only-hide</div>
+    <div class="t-dummy xl:only-hide">xl:only-hide</div>
+    <div class="t-dummy 2xl:only-hide">2xl:only-hide</div>
+
+</section>
+
+</Layout>

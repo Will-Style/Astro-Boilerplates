@@ -1,0 +1,55 @@
+---
+import "@styles/style.scss";
+
+export interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!Doctype html>
+<html lang="ja">
+	<head>
+		<meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>{title}</title><link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;700&Source+Code+Pro&display=swap" rel="stylesheet">        
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+        <script is:inline src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.5.1/build/highlight.min.js"></script>
+        <script src="/src/assets/js/app.js"></script>
+        <script src="/src/assets/scss/style.scss" ></script>
+        <script src="/src/assets/scss/test.scss" ></script>
+        <script>
+            const highlightMain = () => {
+                document.querySelectorAll('pre code:not(.no-hljs)').forEach((el) => {
+                    hljs.highlightElement(el);
+                });
+            }
+            
+            document.addEventListener("DOMContentLoaded", ()=>{
+                
+                highlightMain()
+    
+                if(window.barba){
+                    window.barba.hooks.after((data) => {
+                        highlightMain()
+                    })
+                }
+            }, false);
+            
+        </script>
+	</head>
+	<body>
+        <div style="--sidebar-width:0px">
+            <div data-barba="container">
+                <slot />
+            </div>
+        </div>
+	</body>
+</html>
+<script>
+</script>
+

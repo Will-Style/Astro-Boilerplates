@@ -1,0 +1,88 @@
+// Break Pointの設定
+$grid-breakpoints: (
+    'min': 0,
+    'xs': 414px,
+    'sm': 576px,
+    'md': 768px,
+    'lg': 1024px,
+    'xl': 1280px,
+    '2xl': 1400px,
+    '3xl': 1600px,
+);
+
+$container-max-widths: (
+    'sm': 100%,
+    'md': 768px,
+    'lg': 1024px,
+    'xl': 1230px,
+    '2xl': 1360px,
+    '3xl': 1530px,
+);
+
+$container-padding: (
+    'xl': 35px,
+    'sm': 24px,
+    'min': 20px,
+);
+
+// Grid gapの設定 keyがClass名になる
+$gaps: (
+    0: 0,
+    5: 5px,
+    10: 10px,
+    15: 15px,
+    20: 20px,
+    25: 25px,
+    30: 30px,
+    35: 35px,
+    40: 40px,
+    45: 45px,
+    50: 50px,
+);
+
+// グリッドのカラム数
+$grid-columns: 12;
+// グリッドの縦Gap
+$grid-rows-gap: 15px;
+// グリッドの横Gap
+$grid-columns-gap: 15px;
+
+// Spacingを使う際の設定 keyがClass名になる
+$spacers: (
+    0: 0,
+    5: 5px,
+    10: 10px,
+    15: 15px,
+    20: 20px,
+    25: 25px,
+    30: 30px,
+    35: 35px,
+    40: 40px,
+    45: 45px,
+    50: 50px,
+    60: 60px,
+    70: 70px,
+    80: 80px,
+    90: 90px,
+    100: 100px,
+    120: 120px,
+    140: 140px,
+    160: 160px,
+    180: 180px,
+    200: 200px,
+);
+
+$colors: (
+    'base': #272d33,
+    'bg': #fff,
+    // 'base': #fff,
+    // 'bg': #272d33,
+    'primary': #0d6efd,
+    'secondary': #2782f1,
+    'danger': #ea1515,
+
+    // フォームのアクティブな状態の色
+    'input-active': #2b7bf3,
+    // フォームのフォーカスリングの色
+    'input-focus': #3a84ef,
+);

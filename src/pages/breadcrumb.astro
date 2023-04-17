@@ -1,0 +1,95 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Breadcrumb">
+<h1 class="t-page__title">Breadcrumb</h1>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Config</h3>
+    <p><span class="em">src/scss/global/config.scss</span>ファイルでパンくずリストを使用するかどうかを設定可能です。</p>
+<pre class="code">
+<code class="SCSS">// src/scss/global/config.scss
+$enable-breadcrumb:true;</code></pre>
+</section>
+
+
+<section class="t-section">
+    <h3 class="t-section__heading">Usage</h3>
+    <nav aria-label="breadcrumb">
+        <ol class="c-breadcrumb">
+            <li class="c-breadcrumb-item"><a href="#">Home</a></li>
+            <li class="c-breadcrumb-item">Library</li>
+            <li class="c-breadcrumb-item" aria-current="page">Single</li>
+        </ol>
+    </nav>
+<pre class="code">
+<code class="html">&lt;nav aria-label=&quot;breadcrumb&quot;&gt;
+    &lt;ol class=&quot;c-breadcrumb&quot;&gt;
+        &lt;li class=&quot;c-breadcrumb-item&quot;&gt;&lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-breadcrumb-item&quot;&gt;Library&lt;/li&gt;
+        &lt;li class=&quot;c-breadcrumb-item&quot; aria-current=&quot;page&quot;&gt;Single&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Variables</h3>
+    
+    <p>
+        下記のように変数を上書きし、拡張させることも可能です。
+    </p>
+    
+    <pre class="code">
+<code class="SCSS">.c-breadcrumb__ex&#123;
+    --breadcrumb-justify-content:flex-end;
+    --breadcrumb-padding-x: .4rem;
+    --breadcrumb-padding-y: .4rem;
+    --breadcrumb-bg: #f5faff;
+    --breadcrumb-border-radius: 3px;
+    --breadcrumb-divider: "-";
+&#125;
+</code></pre>
+
+<pre class="code">
+<code class="html">&lt;nav aria-label=&quot;breadcrumb&quot;&gt;
+    &lt;ol class=&quot;c-breadcrumb c-breadcrumb__ex&quot;&gt;
+        &lt;li class=&quot;c-breadcrumb-item&quot;&gt;&lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li class=&quot;c-breadcrumb-item&quot;&gt;Library&lt;/li&gt;
+        &lt;li class=&quot;c-breadcrumb-item&quot; aria-current=&quot;page&quot;&gt;Single&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+
+<nav aria-label="breadcrumb">
+    <ol class="c-breadcrumb c-breadcrumb__ex" style="
+    --breadcrumb-justify-content:flex-end;
+    --breadcrumb-padding-x: .4rem;
+    --breadcrumb-padding-y: .4rem;
+    --breadcrumb-bg: #f5faff;
+    --breadcrumb-border-radius: 3px;
+    --breadcrumb-divider: '-';
+">
+        <li class="c-breadcrumb-item"><a href="#">Home</a></li>
+        <li class="c-breadcrumb-item">Library</li>
+        <li class="c-breadcrumb-item" aria-current="page">Single</li>
+    </ol>
+</nav>
+<p>
+    <span class="em">src/scss/global/root.scss</span>ファイルで細かなスタイリングが可能です。
+</p>
+<pre class="code">
+<code class="SCSS">/**
+* Breadcrumbs
+*/
+--breadcrumb-justify-content:flex-start;
+--breadcrumb-padding-x: 0;
+--breadcrumb-padding-y: 0;
+--breadcrumb-margin-bottom: 0;
+--breadcrumb-font-size: calc(13 / 16 * 1rem);
+--breadcrumb-bg: transparent;
+--breadcrumb-border-radius: 0;
+--breadcrumb-divider: "/";
+--breadcrumb-divider-color: #999;
+--breadcrumb-item-padding-x: .5rem;
+--breadcrumb-item-active-color:#65689f;</code></pre>
+</section>
+</Layout>

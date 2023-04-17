@@ -1,0 +1,47 @@
+{
+    "name": "astro-project",
+    "type": "module",
+    "version": "0.0.1",
+    "scripts": {
+        "style:lint": "stylelint \"src/**/*.scss\"",
+        "es:lint": "eslint \"src/**/*.js\"",
+        "lint": "npm run style:lint -- --fix && npm run es:lint -- --fix",
+        "dev": "npm run lint && astro dev --host",
+        "start": "npm run lint && astro dev",
+        "build": "astro build",
+        "preview": "npm run lint && astro preview",
+        "astro": "astro"
+    },
+    "browserslist": [
+        "last 2 versions",
+        "not dead",
+        "> 0.2%"
+    ],
+    "dependencies": {
+        "@barba/core": "^2.9.7",
+        "@barba/prefetch": "^2.1.10",
+        "destyle.css": "^4.0.0",
+        "gsap": "^3.11.5",
+        "sass": "^1.60.0"
+    },
+    "devDependencies": {
+        "astro": "^2.2.2",
+        "astro-eleventy-img": "^0.6.2",
+        "astro-relative-links": "^0.3.0",
+        "autoprefixer": "^10.4.14",
+        "css-declaration-sorter": "^6.4.0",
+        "css-mqpacker": "^7.0.0",
+        "eslint": "^8.37.0",
+        "eslint-config-prettier": "^8.8.0",
+        "eslint-plugin-prettier": "^4.2.1",
+        "sort-css-media-queries": "^2.1.1",
+        "stylelint": "^15.4.0",
+        "stylelint-config-prettier": "^9.0.5",
+        "stylelint-config-property-sort-order-smacss": "^9.1.0",
+        "stylelint-config-recommended-scss": "^9.0.1",
+        "stylelint-order": "^6.0.3",
+        "stylelint-prettier": "^3.0.0",
+        "stylelint-scss": "^4.6.0",
+        "vite-plugin-sass-glob-import": "^2.0.0"
+    }
+}
