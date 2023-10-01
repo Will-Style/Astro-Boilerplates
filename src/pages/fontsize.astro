@@ -1,0 +1,37 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Fontsize">
+<h1 class="t-page__title">Fontsize</h1>
+
+<p class="mt-40">
+    Fontsizeについてはmixinは作っていないためcalc,clamp等を利用してください。
+</p>
+<section class="t-section">
+    <h3 class="t-section__heading">Calc</h3>
+    <p>
+        1rem（16px）を基準として細かい単位で指定可能です。
+    </p>
+<pre class="code language-SCSS"><code class="SCSS">.font-size&#123;
+    // 14.5pxのフォントサイズ
+    font-size: calc( 14.5 / 16 * 1rem);
+&#125;
+</code></pre>
+
+</section>
+<section class="t-section">
+    <h3 class="t-section__heading">Clamp</h3>
+    <p>
+        clampは見出し等に非常に便利なため活用することでmedia queryなしで調整が可能です。<br>
+        clampの計算については下記が便利です。<br>
+        <a href="https://min-max-calculator.9elements.com/" target="_blank">Min-Max-Value Interpolation</a>
+    </p>
+<pre class="code language-SCSS"><code class="SCSS">.font-size&#123;
+    // 18px〜36pxの間で3vwを推奨値とする
+    font-size: clamp( 18px , 3vw , 36px );
+&#125;
+</code></pre>
+
+</section>
+
+</Layout>

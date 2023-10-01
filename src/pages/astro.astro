@@ -1,0 +1,39 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+
+---
+<Layout title="Astro">
+<h1 class="t-page__title">Astroについて</h1>
+
+<section class="t-section">
+<h3 class="t-section__heading">Astroファイルの使い方</h3>
+<p>
+当環境ではastroファイルにてHTMLページを構築していきます。<br>
+astroファイルは---に囲まれた部分に設定を記述します。<br>
+本来はレイアウトごとにLayoutファイルを作成するのですが、当環境ではWordPressへ移行する関係上、LayoutごとにJSやCSSが別途生成されてしまうため、Layoutは基本1つとします。
+</p>
+<pre class="code mt-20">
+<code class="text">---
+import Layout from '/src/layouts/Layout.astro';
+---</code></pre>
+<p>
+    上記のようにLayoutを読み込み、page/[page-name].astro内で&lt;Layout&gt;&lt;/Layout&gt;で囲った部分が
+</p>
+<pre class="code mt-20">
+<code class="text">&lt;Layout&gt;
+    &lt;h1&gt;Hello world.&lt;/h1&gt;
+&lt;/Layout&gt;
+</code></pre>
+<p>
+    レイアウト内の&lt;slot /&gt;の箇所に展開されます。
+</p>
+<pre class="code mt-20">
+<code class="text">&lt;slot /&gt;
+</code></pre>
+</section>
+
+
+</section>
+
+
+</Layout>

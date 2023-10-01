@@ -1,0 +1,41 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Image">
+<h1 class="t-page__title">Image</h1>
+
+<p class="mt-40">
+    画像は<span class="em">/src/assets/images/</span>に配置することで<span class="em">/public/assets/images/</span>に圧縮され、jpeg/pngの場合はavifとwebpを同時に生成します。<br>
+    ビルドの際に<span class="em">/public</span>内は<span class="em">/dist</span>へコピーされるので、画像を参照する場合は<span class="em">/assets</span>から参照するようにしてください。
+</p>
+<section class="t-section">
+    <h3 class="t-section__heading">Source</h3>
+    <p>
+        画像をHTMLで使用する場合は下記ソースを利用し、ファイル名をリネームするようにしてください。（※class名等は適宜）<br>
+        これにより、avif対応のブラウザではavifが、webp対応のブラウザではwebpが表示されます。
+    </p>
+<pre class="code language-HTML"><code class="HTML">&lt;figure&gt;
+    &lt;picture&gt;
+        &lt;source type=&quot;image/avif&quot; srcset=&quot;/assets/images/dummy.avif&quot;&gt;
+        &lt;source type=&quot;image/webp&quot; srcset=&quot;/assets/images/dummy.webp&quot;&gt;
+        &lt;img src=&quot;/assets/images/dummy.jpg&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
+    &lt;/picture&gt;
+&lt;/figure&gt;
+</code></pre>
+
+</section>
+<section class="t-section">
+    <h3 class="t-section__heading">width/height</h3>
+    <p>
+        レイアウトシフトを避けるため、imgタグにはなるべくwidth/heightを指定するようにしてください。<br>
+        VS Codeの設定からコマンドで挿入できる設定があります。
+    </p>
+<pre class="code"><code >1.「基本設定」→「キーボード ショートカット」
+2.Emmetで検索
+3.「イメージサイズの更新」にお好みのコマンドを設定（※「⌘ ⇧ U」など）
+4.imgタグにカーソルを移動し、コマンドを実行でサイズが自動挿入されます。
+</code></pre>
+
+</section>
+
+</Layout>

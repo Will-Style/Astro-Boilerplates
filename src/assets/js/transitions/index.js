@@ -1,8 +1,7 @@
-import Barba from './Barba';
-// import PageTransition from './PageTransition'
-import Prevent from './Prevent';
+import Transition from './Transition';
+import ScrollTo from './ScrollTo';
 
 export { 
-    Barba,
-    Prevent
+    Transition,
+    ScrollTo
 };

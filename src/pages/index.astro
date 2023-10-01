@@ -2,158 +2,82 @@
 import Layout from '/src/layouts/Doc.astro';
 
 ---
-<Layout title="Welcome to Astro.">
-<h1 class="t-page__title">Breakpoints</h1>
+<Layout title="Introduction">
+<h1 class="t-page__title">はじめに</h1>
 
 <section class="t-section">
-    <h3 class="t-section__heading">Overview</h3>
-    <p>
-        Breakpointのデフォルトは以下の表の通りです。
-    </p>
-    
-    <table class="t-table">
-        <thead>
-            <tr>
-                <th>Breakpoint</th>
-                <th>Class infix</th>
-                <th>Dimensions</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Extra extra small</td>
-                <td><code>xxs</code></td>
-                <td><span class="em">≥375px</span></td>
-            </tr>
-            <tr>
-                <td>Extra small</td>
-                <td><code>xs</code></td>
-                <td><span class="em">≥414px</span></td>
-            </tr>
-            <tr>
-                <td>Small</td>
-                <td><code>sm</code></td>
-                <td><span class="em">≥576px</span></td>
-            </tr>
-            <tr>
-                <td>Medium</td>
-                <td><code>md</code></td>
-                <td><span class="em">≥768px</span></td>
-            </tr>
-            <tr>
-                <td>Large</td>
-                <td><code>lg</code></td>
-                <td><span class="em">≥992px</span></td>
-            </tr>
-            <tr>
-                <td>Extra large</td>
-                <td><code>xl</code></td>
-                <td><span class="em">≥1200px</span></td>
-            </tr>
-            <tr>
-                <td>Extra extra large</td>
-                <td><code>xxl</code></td>
-                <td><span class="em">≥1400px</span></td>
-            </tr>
-        </tbody>
-    </table>
+<h3 class="t-section__heading">ダウンロード</h3>
+<p class="mt-20">
+    新たな開発環境をGitHubより入手できます。また、Referenceより使用方法を確認ください。
+</p>
+<p class="mt-20">
+    <a href="https://github.com/Will-Style/Astro-Boilerplate" target="_blank" class="c-button c-button--fill"><span>GitHub</span></a>
+    <a href="http://boilerplate.willstyle.biz/" target="_blank" class="c-button c-button--fill ml-5"><span>Reference</span></a>
+</p>
+<ol class="t-ordering-list mt-40">
+    <li>開発環境に<a href="https://docs.astro.build/ja/getting-started/" target="_blank">Astro</a>を導入しています。</li>
+    <li>CSSフレームワークからBootstrapを外しています。</li>
+    <li>独自のフレームワークの導入をしています。</li>
+    <li>従来どおり静的構築→WordPress用のフレームワークです。</li>
+</ol>
 
-</section>
-<section class="t-section">
-    <h3 class="t-section__heading">Variables</h3>
-    <p>細かく変更したい場合は <span class="em">src/scss/Boilerplate/global/variables.scss</span> の値を変更してください。</p>
-<pre class="code">
-<code class="SCSS">// src/scss/Boilerplate/global/variables.scss
-$grid-breakpoints: (
-    min: 0,
-    xxs: 375px,
-    xs:  414px,
-    sm:  576px,
-    md:  768px,
-    lg:  992px,
-    xl:  1200px,
-    xxl: 1400px
-);</code></pre>
 </section>
 
 <section class="t-section">
-    <h3 class="t-section__heading">Mixin</h3>
-    <p>メディアクエリのmixinを使用する場合は下記のようにします。</p>
-
-<h4 class="t-section__heading-4 mb-0">Min</h4>
-<p class="my-0">Breakpoint以上に適用させたい場合</p>
-<pre class="code">
-<code class="SCSS">// ※mixinや変数の使用にはファイルの先頭に下記が必須です
-&#064;use "../global" as *;
-
-.foo&#123;
-    &#064;include media-min(lg)&#123;
-        ...
-    &#125;
-&#125;
-
-// 992px以上に適用
-&#064;media(min-width:992px)&#123;
-    .foo&#123;
-        ...
-    &#125;
-&#125;
-</code></pre>
-
-<h4 class="t-section__heading-4 mb-0">Max</h4>
-<p class="my-0">Breakpoint以下に適用させたい場合</p>
-<pre class="code"><code class="SCSS">&#064;use "../global" as *;
-
-.foo&#123;
-    &#064;include media-max(lg)&#123;
-        ...
-    &#125;
-&#125;
-
-// 991px以下に適用
-&#064;media(max-width:991.98px)&#123;
-    .foo&#123;
-        ...
-    &#125;
-&#125;
-</code></pre>
-
-<h4 class="t-section__heading-4 mb-0">Only</h4>
-<p class="my-0">Breakpointのときだけに適用させたい場合</p>
-<pre class="code"><code class="SCSS">&#064;use "../global" as *;
-
-.foo&#123;
-    &#064;include media-only(md)&#123;
-        ...
-    &#125;
-&#125;
-
-// 768px〜991pxまでの間に適用
-&#064;media(min-width: 768px) and (max-width: 991.98px) &#123;
-    .foo&#123;
-        ...
-    &#125;
-&#125;
-</code></pre>
-
-<h4 class="t-section__heading-4 mb-0">Between</h4>
-<p class="my-0">指定したBreakpointの間だけに適用させたい場合</p>
-<pre class="code"><code class="SCSS">&#064;use "../global" as *;
-
-.foo&#123;
-    &#064;include media-between(md, xl)&#123;
-        ...
-    &#125;
-&#125;
-
-// 768px〜1199pxまでの間に適用
-&#064;media (min-width: 768px) and (max-width: 1199.98px) &#123;
-    .foo&#123;
-        ...
-    &#125;
-&#125;
-</code></pre>
+<h3 class="t-section__heading">VS Code拡張機能のインストール</h3>
+<p>Astroで検索し、<a href="https://marketplace.visualstudio.com/items?itemName=astro-build.astro-vscode" target="_blank">Astro拡張機能</a>をインストール</p>
+<pre class="code mt-20">
+<code class="shell">Astro
+Language support for Astro</code></pre>
 </section>
+
+<section class="t-section">
+<h3 class="t-section__heading">使い方</h3>
+<h4 class="t-section__sub">パッケージのインストール</h4>
+<pre class="code mt-10">
+<code class="shell">yarn install</code></pre>
+<h4 class="t-section__sub">開発コマンド</h4>
+<pre class="code mt-10">
+<code class="shell">yarn dev</code></pre>
+<h4 class="t-section__sub">ビルドコマンド</h4>
+<pre class="code mt-10">
+<code class="shell">yarn build
+yarn prod</code></pre>
+</section>
+
+<section class="t-section">
+<h3 class="t-section__heading">構造</h3>
+<p>ファイル構成は以下のようになっています。</p>
+<pre class="code mt-20">
+<code class="text">.env - 環境変数ファイル
+.eslintrc.cjs - eslint設定ファイル
+.stylelintrc.json - stylelint設定ファイル
+astro.config.mjs - astro設定ファイル
+dist/ - build時に生成される
+public/ - ルートに配置したいファイル置き場（ビルド時にそのままコピーされる）
+src/
+  └ assets/
+    └ images/ - Astroから呼び出すための画像の配置(ルートに配置したい場合は/public/assets/へ)
+    └ scss/
+      └ Boilerplate/ - 独自CSSフレームワーク
+      └ component/ - コンポーネント用SCSSファイルの格納
+      └ foundation/ - ライブラリのCSSファイル
+      └ global/ - 設定関連のファイルの格納
+      └ layout/ - レイアウト用SCSSファイルの格納
+      └ project/ - 各ページ用SCSSファイルの格納
+      └ utilities/ - 標準ライブラリ（サイトでよく使うSCSSをまとめています）
+      └ style.scss
+    └ js/
+      └ forms/ - フォームに関するJSファイル
+      └ models/ - 開発時に配置するJSファイル
+      └ transitions/ - 画面遷移用のJSファイル
+      └ utilities/ - 標準ライブラリ（サイトでよく使うコードをまとめています）
+      └ app.js
+  └ components/
+  └ layouts/
+  └ pages/</code></pre>
+</section>
+
 
 
 </Layout>

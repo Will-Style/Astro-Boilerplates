@@ -1,4 +1,4 @@
-@use '../Boilerplate/foundation/mixins' as *;
+@use '../__Boilerplates/foundation/_bp-mixins' as *;
 @use './valiables' as *;
 @use './config' as *;
 /**
@@ -21,29 +21,46 @@
     --font-family: -apple-system, blinkmacsystemfont, 'Helvetica Neue',
         hiragino sans, 'ヒラギノ角ゴ ProN W3', hiragino kaku gothic pron,
         'Yu Gothic', yugothic, verdana, meiryo, 'M+ 1p', sans-serif;
+    --font-bold: 600;
+    --font-regular: 400;
+    --font-normal: 400;
     /**
     *  アイコンフォントファミリー
     */
     --icon-font-family: 'Material Symbols Outlined';
 
     /**
+    *   ヘッダー
+    **/
+    --header-height-top: 100px;
+    --header-height-lg: 75px;
+    --header-height-md: 65px;
+    --header-height-sm: 55px;
+    /**
     * フォーム関連
     */
-    // --input-height:40px;
+    --input-height: 45px;
     // --input-padding-y: .3rem;
     // --input-padding-x: .7rem;
+    // --color-label:#888;
+
+    // 必須の背景色
+    // --form-require-color: #f24646;
+
+    --input-border-color: var(--color-gray-light);
+    --input-submit-disabled-bg: #aaa;
     // --input-border-width: 1px;
     // --input-border-radius: 6px;
 
-    /**
-    * Sidebar
-    * 固定サイドバーがある場合のサイドバーの幅の設定。設定した値を.containerの幅から計算し、自動的に引きます。
-    */
-    --sidebar-width: 0;
-
+    // フォームのフォント
+    //--input-font-family: system-ui, 'Segoe UI', roboto, 'Helvetica Neue',
+    // 'Noto Sans', 'Liberation Sans', arial, sans-serif, 'Helvetica Neue',
+    // hiragino sans, 'ヒラギノ角ゴ ProN W3', hiragino kaku gothic pron,
+    // 'Yu Gothic', yugothic, verdana, meiryo, 'M+ 1p', sans-serif;
     /**
     * カラー関係
     */
+    // ダークモードで構築する場合
     @if ($enable-dark) {
         /**
         * Form系の変数
@@ -68,8 +85,8 @@
         /**
         * Link
         */
-        --link-color: #3b57e8;
-        --link-hover-color: #2042f1;
+        --link-color: #0e7ae0;
+        --link-hover-color: #0b67bd;
     }
 
     /**
@@ -87,11 +104,9 @@
     /**
     * Breadcrumbs
     */
-    // --breadcrumb-justify-content:flex-start;
     // --breadcrumb-padding-x: 0;
     // --breadcrumb-padding-y: 0;
     // --breadcrumb-margin-bottom: 0;
-    // --breadcrumb-font-size: calc(14 / 16 * 1rem);
     // --breadcrumb-bg: transparent;
     // --breadcrumb-border-radius: 0;
     // --breadcrumb-divider: "/";
@@ -102,6 +117,9 @@
     /**
     *   Paginantion
     */
+    --pagination-justify-content: center;
+    // --pagination-border-radius: 6px;
+    // --pagination-border-color: var(--color-gray-light);
     // --pagination-wrapper-margin:0;
     // --pagination-wrapper-padding:1rem 0 0;
     // --pagination-justify-content:flex-start;

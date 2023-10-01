@@ -10,122 +10,149 @@ import Layout from '/src/layouts/Doc.astro';
         <p>
             EasingはMixinとCSS Animation用の関数を用意しています。
         </p>
-        <table class="t-table">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th width="60%">Animation</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <th>easeInSine</th>
-                    <td><div class="ball easeInSine"></div></td>
-                </tr>
-                <tr>
-                    <th>easeOutSine</th>
-                    <td><div class="ball easeOutSine"></div></td>
-                </tr>
-                <tr>
-                    <th>easeInOutSine</th>
-                    <td><div class="ball easeInOutSine"></div></td>
-                </tr>
-                <tr>
-                    <th>easeInQuad</th>
-                    <td><div class="ball easeInQuad"></div></td>
-                </tr>
-                <tr>
-                    <th>easeOutQuad</th>
-                    <td><div class="ball easeOutQuad"></div></td>
-                </tr>
-                <tr>
-                    <th>easeInOutQuad</th>
-                    <td><div class="ball easeInOutQuad"></div></td>
-                </tr>
-                <tr>
-                    <th>easeInCubic</th>
-                    <td><div class="ball easeInCubic"></div></td>
-                </tr>
-                <tr>
-                    <th>easeOutCubic</th>
-                    <td><div class="ball easeOutCubic"></div></td>
-                </tr>
-                <tr>
-                    <th>easeInOutCubic</th>
-                    <td><div class="ball easeInOutCubic"></div></td>
-                </tr>
-                <tr>
-                    <th>easeInQuart</th>
-                    <td><div class="ball easeInQuart"></div></td>
-                </tr>
-                <tr>
-                    <th>easeOutQuart</th>
-                    <td><div class="ball easeOutQuart"></div></td>
-                </tr>
-                <tr>
-                    <th>easeInOutQuart</th>
-                    <td><div class="ball easeInOutQuart"></div></td>
-                </tr>
-                <tr>
-                    <th>easeInQuint</th>
-                    <td><div class="ball easeInQuint"></div></td>
-                </tr>
-                <tr>
-                    <th>easeOutQuint</th>
-                    <td><div class="ball easeOutQuint"></div></td>
-                </tr>
-                <tr>
-                    <th>easeInOutQuint</th>
-                    <td><div class="ball easeInOutQuint"></div></td>
-                </tr>
-                <tr>
-                    <th>easeInExpo</th>
-                    <td><div class="ball easeInExpo"></div></td>
-                </tr>
-                <tr>
-                    <th>easeOutExpo</th>
-                    <td><div class="ball easeOutExpo"></div></td>
-                </tr>
-                <tr>
-                    <th>easeInOutExpo</th>
-                    <td><div class="ball easeInOutExpo"></div></td>
-                </tr>
-                <tr>
-                    <th>easeInCirc</th>
-                    <td><div class="ball easeInCirc"></div></td>
-                </tr>
-                <tr>
-                    <th>easeOutCirc</th>
-                    <td><div class="ball easeOutCirc"></div></td>
-                </tr>
-                <tr>
-                    <th>easeInOutCirc</th>
-                    <td><div class="ball easeInOutCirc"></div></td>
-                </tr>
-                <tr>
-                    <th>easeInBack</th>
-                    <td><div class="ball easeInBack"></div></td>
-                </tr>
-                <tr>
-                    <th>easeOutBack</th>
-                    <td><div class="ball easeOutBack"></div></td>
-                </tr>
-                <tr>
-                    <th>easeInOutBack</th>
-                    <td><div class="ball easeInOutBack"></div></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <div class="mb-40">
-
-        <h3 class="t-section__heading">Usage</h3>
         <p>
-            第2引数以降はカンマ区切りでtransition-propertyを指定できます。<br>
+            mixinの第2引数以降はカンマ区切りでtransition-propertyを指定できます。<br>
             allの場合はallと指定してください。
         </p>
-        
+<pre class="code language-SCSS"><code class="SCSS">// mixinでCSS Transitionを指定できます。
+@include easeOutExpo(.6s,background-color,color);
+
+// CSSアニメーションでcubic-bezierを呼び出すことができます。
+animation: animation-name 2s var(--easeInOutSine) 0s infinite ;    
+</code></pre>
+        <div class="table-responsive">
+            <table class="t-table mt-30">
+                <thead>
+                    <tr>
+                        <th>Mixin name</th>
+                        <th>CSS Variable Name</th>
+                        <th width="40%">Animation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>easeInSine</th>
+                        <td><span class="em">var(--easeInSine)</span></td>
+                        <td><div class="ball easeInSine"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeOutSine</th>
+                        <td><span class="em">var(--easeOutSine)</span></td>
+                        <td><div class="ball easeOutSine"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeInOutSine</th>
+                        <td><span class="em">var(--easeInOutSine)</span></td>
+                        <td><div class="ball easeInOutSine"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeInQuad</th>
+                        <td><span class="em">var(--easeInQuad)</span></td>
+                        <td><div class="ball easeInQuad"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeOutQuad</th>
+                        <td><span class="em">var(--easeOutQuad)</span></td>
+                        <td><div class="ball easeOutQuad"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeInOutQuad</th>
+                        <td><span class="em">var(--easeInOutQuad)</span></td>
+                        <td><div class="ball easeInOutQuad"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeInCubic</th>
+                        <td><span class="em">var(--easeInCubic)</span></td>
+                        <td><div class="ball easeInCubic"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeOutCubic</th>
+                        <td><span class="em">var(--easeOutCubic)</span></td>
+                        <td><div class="ball easeOutCubic"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeInOutCubic</th>
+                        <td><span class="em">var(--easeInOutCubic)</span></td>
+                        <td><div class="ball easeInOutCubic"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeInQuart</th>
+                        <td><span class="em">var(--easeInQuart)</span></td>
+                        <td><div class="ball easeInQuart"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeOutQuart</th>
+                        <td><span class="em">var(--easeOutQuart)</span></td>
+                        <td><div class="ball easeOutQuart"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeInOutQuart</th>
+                        <td><span class="em">var(--easeInOutQuart)</span></td>
+                        <td><div class="ball easeInOutQuart"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeInQuint</th>
+                        <td><span class="em">var(--easeInQuint)</span></td>
+                        <td><div class="ball easeInQuint"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeOutQuint</th>
+                        <td><span class="em">var(--easeOutQuint)</span></td>
+                        <td><div class="ball easeOutQuint"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeInOutQuint</th>
+                        <td><span class="em">var(--easeInOutQuint)</span></td>
+                        <td><div class="ball easeInOutQuint"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeInExpo</th>
+                        <td><span class="em">var(--easeInExpo)</span></td>
+                        <td><div class="ball easeInExpo"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeOutExpo</th>
+                        <td><span class="em">var(--easeOutExpo)</span></td>
+                        <td><div class="ball easeOutExpo"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeInOutExpo</th>
+                        <td><span class="em">var(--easeInOutExpo)</span></td>
+                        <td><div class="ball easeInOutExpo"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeInCirc</th>
+                        <td><span class="em">var(--easeInCirc)</span></td>
+                        <td><div class="ball easeInCirc"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeOutCirc</th>
+                        <td><span class="em">var(--easeOutCirc)</span></td>
+                        <td><div class="ball easeOutCirc"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeInOutCirc</th>
+                        <td><span class="em">var(--easeInOutCirc)</span></td>
+                        <td><div class="ball easeInOutCirc"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeInBack</th>
+                        <td><span class="em">var(--easeInBack)</span></td>
+                        <td><div class="ball easeInBack"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeOutBack</th>
+                        <td><span class="em">var(--easeOutBack)</span></td>
+                        <td><div class="ball easeOutBack"></div></td>
+                    </tr>
+                    <tr>
+                        <th>easeInOutBack</th>
+                        <td><span class="em">var(--easeInOutBack)</span></td>
+                        <td><div class="ball easeInOutBack"></div></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 </Layout>

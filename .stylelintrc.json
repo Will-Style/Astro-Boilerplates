@@ -19,6 +19,9 @@
     "scss/comment-no-empty" : null,
     "scss/at-if-no-null" : null,
     "scss/operator-no-newline-after" : null,
-    "order/properties-order" :null
+    "order/properties-order" :null,
+    "block-no-empty": null,
+    "property-no-unknown": null,
+    "no-duplicate-selectors":null
   }
 }

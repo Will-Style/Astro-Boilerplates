@@ -1,7 +1,7 @@
 ---
 import Layout from '/src/layouts/Doc.astro';
 ---
-<Layout >
+<Layout title="Tab">
 <div class="py-30">
     
     <h1 class="t-page__title">Tab</h1>
@@ -10,21 +10,21 @@ import Layout from '/src/layouts/Doc.astro';
         <div class="mb-20">
             <h3 class="t-page__heading">Default</h3>
             <div class="c-tab" data-tab>
-                <div class="c-tab__nav" data-tab-list>
-                    <button data-tab-item aria-controls="tab01" type="button" class="c-tab__nav--item">tab01</button>
-                    <button data-tab-item aria-controls="tab02" type="button" class="c-tab__nav--item">tab02</button>
-                    <button data-tab-item aria-controls="tab03" type="button" class="c-tab__nav--item">tab03</button>
+                <div data-tab-list>
+                    <button data-tab-item aria-controls="tab01" type="button">tab01</button>
+                    <button data-tab-item aria-controls="tab02" type="button">tab02</button>
+                    <button data-tab-item aria-controls="tab03" type="button">tab03</button>
                 </div>
             
-                <div data-tab-pane id="tab01" class="c-tab__pane">
+                <div data-tab-pane id="tab01">
                     <h4>Tab01</h4>
                     <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto unde consequatur accusamus quae atque? Distinctio, necessitatibus impedit ipsum, itaque id corrupti error, sunt odio facere architecto suscipit aliquam veniam delectus?</p>
                 </div>
-                <div data-tab-pane id="tab02" class="c-tab__pane">
+                <div data-tab-pane id="tab02">
                     <h4>Tab02</h4>
                     <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto unde consequatur accusamus quae atque? Distinctio, necessitatibus impedit ipsum, itaque id corrupti error, sunt odio facere architecto suscipit aliquam veniam delectus?</p>
                 </div>
-                <div data-tab-pane id="tab03" class="c-tab__pane">
+                <div data-tab-pane id="tab03">
                     <h4>Tab03</h4>
                     <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto unde consequatur accusamus quae atque? Distinctio, necessitatibus impedit ipsum, itaque id corrupti error, sunt odio facere architecto suscipit aliquam veniam delectus?</p>
                 </div>
@@ -39,45 +39,45 @@ import Layout from '/src/layouts/Doc.astro';
         </div>
 <pre class="code">
 <code class="html">&lt;div class=&quot;c-tab&quot; data-tab&gt;
-    &lt;div class=&quot;c-tab__nav&quot; data-tab-list&gt;
-        &lt;button data-tab-item aria-controls=&quot;tab01&quot; type=&quot;button&quot; class=&quot;c-tab__nav--item&quot;&gt;tab01&lt;/button&gt;
-        &lt;button data-tab-item aria-controls=&quot;tab02&quot; type=&quot;button&quot; class=&quot;c-tab__nav--item&quot;&gt;tab02&lt;/button&gt;
-        &lt;button data-tab-item aria-controls=&quot;tab03&quot; type=&quot;button&quot; class=&quot;c-tab__nav--item&quot;&gt;tab03&lt;/button&gt;
+    &lt;div data-tab-list&gt;
+        &lt;button data-tab-item aria-controls=&quot;tab01&quot; type=&quot;button&quot;&gt;tab01&lt;/button&gt;
+        &lt;button data-tab-item aria-controls=&quot;tab02&quot; type=&quot;button&quot;&gt;tab02&lt;/button&gt;
+        &lt;button data-tab-item aria-controls=&quot;tab03&quot; type=&quot;button&quot;&gt;tab03&lt;/button&gt;
     &lt;/div&gt;
 
-    &lt;div data-tab-pane id=&quot;tab01&quot; class=&quot;c-tab__pane&quot;&gt;
+    &lt;div data-tab-pane id=&quot;tab01&quot;&gt;
         &lt;h4&gt;Tab01&lt;/h4&gt;
-        &lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipisicing elit. ...&lt;/p&gt;
+        &lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto unde consequatur accusamus quae atque? Distinctio, necessitatibus impedit ipsum, itaque id corrupti error, sunt odio facere architecto suscipit aliquam veniam delectus?&lt;/p&gt;
     &lt;/div&gt;
-    &lt;div data-tab-pane id=&quot;tab02&quot; class=&quot;c-tab__pane&quot;&gt;
+    &lt;div data-tab-pane id=&quot;tab02&quot;&gt;
         &lt;h4&gt;Tab02&lt;/h4&gt;
-        &lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipisicing elit. ...&lt;/p&gt;
+        &lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto unde consequatur accusamus quae atque? Distinctio, necessitatibus impedit ipsum, itaque id corrupti error, sunt odio facere architecto suscipit aliquam veniam delectus?&lt;/p&gt;
     &lt;/div&gt;
-    &lt;div data-tab-pane id=&quot;tab03&quot; class=&quot;c-tab__pane&quot;&gt;
+    &lt;div data-tab-pane id=&quot;tab03&quot;&gt;
         &lt;h4&gt;Tab03&lt;/h4&gt;
-        &lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipisicing elit. ...&lt;/p&gt;
+        &lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto unde consequatur accusamus quae atque? Distinctio, necessitatibus impedit ipsum, itaque id corrupti error, sunt odio facere architecto suscipit aliquam veniam delectus?&lt;/p&gt;
     &lt;/div&gt;
 &lt;/div&gt;
 </code>
 </pre>
         
 
-            <div class="c-tab" data-tab>
-                <div class="c-tab__nav" data-tab-list>
-                    <button data-tab-item aria-controls="tab-a" type="button" class="c-tab__nav--item">tab.A</button>
-                    <button data-tab-item aria-controls="tab-b" type="button" class="c-tab__nav--item -tab-active">tab.B</button>
-                    <button data-tab-item aria-controls="tab-c" type="button" class="c-tab__nav--item">tab.C</button>
+            <div data-tab>
+                <div data-tab-list>
+                    <button data-tab-item aria-controls="tab-a" type="button">tab.A</button>
+                    <button data-tab-item aria-controls="tab-b" type="button" class="-tab-active">tab.B</button>
+                    <button data-tab-item aria-controls="tab-c" type="button">tab.C</button>
                 </div>
 
-                <div data-tab-pane id="tab-a" class="c-tab__pane">
+                <div data-tab-pane id="tab-a">
                     <h4>Tab.A</h4>
                     <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto unde consequatur accusamus quae atque? Distinctio, necessitatibus impedit ipsum, itaque id corrupti error, sunt odio facere architecto suscipit aliquam veniam delectus?</p>
                 </div>
-                <div data-tab-pane id="tab-b" class="c-tab__pane -tab-active">
+                <div data-tab-pane id="tab-b" class="-tab-active">
                     <h4>Tab.B</h4>
                     <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto unde consequatur accusamus quae atque? Distinctio, necessitatibus impedit ipsum, itaque id corrupti error, sunt odio facere architecto suscipit aliquam veniam delectus?</p>
                 </div>
-                <div data-tab-pane id="tab-c" class="c-tab__pane">
+                <div data-tab-pane id="tab-c">
                     <h4>Tab.C</h4>
                     <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto unde consequatur accusamus quae atque? Distinctio, necessitatibus impedit ipsum, itaque id corrupti error, sunt odio facere architecto suscipit aliquam veniam delectus?</p>
                 </div>

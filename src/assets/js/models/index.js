@@ -1,9 +1,7 @@
-import Accordion from "./Accordion";
-import AddClass from "./AddClass";
-import Tab from "./Tab";
 
+import Header from "./Header";
+import Top from "./Top";
 export { 
-    Accordion,
-    AddClass,
-    Tab
+    Header,
+    Top,
 };

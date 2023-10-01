@@ -10,7 +10,7 @@ import Layout from '/src/layouts/Doc.astro';
         Breakpointのデフォルトは以下の表の通りです。
     </p>
     
-    <table class="t-table">
+    <table class="t-table mt-30">
         <thead>
             <tr>
                 <th>Breakpoint</th>
@@ -49,11 +49,6 @@ import Layout from '/src/layouts/Doc.astro';
                 <td><code>2xl</code></td>
                 <td><span class="em">≥1400px</span></td>
             </tr>
-            <tr>
-                <td>3 Extra large</td>
-                <td><code>3xl</code></td>
-                <td><span class="em">≥1600px</span></td>
-            </tr>
         </tbody>
     </table>
 
@@ -68,8 +63,7 @@ import Layout from '/src/layouts/Doc.astro';
     'md': 768px,
     'lg': 1024px,
     'xl': 1280px,
-    '2xl': 1400px,
-    '3xl': 1600px
+    '2xl': 1400px
 );</code></pre>
 </section>
 
@@ -98,7 +92,9 @@ import Layout from '/src/layouts/Doc.astro';
 </code></pre>
 
 <h4 class="t-section__title">Max</h4>
-<p class="mt-10">Breakpoint以下に適用させたい場合</p>
+<p class="mt-10">Breakpoint以下に適用させたい場合<br>
+    ※2xlなど数字が始まりの場合は @include mq-max('2xl') のように文字列で指定する必要があります。
+</p>
 <pre class="code"><code class="SCSS">.foo&#123;
     &#064;include mq-max(lg)&#123;
         ...
