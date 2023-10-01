@@ -25,8 +25,8 @@ export default class {
         }
         
         this.run(document);
-        this.sidebar(document);
-        this.codes(document);
+        this.sidebar(document)
+        this.codes(document)
 
     }
     run(d) {
@@ -82,7 +82,7 @@ export default class {
     }
     codes(){
 
-        const codes = document.querySelectorAll('pre.code ');
+        const codes = document.querySelectorAll('pre.code ')
 
         codes.forEach(code => {
             OverlayScrollbars(code, 
@@ -101,6 +101,6 @@ export default class {
                 }
             });
 
-        });
+        })
     }
 }
