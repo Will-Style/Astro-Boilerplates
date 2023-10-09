@@ -7,7 +7,7 @@
 	<title>Astro - Astro Bilerplate</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Inter:wght@400;700&DM+Mono&display=swap">
+	<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;500&family=Noto+Sans+JP:wght@400;600&family=Onest:wght@400;600&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 	<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.5.1/build/highlight.min.js"></script>
 	<link rel="stylesheet" href="/assets/css/style.css" />
@@ -29,7 +29,7 @@
 						<li><a href="/">Introduction</a></li>
 						<li><a href="/astro/">Astro</a></li>
 						<li><a href="/config/">Config</a></li>
-						<li><a href="/variables">CSS Variables</a></li>
+						<li><a href="/mixins/">Mixins</a></li>
 						<li><a href="/fontsize/">FontSize</a></li>
 						<li><a href="/easing/">Easing</a></li>
 					</ul>
@@ -58,10 +58,6 @@
 						<li><a href="/hide/">Hide</a></li>
 						<li><a href="/spacing/">Spacing</a></li>
 					</ul>
-					<h3 class="t-side__heading">Others</h3>
-					<ul class="t-side__nav">
-						<li><a href="/form/">Form</a></li>
-					</ul>
 					<ul class="t-side__nav">
 						<li><a href="/check/" target="_blank">Check</a></li>
 					</ul>
@@ -88,6 +84,31 @@ import Layout from '/src/layouts/Layout.astro';
 </code></pre>
 					<p> レイアウト内の&lt;slot /&gt;の箇所に展開されます。 </p>
 					<pre class="code mt-20"><code class="text">&lt;slot /&gt;
+</code></pre>
+				</section>
+				<section class="t-section">
+					<h3 class="t-section__heading">変数の渡し方</h3>
+					<p> ページごとに内容を変えたい場合は変数を受け渡すことができます。<br> 主にタイトルやヘッダーやフッターを非表示にしたい場合などに使います。 </p>
+					<pre class="code mt-20"><code class="text">&lt;Layout title=&quot;Page Title&quot;&gt;&lt;/Layout&gt;</code></pre>
+					<p> 指定した変数を受け取ったastroファイル内で下記のように記述することで使用可能です。 </p>
+					<pre class="code mt-20"><code>---
+export interface Props &#123;
+    title: string;
+&#125;
+const &#123; title &#125; = Astro.props;
+
+---
+// 変数は波括弧で使用可能です。
+&lt;title&gt;&#123;title&#125;&lt;/title&gt;
+</code></pre>
+				</section>
+				<section class="t-section">
+					<h3 class="t-section__heading">コンポーネント</h3>
+					<p> コンポーネントも同様にimportし、タグの形式で指定することで展開できます。 </p>
+					<pre class="code mt-20"><code>---
+import Aside from '/src/components/Aside.astro';
+---
+&lt;Aside&gt;&lt;/Aside&gt;
 </code></pre>
 				</section>
 			</div>

@@ -7,7 +7,7 @@
 	<title>Config - Astro Bilerplate</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Inter:wght@400;700&DM+Mono&display=swap">
+	<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;500&family=Noto+Sans+JP:wght@400;600&family=Onest:wght@400;600&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 	<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.5.1/build/highlight.min.js"></script>
 	<link rel="stylesheet" href="/assets/css/style.css" />
@@ -29,7 +29,7 @@
 						<li><a href="/">Introduction</a></li>
 						<li><a href="/astro/">Astro</a></li>
 						<li><a href="/config/">Config</a></li>
-						<li><a href="/variables">CSS Variables</a></li>
+						<li><a href="/mixins/">Mixins</a></li>
 						<li><a href="/fontsize/">FontSize</a></li>
 						<li><a href="/easing/">Easing</a></li>
 					</ul>
@@ -58,10 +58,6 @@
 						<li><a href="/hide/">Hide</a></li>
 						<li><a href="/spacing/">Spacing</a></li>
 					</ul>
-					<h3 class="t-side__heading">Others</h3>
-					<ul class="t-side__nav">
-						<li><a href="/form/">Form</a></li>
-					</ul>
 					<ul class="t-side__nav">
 						<li><a href="/check/" target="_blank">Check</a></li>
 					</ul>
@@ -76,20 +72,147 @@
 			<div class="container pb-40">
 				<h1 class="t-page__title">Config</h1>
 				<section class="t-section">
-					<h3 class="t-section__heading">Overview</h3>
-					<p>
-					</p>
-					<ol class="t-ordering-list">
-						<li>開発環境にAstroを導入しています。</li>
-						<li>CSSフレームワークからBootstrapを外しています。</li>
-						<li>独自のフレームワークの導入をしています。</li>
-					</ol>
+					<h3 class="t-section__heading">Configファイル</h3>
+					<p>下記変数で設定可能です。</p>
+					<pre class="code mt-20" data-file-path="src/assets/scss/global/_config.scss"><code class="scss">// ダークモードを有効にする
+$enable-dark: false;
+
+// Container Utility を使うかどうか
+$enable-container: true;
+// Grid System Utility を使うかどうか
+$enable-grid: true;
+// Flex Utility を使うかどうか
+$enable-flex: true;
+// Spacing Utility を使うかどうか（.mb-10等...）
+$enable-spacing: true;
+// Hide Utility を使うかどうか
+$enable-hide: true;
+// Text Utility を使うかどうか
+$enable-text: true;
+
+// Table Content を使うかどうか
+$enable-table: true;
+// Formを有効にするかどうか
+$enable-form: true;
+
+// Breadcrumb Component CSSを使用するかどうか
+$enable-breadcrumb: true;
+// Tab Component CSSを使用するかどうか
+$enable-tab: true;
+// Accordion Component CSSを使用するかどうか
+$enable-accordion: true;
+// Pagination Component CSSを使用するかどうか
+$enable-pagination: true;
+
+$enable-wp-blocks: true;
+</code></pre>
 				</section>
 				<section class="t-section">
-					<h3 class="t-section__heading">VS Code拡張機能のインストール</h3>
-					<p>Astroで検索し、Astro拡張機能をインストール</p>
-					<pre class="code mt-20"><code class="text">Astro
-Language support for Astro</code></pre>
+					<h3 class="t-section__heading">Valiablesファイル</h3>
+					<p>Break Pointの設定</p>
+					<pre class="code mt-20" data-file-path="src/assets/scss/global/_valiables.scss"><code class="scss">$grid-breakpoints: (
+    'min': 0,
+    'xs': 414px,
+    'sm': 576px,
+    'md': 768px,
+    'lg': 1024px,
+    'xl': 1280px,
+    '2xl': 1400px,
+);
+</code></pre>
+					<p>Containerの設定</p>
+					<pre class="code mt-20" data-file-path="src/assets/scss/global/_valiables.scss"><code class="scss">$container-max-widths: (
+    'sm': 100%,
+    'md': 768px,
+    'lg': 1024px,
+    'xl': 1230px,
+    '2xl': 1360px,
+);
+
+$container-padding: (
+    'min': 20px,
+    'sm': 24px,
+    'xl': 60px,
+);
+</code></pre>
+					<p>Gridの設定</p>
+					<pre class="code mt-20" data-file-path="src/assets/scss/global/_valiables.scss"><code class="scss">// Grid gapの設定 keyがClass名になる
+$gaps: (
+    0: 0,
+    5: 5px,
+    10: 10px,
+    15: 15px,
+    20: 20px,
+    25: 25px,
+    30: 30px,
+    35: 35px,
+    40: 40px,
+    45: 45px,
+    50: 50px,
+    60: 60px,
+);
+
+// グリッドのカラム数
+$grid-columns: 12;
+// グリッドの縦Gap
+$grid-rows-gap: 15px;
+// グリッドの横Gap
+$grid-columns-gap: 15px;</code></pre>
+					<p>Spacingの設定</p>
+					<pre class="code mt-20" data-file-path="src/assets/scss/global/_valiables.scss"><code class="scss">// Spacingを使う際の設定 keyがClass名になる
+$spacers: (
+    0: 0,
+    5: 5px,
+    10: 10px,
+    15: 15px,
+    20: 20px,
+    25: 25px,
+    30: 30px,
+    35: 35px,
+    40: 40px,
+    45: 45px,
+    50: 50px,
+    60: 60px,
+    70: 70px,
+    80: 80px,
+    90: 90px,
+    100: 100px,
+    120: 120px,
+    140: 140px,
+    160: 160px,
+    180: 180px,
+    200: 200px,
+);</code></pre>
+					<p>Colorの設定</p>
+					<pre class="code mt-20" data-file-path="src/assets/scss/global/_valiables.scss"><code class="scss">$colors: (
+    'base': #303234,
+    'bg': #fff,
+    'primary': #0e7ae0,
+    'secondary': #46505d,
+    'danger': #ea1515,
+    'gray': #8f8b98,
+    'gray-light': #eee,
+    // ラジオボタン・チェックボックスのアクティブな状態の色
+    'input-active': #0e7ae0,
+    // フォームのフォーカスリングの色
+    'input-focus': #3a84ef,
+    // フォームのサブミットボタンの色
+    'submit-bg': #0e7ae0,
+    // フォームのサブミットボタンの ホバー時
+    'submit-bg-hover': #0c4dc5,
+
+    // 'twitter': #1da1f2,
+    // 'facebook': #4267b2,
+    // ダークモードの場合
+    // 'base': #fff,
+    // 'bg': #272d33,,,,,,,,,,,,,
+);</code></pre>
+					<p>色は以下の用にしてCSS変数として使用可能です。</p>
+					<pre class="code"><code class="scss">// --color-[name]で定義されています。
+color: var(--color-base) ;
+// rgbとしても定義されています。
+background-color: rgba( var(--color-base-rgb) ,.5);
+</code></pre>
 				</section>
 			</div>
 		</div>

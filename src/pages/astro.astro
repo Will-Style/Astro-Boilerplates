@@ -33,7 +33,42 @@ import Layout from '/src/layouts/Layout.astro';
 </section>
 
 
+<section class="t-section">
+<h3 class="t-section__heading">変数の渡し方</h3>
+<p>
+    ページごとに内容を変えたい場合は変数を受け渡すことができます。<br>
+    主にタイトルやヘッダーやフッターを非表示にしたい場合などに使います。
+</p>
+<pre class="code mt-20">
+<code class="text">&lt;Layout title=&quot;Page Title&quot;&gt;&lt;/Layout&gt;</code></pre>
+
+<p>
+    指定した変数を受け取ったastroファイル内で下記のように記述することで使用可能です。
+</p>
+<pre class="code mt-20"><code>---
+export interface Props &#123;
+    title: string;
+&#125;
+const &#123; title &#125; = Astro.props;
+
+---
+// 変数は波括弧で使用可能です。
+&lt;title&gt;&#123;title&#125;&lt;/title&gt;
+</code></pre>
 </section>
 
+<section class="t-section">
+<h3 class="t-section__heading">コンポーネント</h3>
+
+<p>
+    コンポーネントも同様にimportし、タグの形式で指定することで展開できます。
+</p>
+<pre class="code mt-20"><code>---
+import Aside from '/src/components/Aside.astro';
+---
+&lt;Aside&gt;&lt;/Aside&gt;
+</code></pre>
+</section>
+    
 
 </Layout>
