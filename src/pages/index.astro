@@ -79,5 +79,29 @@ src/
 </section>
 
 
+<section class="t-section">
+<h3 class="t-section__heading">SCSS・JSファイルの作成</h3>
+<p>SCSSファイルは各ディレクトリ内で[_（アンダースコア）]始まりのファイルを作成し、/src/assets/scss/style.scssファイルを再保存することで反映されます。<br>
+mixinを使用する場合はglobal内のファイルをuseする必要があります。</p>
+<pre class="code mt-20"><code class="scss">// SCSSファイルの1行目に下記を記述
+@use '../global/' as *;</code></pre>
+
+<p>JSファイルは各ディレクトリ内でJSファイルを作成し、classをexport defaultし、同ディレクトリ内のindex.jsにてimport/exportすることで反映されます。</p>
+<pre class="code mt-20"><code class="scss">// 例）src/assets/js/models/Top.jsファイルを作成
+export default class {'{'}
+    constructor() {'{'}
+
+    {'}'}
+{'}'}</code></pre>
+
+<pre class="code mt-20"><code class="scss">// 例）src/assets/js/models/index.jsファイル内に下記を追加
+import Top from './Top';
+
+export {'{'}
+    Top,
+{'}'}</code></pre>
+</section>
+
+    
 
 </Layout>
