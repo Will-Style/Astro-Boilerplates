@@ -1,0 +1,123 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Docker">
+<h1 class="t-page__title">Docker</h1>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Dockerとは</h3>
+    
+    <ul class="list-disc">
+        <li>コンテナ型仮想環境を構築できるツール。</li>
+        <li>複数のコンテナを組み合わせて好みの環境をコマンド一発で構築可能。</li>
+        <li>Docker for MacはMac用のGUIツール</li>
+    </ul>
+    <p class="mt-20">
+        <a href="https://matsuand.github.io/docs.docker.jp.onthefly/desktop/mac/install/" target="_blank" class="c-button c-button--fill"><span>Docker for Mac</span></a>
+    </p>
+
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">LocalProxy</h3>
+    
+    <ul class="list-disc">
+        <li>ローカル環境でSSLを使うためにDockerで常時起動しておくためのもの。</li>
+        <li>基本は一度サーバーを立てたら起動しっぱなしでいい。（再インストールなどは必要なし）</li>
+    </ul>
+    <p class="mt-20">
+        <a href="https://github.com/Will-Style/local-proxy" target="_blank" class="c-button c-button--fill"><span>local-proxy</span></a>
+    </p>
+
+    <h4 class="t-section__title">mkcertをインストール</h4>
+<pre class="code"><code>brew install mkcert
+brew install nss
+</code></pre>
+
+<h4 class="t-section__title">認証ファイルの生成</h4>
+<pre class="code"><code>mkcert -install
+mkcert "*.local.localhost"
+</code></pre>
+
+<p class="mt-20 mb-10">生成した認証ファイルをリネームしてcertsフォルダに移動させます</p>
+
+<pre class="code"><code>mv _wildcard.local.localhost.pem ./certs/_wildcard.local.localhost.crt
+mv _wildcard.local.localhost-key.pem ./certs/_wildcard.local.localhost.key</code></pre>
+
+
+<h4 class="t-section__title">Proxyを有効にする</h4>
+
+<pre class="code"><code>docker-compose up -d</code></pre>
+
+
+<h4 class="t-section__title">Proxyを有効にする</h4>
+
+<pre class="code"><code>docker-compose up -d</code></pre>
+
+<p><a href="https://xxx.local.localhost" target="_blank">https://xxx.local.localhost</a>でアクセス可能になります。</p>
+<h4 class="t-section__title">ファイル構成</h4>
+<pre class="code" data-file-path="local-proxy dir"><code>/htdocs 
+    index.html -> 該当URLが見つからない際に表示されるHTMLファイル
+/docker-compose.yml 
+/conf 
+    my-default.conf
+/certs
+    _wildcard.local.localhost.key -> 秘密鍵
+    _wildcard.local.localhost.crt -> 公開鍵</code></pre>
+
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">LAMPP環境</h3>
+    
+    <ul class="list-disc">
+        <li>基本的にWebサーバーに必要なコンテナをまとめたもの。</li>
+        <li>Apache/MySQL/PHP/phpMyAdminを同梱しています。</li>
+        <li>WordPressのテスト環境を構築できるようにしています。</li>
+        <li>DBのネットワークが被ってしまうため複数同時起動ができない仕様になっているので、常時切り替え推奨。</li>
+    </ul>
+    <p class="mt-20">
+        <a href="https://github.com/Will-Style/LAMPP-Docker" target="_blank" class="c-button c-button--fill"><span>LAMPP-Docker</span></a>
+    </p>
+
+    <h4 class="t-section__title">.envファイルを編集</h4>
+<pre class="code" data-file-path=".env"><code>HOST_NAME=example.local.localhost # exampleの部分を任意のドメインに変更
+MYADMIN_HOST_NAME=example-db.local.localhost # exampleの部分を任意のドメインに変更</code></pre>
+
+<h4 class="t-section__title">コンテナを立ち上げ</h4>
+<pre class="code" ><code>docker-compose up -d --build</code></pre>
+
+<p>以降からはDocker For Mac内にて起動・停止ができます。</p>
+
+<h4 class="t-section__title">DBの名前を変更</h4>
+<pre class="code" data-file-path=".env"><code>MYSQL_DATABASE=example</code></pre>
+
+    <h4 class="t-section__title">ファイル構成</h4>
+
+<pre class="code" data-file-path="LAMPP-Docker dir"><code>/source -> ドキュメントルート
+/log
+/docker-compose.yml 
+/docker 
+/.env -> 環境設定ファイル</code></pre>
+
+
+<h4 class="t-section__title">wp-config.phpの設定</h4>
+<pre class="code" data-file-path="wp-config.php"><code>define( 'DB_NAME', 'example' );
+/** Database username */
+define( 'DB_USER', 'root' );
+/** Database password */
+define( 'DB_PASSWORD', 'password' );
+/** Database hostname */
+define( 'DB_HOST', 'mysql' );
+...
+define('WP_HOME','https://example.local.localhost');
+define('WP_SITEURL','https://example.local.localhost/app');
+</code></pre>
+
+
+<h4 class="t-section__title">phpMyAdminのURL</h4>
+<pre class="code"><code>https://example-db.local.localhost</code></pre>
+</section>
+
+
+</Layout>

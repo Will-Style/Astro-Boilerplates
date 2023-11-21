@@ -1,0 +1,208 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Form">
+<h1 class="t-page__title">Form</h1>
+
+<p class="mt-40">
+    従来のMW WP Formではなく、Google reCAPTCHAとVue.jsを併用し、wp_mail関数を使って送信する仕様に変更しました。<br>
+    送信データの保存にはContact Form7のデータ保存用のFlamingoというプラグインを使います。
+</p>
+<section class="t-section">
+    <h3 class="t-section__heading">静的構築</h3>
+    <p>
+        まず静的データにてフォームの構築をしておきます。<br>
+        ※確認画面は同ページ内にて表示される仕様に変更しています。
+    </p>
+    <p class="mt-20">
+        フォームごとにjsファイルを作成し、/src/assets/js/forms/index.jsファイルにてimport/exportをしてください。
+    </p>
+    <pre class="code"><code>// 既存のファイルを複製し、フォームごとに作成
+/src/assets/js/forms/example.js
+</code></pre>
+<pre class="code" data-file-path="src/assets/js/forms/index.js"><code set:text={'import Example from "./Example";\nexport { \n  Example\n};'}></code></pre>
+    <p class="mt-20">
+        フォームのIDを指定することで、内部でVue.jsが有効になります。
+    </p>
+<pre class="code" data-file-path="src/assets/js/forms/example.js"><code>// フォームのIDを指定
+id = "#example-form";
+//内部がVue.jsの対象になる。
+&lt;div id=&quot;example-form&quot;&gt;&lt;/div&gt;
+</code></pre>
+    <p>
+        フォームタグに指定したactionのsendmailの値によってWPにて送信先を切り分けるため、フォームごとに変更します。<br>
+        recaptcha_valueはこのあと設定するサイトキーを指定することでここに自動的に値が入ります。
+    </p>
+    <pre class="code"><code>&lt;form class=&quot;form&quot; method=&quot;post&quot; action=&quot;?sendmail=example&quot; data-form&gt;
+&lt;input type=&quot;hidden&quot; name=&quot;recaptcha_value&quot; value=&quot;&quot;&gt;</code></pre>
+
+<p class="mt-20">
+    v-showディレクティブにて入力画面と確認画面を切り分けています。
+</p>
+<pre class="code"><code>// 入力画面
+&lt;div v-show=&quot;!isConfirm&quot;&gt;&lt;/div&gt;
+// 確認画面
+&lt;div v-show=&quot;isConfirm&quot;&gt;&lt;/div&gt;
+</code></pre>
+
+<h3 class="t-section__title">フィールドの指定とバリデーション</h3>
+<p>
+    基本はinputのnameに指定した名前で送信され、WPにて同様の変数名で受け取れます。<br>
+    なのでname属性には日本語ではなく、半角英数（ハイフンではなくアンダースコア）の名称をつけるようにしてください。<br>
+</p>
+<pre class="code"><code>&lt;input type=&quot;text&quot; name=&quot;name&quot; placeholder=&quot;お名前&quot;&gt;
+</code></pre>
+<p class="mt-20">
+    バリデーションは.form__invalidというクラス名のエラー文字にて表示します。<br>
+    v-ifディレクティブにて同様の名前がtrueになると表示されます。
+</p>
+<pre class="code"><code>&lt;input type=&quot;text&quot; name=&quot;name&quot; placeholder=&quot;お名前&quot; @blur=&quot;notEmpty&quot;&gt;
+&lt;div class=&quot;form__invalid&quot; v-if=&quot;errors.name&quot;&gt;お名前を入力してください。&lt;/div&gt;
+</code></pre>
+<p>
+    バリデーションさせたいフィールド名をerrorsにも指定することでバリデーションが有効になります。<br>
+    ※@blur="notEmpty"と指定することでinputをフォーカスアウトした際に値が空の時にエラーが表示されます。</p>
+<pre class="code" data-file-path="src/assets/js/forms/example.js"><code>// バリデーションする項目を指定する
+const errors = ref(&#123;
+    "name" : null,
+&#125;);</code></pre>
+
+<h3 class="t-section__title">ラジオボタン・チェックボックス</h3>
+<p>
+    @changeにてnotCheckedを指定することで変更した際にバリデーションを効かせることができます。
+</p>
+<pre class="code"><code>&lt;label class=&quot;form__check-label&quot;&gt;
+    &lt;input name=&quot;yesno&quot; type=&quot;radio&quot; value=&quot;はい&quot; @change=&quot;notChecked&quot;&gt;
+    はい
+&lt;/label&gt;
+&lt;label class=&quot;form__check-label&quot;&gt;
+    &lt;input name=&quot;yesno&quot; type=&quot;radio&quot; value=&quot;いいえ&quot; @change=&quot;notChecked&quot;&gt;
+    いいえ
+&lt;/label&gt;
+&lt;div class=&quot;form__invalid&quot; v-if=&quot;errors.yesno&quot;&gt;選択してください。&lt;/div&gt;</code></pre>
+<p>
+    @changeにてnotCheckedAnyを指定することでどれかひとつでもチェックしていないとエラーを表示させることができます。
+</p>
+<pre class="code"><code>&lt;div class=&quot;form__content form__vertical&quot;&gt;
+    &lt;label class=&quot;form__check-label&quot;&gt;&lt;input name=&quot;contact_type&quot; type=&quot;checkbox&quot; value=&quot;お問い合わせ&quot; @change=&quot;notCheckedAny&quot;&gt;
+        お問い合わせ
+    &lt;/label&gt;
+    &lt;label class=&quot;form__check-label&quot;&gt;&lt;input name=&quot;contact_type&quot; type=&quot;checkbox&quot; value=&quot;資料請求&quot; @change=&quot;notCheckedAny&quot;&gt;
+        資料請求
+    &lt;/label&gt;
+&lt;/div&gt;
+&lt;div class=&quot;form__invalid&quot; v-if=&quot;errors.contact_type&quot;&gt;お問い合わせの種類を選択してください。&lt;/div&gt;</code></pre>
+
+<p>※example.jsにはより詳細なフォームの場合（ファイルアップロードなど）の仕様が記載されています。</p>
+<h3 class="t-section__title">確認画面</h3>
+<p>バリデーションにてすべてのエラーが無くなると送信ボタンを押すことができるようになります。<br>
+confirm関数にて表示処理をしています。（isComfirmにtrueを入れるだけ。）</p>
+<p>また、確認画面表示処理では、確認画面への表示用にdata変数にデータを入れています。</p>
+<pre class="code"><code>// 確認画面表示処理
+const confirm = (e) => &#123;
+    ...
+&#125;</code></pre>
+<p>データの表示はv-textディレクティブに代入するだけです。</p>
+<pre class="code"><code>&lt;div v-text=&quot;data.name&quot;&gt;&lt;/div&gt;</code></pre>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Google reCAPTCHA</h3>
+    <p>フォームの送信にはBot対策としてreCAPTCHA v3を導入しています。下記サイトにてドメイン（ xxx.local.localhostも入力 ）を入力し、サイトキーとシークレットキーを作成してください。※WP構築時で大丈夫です。</p>
+    
+    <div class="mt-20">
+        <a href="https://www.google.com/recaptcha/about/" target="_blank" class="c-button c-button--fill"><span>Google reCAPTCHA</span></a>
+    </div>
+
+    <p class="mt-20">フロント側には作成したサイトキーをルートにある.envファイルに記載します。</p>
+    <pre class="code"><code># reCaptchaのサイトキー
+PUBLIC_RECAPTCHA_SITEKEY=サイトキー</code></pre>
+
+<p class="mt-20">WordPress側には作成したシークレットキーをfunctions.phpに記載します。</p>
+    <pre class="code"><code>// RECAPTCHA シークレットキー
+define("RECAPTCHA_SECRET",'シークレットキー');</code></pre>
+</section>
+<section class="t-section">
+    <h3 class="t-section__heading">WordPress側の設定</h3>
+
+    <p>まず必要な固定ページを作り、フロントのソースをペーストします。</p>
+<pre class="code"><code>/pages/contact/index.php
+/pages/contact/error.php
+/pages/contact/complete.php</code></pre>
+    <h4 class="t-section__title">自動返信処理</h4>
+    <p>config/sendmail/sendAutoMail.phpにて自動返信メールの処理をします。<br>
+    コメントにある通りの設定情報を記述します。</p>
+    <pre class="code" data-file-path="config/sendmail/sendAutoMail.php"><code>public $from = "テスト送信者 &lt;info@willstyle.co.jp&gt;";</code></pre>
+
+    <p>送信フォームのactionで指定したsendmailの値が関数名で呼ばれます。</p>
+    <pre class="code"><code>&lt;form action="/?sendmail=contact"&gt;</code></pre>
+
+    <pre class="code" data-file-path="config/sendmail/sendAutoMail.php"><code>/**
+* contactの場合の設定$_GET["sendmail"]で受け取った値で実行される
+*/
+public function contact( $to, $data )&#123;
+
+    // メールのタイトル
+    $subject = "【テスト株式会社】お問い合わせを受付いたしました。";
+    $headers = [];
+    // メールのFromアドレス
+    $headers[] = "From: テスト送信者 &lt;info@willstyle.co.jp&gt;";
+
+    //// 返信先
+    $headers[] = 'Reply-To: テスト送信者 &lt;okuda@willstyle.co.jp&gt;';
+
+    //// CCがあれば
+    // $headers[] = 'Cc: copy_to_1@gmail.com';
+    // $headers[] = 'Cc: copy_to_2@gmail.com';
+
+    //// BCCがあれば
+    // $headers[] = 'Bcc: bcc_to_1@naver.com';
+    // $headers[] = 'Bcc: bcc_to_2@naver.com';
+</code></pre>
+    <p>
+        メールの内容は/config/send/contact/auto-mail.phpに記載した内容に送信データが展開されて送信されます。<br>
+        &#123;$contact_type&#125;の形式で書くことで受け取ったデータを展開できます。
+    </p>
+
+    <pre class="code" data-file-path="config/sendmail/contact/auto-mail.php.php"><code>お問い合わせ項目 : &#123;$contact_type&#125;
+お名前 : &#123;$name&#125;</code></pre>
+    <h4 class="t-section__title">データ保存</h4>
+    <p>
+        送信データをWPに保存するコードはここに記載されています。<br>
+        特に設定を変更する必要はありません。
+    </p>
+
+    <pre class="code" data-file-path="config/sendmail/sendAutoMail.php"><code>// Flamingo Pluginにて保存するメソッド
+if(defined("FLAMINGO_PLUGIN"))&#123;$
+    // 削除するフィールドがあればunsetする
+    unset($_POST['recaptcha_value']);
+
+    $message = new Flamingo_Inbound_Message();
+    $message->add( [
+        "subject" => $_POST['name']. "様 よりお問い合わせ",
+        "from" => $_POST['email'],
+        "from_name" => $_POST['name'],
+        "from_email" => $_POST['email'],
+        "fields" => $_POST,
+        // ※フィールドのkey名は英語のみ使用可能なため注意。
+        // ※配列で指定すればフィールドを保存可能
+    ] );
+&#125;</code></pre>
+
+    <h4 class="t-section__title">管理者宛メール</h4>
+    <p>管理者宛メールの処理は。config/sendmail/sendAdminMail.php内に記載します。<br>
+    記述方法は自動返信とほぼ同じなため、割愛します。</p>
+
+    <h4 class="t-section__title">完了ページの処理</h4>
+    <p>
+        このままでは完了画面に通常アクセスできてしまうのでフォームからの遷移以外はリダイレクトさせる必要があります。
+    </p>
+    <pre class="code" data-file-path="config/sendmail/sendmail-complete.php"><code>// 完了ページのリダイレクト設定
+$form_slugs = [
+    "contact",
+    // フォームの分だけここを増やす
+    "example",
+];</code></pre>
+</section>
+
+</Layout>

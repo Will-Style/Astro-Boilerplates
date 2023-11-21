@@ -1,0 +1,106 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="WordPress">
+<h1 class="t-page__title">WordPress</h1>
+
+<p class="mt-20">ブロックエディタに対応させる、新しい構築環境に対応させる、フォームは独自の送信方法を取る目的で変更を行いました。</p>
+<p class="mt-20">
+    <a href="https://github.com/Will-Style/WordPress-Theme-From-Astro" target="_blank" class="c-button c-button--fill"><span>WP Theme</span></a>
+</p>
+<section class="t-section">
+    <h3 class="t-section__heading">WPの設定について</h3>
+    <p>
+        Gitの容量が大きくなることを懸念してthemeフォルダとwp-config.php、.htaccess以外を除外するようにしました。<br>
+        以前と同様にGitにて該当ファイルをPush後、上記以外のファイルはFTPにてアップロードするようにお願いします。<br>
+        ※_gitignoreファイルに設定を記載しています。ファイル名を.gitignoreに変更し、pushするようにしてください。
+    </p>
+    <pre class="code"><code>/_gitignore -> /.gitignore</code></pre>
+    
+    <p class="mt-20">
+        管理画面のベーシック認証は下記ファイルを編集しファイル名を変更してください。
+    </p>
+    <pre class="code"><code>AuthUserFile /path/to/public_html/app/wp-admin/.htpasswd</code></pre>
+    <pre class="code"><code>/app/wp-admin/_htacesss -> /app/wp-admin/.htacesss</code></pre>
+    
+    <h3 class="t-section__heading">新WPテーマについて</h3>
+    
+    <ul class="list-disc">
+        <li>テーマの名称はstyle.cssにて変更可能。ライセンス等の記載は変えるとテーマが使用できないため必須。<br>
+            （Theme Name -> テーマ名 , Theme URI -> URL ）</li>
+        <li>フォルダ名もクライアントにあわせて任意で変えてもらって構わない。</li>
+        <li>screenshot.png -> テーマのサムネイル（変更必要であれば）1600x1200のサイズ</li>
+    </ul>
+
+    <pre class="code"><code>/wp-content/themes/default
+    /functions.php # キャッシュの設定、RECAPTCHAシークレットキーと各種includeのみ
+    /config/settings.php # WordPressの基本設定やカスタマイズに必要な記述
+    /config/blank-page.php # 別窓で表示させるページ（ヘッダーフッターを読み込まないページ）の設定を記述
+    /config/breadcrumb.php # パンくずリスト breadcrumb();で呼び出せる。
+    /config/deny-list-blocks.js # ブロックエディタで非表示にしたいブロックを記載
+    /config/feed-request.php # カスタム投稿タイプをFeedに含めるための記述
+    /config/get-terms-list.php # カテゴリーリストを呼び出すための関数を記述
+    /config/namespace.php # Barba用のnamespaceの記述
+    /config/new_wp-embed-template.css # WPのリンクを埋め込んだ際のCSSを記述（見た目をカスタマイズしています）
+    /config/pagenavi.php # wp_pagenaviの拡張
+    /config/post-types.php # カスタム投稿タイプの記述
+    /config/sendmail/sendmail.php # メールフォームの送信
+    /config/sendmail/sendmail-complete.php # 完了画面のリダイレクト設定</code></pre>
+
+    <h3 class="t-section__title">トップページについて</h3>
+    <ul class="list-disc mt-10">
+        <li>home.phpに記述する。</li>
+    </ul>
+
+    <h3 class="t-section__title">コンポーネントについて</h3>
+    <ul class="list-disc mt-10">
+        <li>基本的にはcomponentsフォルダに格納して下記で読み込む。</li>
+    </ul>
+    <pre class="code"><code>include( get_template_directory() . "/components/***.php");</code></pre>
+
+
+    <h3 class="t-section__title">固定ページについて</h3>
+    <ul class="list-disc mt-10">
+        <li>固定ページはページを作成しスラッグ名と同じ名前のphpファイルを/pages/内に作成することで読み込まれます。</li>
+        <li>また、pages内に該当のファイルがない場合はWPのコンテンツがそのまま表示されます。<br>
+            ※一部だけブロックエディタで編集してほしいときなどに。</li>
+    </ul>
+    <pre class="code"><code>[例] /about/ -> /pages/about.php または /pages/about/index.php</code></pre>
+
+
+    <h3 class="t-section__title">フォントなどの外部読み込み</h3>
+    <ul class="list-disc mt-10">
+        <li>components/Meta.phpに記載すればheadにインクルードされる</li>
+    </ul>
+
+    <h3 class="t-section__title">ファビコンについて</h3>
+    <ul class="list-disc mt-10">
+        <li>components/Favicons.phpに記載しているため修正が必要であればこちらを修正。</li>
+        <li>FaviconGeneratorにて作成後、icons/に展開。</li>
+    </ul>
+
+    <h3 class="t-section__title">ブロックエディタについて</h3>
+    <ul class="list-disc mt-10">
+        <li>フロントのCSSはimport済み</li>
+        <li>editor-style.cssにCSSを記述することでエディタ内での見た目の変更が可能。</li>
+        <li>LazyBlocksを導入しているためテーマでの作成の場合は /blocks/lazyblock-[name]/block.php ファイルの作成でカスタムブロックを作成可能。<br>
+        <a href="https://olein-design.com/blog/wordpress-lazy-blocks" target="_blank">https://olein-design.com/blog/wordpress-lazy-blocks</a></li>
+    </ul>
+
+    <h3 class="t-section__title">カスタムフィールドについて</h3>
+    <ul class="list-disc mt-10">
+        <li>SmartCustomFiledでもかまわないが、AdvancedCustomFiledにて対応可能であればそちらを利用。<br>
+        ※最も長く更新されている信頼あるプラグインなため。<br>
+        ※投稿の選択や、ループフィールドがないためCustomFieldSuiteとの併用でも可。</li>
+    </ul>
+
+    <h3 class="t-section__title">画像について</h3>
+    <ul class="list-disc mt-10">
+        <li>Converter For Mediaにて画像を圧縮+Webpの生成を有効にする</li>
+    </ul>
+
+
+</section>
+
+
+</Layout>
