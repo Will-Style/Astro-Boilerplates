@@ -5,13 +5,141 @@ import Layout from '/src/layouts/Doc.astro';
 <h1 class="t-page__title">Image</h1>
 
 <p class="mt-40">
-    画像は<span class="em">/src/assets/images/</span>に配置することで<span class="em">/public/assets/images/</span>に圧縮され、jpeg/pngの場合はavifとwebpを同時に生成します。<br>
+    画像は<span class="em">/src/assets/images/</span>に配置することで<span class="em">/public/assets/images/</span>へ書き出されます。<br>
+    圧縮とavif / webpの生成に加えて、<strong>原寸から必要な幅を割り出したレスポンシブ版を生成します</strong>。<br>
     ビルドの際に<span class="em">/public</span>内は<span class="em">/dist</span>へコピーされるので、画像を参照する場合は<span class="em">/assets</span>から参照するようにしてください。
 </p>
+
 <section class="t-section">
-    <h3 class="t-section__heading">Source</h3>
+    <h3 class="t-section__heading">幅の決め方</h3>
     <p>
-        画像をHTMLで使用する場合は下記ソースを利用し、ファイル名をリネームするようにしてください。（※class名等は適宜）<br>
+        候補を固定で持って全部作ると、512pxのアイコンにも1920px版を作ろうとして破綻します。次の3つで画像ごとに決めます。拡大はしません（<span class="em">withoutEnlargement</span>）。
+    </p>
+
+    <table class="t-table mt-30">
+        <thead>
+            <tr>
+                <th>ルール</th>
+                <th>値</th>
+                <th>意味</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>ブレークポイント</td>
+                <td><span class="em">480 / 768 / 1024 / 1440 / 1920</span></td>
+                <td>生成する幅の候補。原寸より大きいものは自動で外れる</td>
+            </tr>
+            <tr>
+                <td>最小分割サイズ</td>
+                <td><span class="em">640px</span></td>
+                <td>原寸がこれ以下なら分割しない。小さい画像に複数の幅は要らない</td>
+            </tr>
+            <tr>
+                <td>間引き率</td>
+                <td><span class="em">15%</span></td>
+                <td>隣の幅と15%未満しか差がないものは捨てる。転送量が変わらないため</td>
+            </tr>
+        </tbody>
+    </table>
+
+<pre class="code mt-30"><code class="text">原寸    元画像                          生成される幅
+ 512    recruit/list-designer.jpg   →   512（1枚だけ）
+ 684    top/company.jpg             →   480, 684
+1200    about/process01.jpg         →   480, 768, 1200（1024は間引き）
+1500    top/works01.jpg             →   480, 768, 1024, 1500（1440は間引き）
+2400    main/main-branding.jpg      →   480, 768, 1024, 1440, 1920, 2400</code></pre>
+    <p class="mt-20">
+        設定値は<span class="em">astro.config.mjs</span>の<span class="em">RESPONSIVE_WIDTHS</span> / <span class="em">MIN_RESPONSIVE_WIDTH</span> / <span class="em">NEAR_RATIO</span>にあります。
+    </p>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">命名規則</h3>
+    <p>
+        原寸だけはサフィックスを付けません。既存のマークアップが参照しているパスをそのまま生かすためで、導入時にパスの書き換えが発生しません。
+    </p>
+<pre class="code"><code class="text">image01.jpg        2400px（原寸・従来どおりのパス）
+image01.avif       767KB
+image01-480.avif   43KB  ← スマートフォンはこれを取る
+image01-768.*
+image01-1024.*
+image01-1440.*
+image01-1920.*</code></pre>
+    <p class="mt-20">
+        jpg / png / webpがリサイズ対象で、それぞれavifとwebpも生成します。それ以外の形式（svg / gifなど）はそのままコピーされます。
+    </p>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Picture コンポーネント</h3>
+    <p>
+        変換と同時に、各画像の原寸と生成した幅を<span class="em">.astro/images-manifest.json</span>へ記録します。<br>
+        <span class="em">Picture.astro</span>はこれを読むので、使う側は原寸のパスと<span class="em">sizes</span>を渡すだけです。<span class="em">width</span> / <span class="em">height</span>はマニフェストの原寸から自動で入るため、CLS対策を手で書く必要がありません。
+    </p>
+<pre class="code language-HTML"><code class="HTML">&lt;Picture src=&quot;/assets/images/top/about01.jpg&quot; alt=&quot;&quot;
+    sizes=&quot;(min-width: 1024px) 33vw, 100vw&quot; loading=&quot;lazy&quot; /&gt;</code></pre>
+
+    <p class="mt-20">avif / webp / 元形式の3系統をsrcset付きで出力します。</p>
+<pre class="code language-HTML"><code class="HTML">&lt;picture&gt;
+    &lt;source type=&quot;image/avif&quot; srcset=&quot;…-480.avif 480w, ….avif 548w&quot; sizes=&quot;…&quot;&gt;
+    &lt;source type=&quot;image/webp&quot; srcset=&quot;…&quot; sizes=&quot;…&quot;&gt;
+    &lt;img src=&quot;…about01.jpg&quot; srcset=&quot;…&quot; width=&quot;548&quot; height=&quot;521&quot;&gt;
+&lt;/picture&gt;</code></pre>
+
+    <p class="mt-20">
+        マニフェストに無い画像（外部URLなど）は素の<span class="em">&lt;img&gt;</span>として出し、ビルドログに警告を出します。<br>
+        <small class="t-note">※拡張子違い（<span class="em">.webp</span>のパスで参照しているが元画像は<span class="em">.jpg</span>など）でも元画像を引き当てます。</small>
+    </p>
+    <p class="mt-20">
+        devサーバー起動中は元画像を監視して、変換とマニフェストの更新が追従します。
+    </p>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">sizes の決め方</h3>
+    <p>
+        ここだけは自動化できません。グリッドの定義を見て指定します。<br>
+        指定しないと<span class="em">100vw</span>扱いになり、デスクトップで常に最大の画像を取ります。
+    </p>
+
+    <table class="t-table mt-30">
+        <thead>
+            <tr>
+                <th>対象</th>
+                <th>sizes</th>
+                <th>根拠</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>4列のカード一覧</td>
+                <td><span class="em">(min-width: 1024px) 25vw, 50vw</span></td>
+                <td><code>grid cols-2 lg:cols-4</code></td>
+            </tr>
+            <tr>
+                <td>2列のカード一覧</td>
+                <td><span class="em">(min-width: 768px) 50vw, 100vw</span></td>
+                <td><code>grid md:cols-2</code></td>
+            </tr>
+            <tr>
+                <td>記事内のアバター</td>
+                <td><span class="em">120px</span></td>
+                <td>小さく出るので最小の480w版で足りる</td>
+            </tr>
+            <tr>
+                <td>ヒーロー・背景</td>
+                <td>指定なし</td>
+                <td>全幅表示なので既定の100vwのまま</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">コンポーネントを使わない場合</h3>
+    <p>
+        直接HTMLで書く場合は下記のソースを利用し、ファイル名をリネームしてください。（※class名等は適宜）<br>
         これにより、avif対応のブラウザではavifが、webp対応のブラウザではwebpが表示されます。
     </p>
 <pre class="code language-HTML"><code class="HTML">&lt;figure&gt;
@@ -20,22 +148,35 @@ import Layout from '/src/layouts/Doc.astro';
         &lt;source type=&quot;image/webp&quot; srcset=&quot;/assets/images/dummy.webp&quot;&gt;
         &lt;img src=&quot;/assets/images/dummy.jpg&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
     &lt;/picture&gt;
-&lt;/figure&gt;
-</code></pre>
-
-</section>
-<section class="t-section">
-    <h3 class="t-section__heading">width/height</h3>
-    <p>
-        レイアウトシフトを避けるため、imgタグにはなるべくwidth/heightを指定するようにしてください。<br>
-        VS Codeの設定からコマンドで挿入できる設定があります。
+&lt;/figure&gt;</code></pre>
+    <p class="mt-20">
+        レイアウトシフトを避けるため、imgタグにはなるべくwidth / heightを指定してください。<br>
+        VS Codeの設定からコマンドで挿入できます。
     </p>
-<pre class="code"><code >1.「基本設定」→「キーボード ショートカット」
+<pre class="code"><code class="text">1.「基本設定」→「キーボード ショートカット」
 2.Emmetで検索
 3.「イメージサイズの更新」にお好みのコマンドを設定（※「⌘ ⇧ U」など）
-4.imgタグにカーソルを移動し、コマンドを実行でサイズが自動挿入されます。
-</code></pre>
+4.imgタグにカーソルを移動し、コマンドを実行でサイズが自動挿入されます。</code></pre>
+</section>
 
+<section class="t-section">
+    <h3 class="t-section__heading">変換だけを実行する</h3>
+    <p>ビルドを走らせず、画像の変換だけを実行できます。</p>
+<pre class="code"><code class="shell"># 未変換のものだけ
+pnpm img
+
+# 変換済みのものも作り直す
+pnpm img:force</code></pre>
+
+    <div class="t-alert">
+        <span class="t-alert__title">生成物の量とビルド時間が増えます</span>
+        <p>
+            ある案件では63枚の元画像から699ファイルが生成されました。avifのエンコードは重いので同時実行数を4に絞っています。
+        </p>
+        <p>
+            <span class="em">public/</span>をGit管理下に置いている場合は、コミット量を見て縮小版だけignoreするか判断してください。
+        </p>
+    </div>
 </section>
 
 </Layout>

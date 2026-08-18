@@ -1,0 +1,103 @@
+---
+// サイドバー（lg以上）とドロワー（lg未満）で同じ内容を出すため、
+// リンクの定義はここに一本化する。ページを増やしたらこの配列に足す
+export interface Props {
+    // ドロワー側は Drawer.js のフックを付ける。
+    // ※close() は [data-drawer-items] のアニメーション完了で dialog.close() を呼ぶので、
+    //   このフックが1つも無いとドロワーが閉じなくなる
+    drawer?: boolean;
+}
+
+const { drawer = false } = Astro.props;
+
+const navGroups = [
+    {
+        heading: 'Getting started',
+        items: [
+            { href: '/', label: 'Introduction' },
+            { href: '/astro/', label: 'Astro' },
+            { href: '/config/', label: 'Config' },
+            { href: '/mixins/', label: 'Mixins' },
+            { href: '/fontsize/', label: 'FontSize' },
+            { href: '/easing/', label: 'Easing' },
+        ],
+    },
+    {
+        heading: 'Layout',
+        items: [
+            { href: '/breakpoints/', label: 'Breakpoints' },
+            { href: '/grid/', label: 'Grid System' },
+            { href: '/container/', label: 'Container' },
+        ],
+    },
+    {
+        heading: 'Content',
+        items: [
+            { href: '/image/', label: 'Image' },
+            { href: '/table/', label: 'Table' },
+            { href: '/list/', label: 'List' },
+        ],
+    },
+    {
+        heading: 'Components',
+        items: [
+            { href: '/pagination/', label: 'Pagination' },
+            { href: '/breadcrumb/', label: 'Breadcrumb' },
+            { href: '/tab/', label: 'Tab' },
+            { href: '/accordion/', label: 'Accordion' },
+            { href: '/faq/', label: 'FAQ' },
+            { href: '/drawer/', label: 'Drawer' },
+            { href: '/side/', label: 'Side' },
+            { href: '/video/', label: 'Video' },
+            { href: '/share/', label: 'Share' },
+        ],
+    },
+    {
+        heading: 'Motion',
+        items: [
+            { href: '/transition/', label: 'Transition' },
+            { href: '/scroll-trigger/', label: 'ScrollTrigger' },
+        ],
+    },
+    {
+        heading: 'Utility',
+        items: [
+            { href: '/text/', label: 'Text' },
+            { href: '/hide/', label: 'Hide' },
+            { href: '/spacing/', label: 'Spacing' },
+            { href: '/highlight/', label: 'Highlight' },
+        ],
+    },
+    {
+        heading: null,
+        items: [
+            { href: '/check/', label: 'Check', blank: true },
+        ],
+    },
+    {
+        heading: 'System',
+        items: [
+            { href: '/docker/', label: 'Docker' },
+            { href: '/wp/', label: 'WordPress' },
+            { href: '/theme/', label: 'Theme Export' },
+            { href: '/form/', label: 'Form' },
+        ],
+    },
+];
+---
+{navGroups.map((group) => (
+    <Fragment>
+        {group.heading && <h3 class="t-side__heading">{group.heading}</h3>}
+        <ul class="t-side__nav">
+            {group.items.map((item) => (
+                <li>
+                    <a
+                        href={item.href}
+                        target={item.blank ? '_blank' : undefined}
+                        data-drawer-close={drawer && !item.blank ? '' : undefined}
+                    >{item.label}</a>
+                </li>
+            ))}
+        </ul>
+    </Fragment>
+))}

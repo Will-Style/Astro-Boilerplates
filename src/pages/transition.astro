@@ -1,0 +1,84 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Transition">
+<h1 class="t-page__title">Transition</h1>
+
+<p class="mt-40">
+    ページ間の遷移は<span class="em">View Transitions API（cross-document）</span>が担当します。<br>
+    以前のようにJSでDOMを差し替える遷移処理（barba.js）は廃止しました。遷移そのものはブラウザとCSSが受け持つため、JSの初期化やイベントの張り直しは必要ありません。
+</p>
+
+<section class="t-section">
+    <h3 class="t-section__heading">有効化</h3>
+    <p>
+        レイアウトの<span class="em">head</span>内にmetaタグを置くことで有効になります。対象は同一オリジン間の遷移だけです。
+    </p>
+<pre class="code language-HTML" data-file-path="src/layouts/Layout.astro"><code class="HTML">&lt;meta name=&quot;view-transition&quot; content=&quot;same-origin&quot;&gt;</code></pre>
+    <p class="mt-20">
+        アニメーションの定義はCSS側にあります。<br>
+        出ていくページは上へ40px動きながらフェードアウト、入ってくるページは下から40px上がりながらフェードインします。
+    </p>
+<pre class="code language-SCSS" data-file-path="src/assets/scss/global/_view-transition.scss"><code class="SCSS">@view-transition &#123;
+    navigation: auto;
+&#125;
+
+::view-transition-old(root) &#123;
+    animation: fade-and-scale-out 0.6s var(--easeOutCubic);
+&#125;
+::view-transition-new(root) &#123;
+    animation: fade-and-scale-in 0.6s var(--easeOutCubic);
+&#125;</code></pre>
+    <p class="mt-20">
+        <span class="em">prefers-reduced-motion: reduce</span>のときはアニメーションを切っています。<br>
+        非対応ブラウザでは何も起きず、通常の即時遷移になります。フォールバックのコードを書く必要はありません。
+    </p>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Transition.js に残ったもの</h3>
+    <p>
+        従来の遷移処理を担っていた<span class="em">src/assets/js/transitions/Transition.js</span>は、初回アクセス時のイントロ演出だけを持つ形になりました。
+    </p>
+    <ul class="list-disc mt-10">
+        <li><span class="em">document.referrer</span>を見て、外部から来たときはオーバーレイのアニメーションを再生します。</li>
+        <li>サイト内の遷移では<span class="em">[data-intro]</span>を<span class="em">display: none</span>にして即時表示します。</li>
+    </ul>
+    <p class="mt-20">
+        ページ間のフェードはCSS側が担当するため、ここで二重にフェードさせない作りになっています。
+    </p>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">登場アニメーションへの影響</h3>
+    <p>
+        遷移のたびにページは新しく描画されます。そのため、スクロール連動の登場アニメーション（<a href="/scroll-trigger/">ScrollTrigger</a>）は初期状態の持たせ方に注意が必要です。
+    </p>
+    <p class="mt-20">
+        初期状態側に<span class="em">transition</span>を書くと、遷移直後やロード時に初期状態そのものがアニメーションしてしまい、本来の登場アニメーションと二重に見えます。<br>
+        スマートフォンではカクつきや二度動作として出ます。
+    </p>
+<pre class="code language-SCSS"><code class="SCSS">// NG：初期状態側に置くと二重に動く
+[data-scroll-trigger='fade'] &#123;
+    opacity: 0;
+    @include easeOutQuart(800ms, opacity);
+&#125;
+
+// OK：transition は .:visible が付いた瞬間だけ有効にする
+[data-scroll-trigger='fade'] &#123;
+    opacity: 0;
+    &amp;.\:visible &#123;
+        @include easeOutQuart(800ms, opacity);
+        opacity: 1;
+    &#125;
+&#125;</code></pre>
+
+    <div class="t-alert">
+        <span class="t-alert__title">新しい種別を足すときは</span>
+        <p>
+            <span class="em">_scroll-trigger.scss</span>の既存の書き方（transitionを<span class="em">.:visible</span>の中に置く）を踏襲してください。
+        </p>
+    </div>
+</section>
+
+</Layout>

@@ -1,0 +1,83 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Side">
+<h1 class="t-page__title">Side</h1>
+
+<p class="mt-40">
+    長いページの脇に置く追従ナビです。スクロール位置に応じて現在地の項目にマークが付きます。<br>
+    <span class="em">utilities/StickySide.js</span>と<span class="em">component/_side.scss</span>で構成されています。
+</p>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Source</h3>
+    <p>
+        <span class="em">[data-side]</span>の中に<span class="em">#</span>始まりのリンクを並べます。リンク先のIDを持つセクションが判定対象になります。
+    </p>
+<pre class="code language-HTML"><code class="HTML">&lt;nav class=&quot;c-side&quot; data-side&gt;
+    &lt;ul class=&quot;c-side__wrapper&quot;&gt;
+        &lt;li class=&quot;c-side__item&quot;&gt;
+            &lt;a class=&quot;c-side__link&quot; href=&quot;#about&quot;&gt;会社概要&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;c-side__item c-side__child&quot;&gt;
+            &lt;a class=&quot;c-side__link&quot; href=&quot;#history&quot;&gt;沿革&lt;/a&gt;
+        &lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">仕組み</h3>
+    <ul class="list-disc mt-10">
+        <li><span class="em">.c-side</span>は<span class="em">position: sticky</span>で<span class="em">top: clamp(60px, 8vw, 80px)</span>。<span class="em">mq-down(lg)</span>では非表示になります。</li>
+        <li>リンクごとに<span class="em">ScrollTrigger.create()</span>を張り、対象セクションが画面上部にある間だけリンクへ<span class="em">.:active</span>を付けます。</li>
+        <li>判定位置はヘッダーの実高さ（<span class="em">header.clientHeight + 40</span>）から算出します。</li>
+        <li><span class="em">.:active</span>が付くと<span class="em">padding-left</span>が広がり、<span class="em">::before</span>のドットが出ます。</li>
+        <li><span class="em">c-side__child</span>を付けると子項目としてインデントされ、ドットは出ません。</li>
+    </ul>
+
+    <div class="t-alert">
+        <span class="t-alert__title">ヘッダーには[data-header]を残してください</span>
+        <p>
+            判定に<span class="em">[data-header]</span>の実高さを使います。ヘッダーを差し替えるときにこの属性が無いと例外になり、<span class="em">try / catch</span>に握られて追従が丸ごと無効になります。
+        </p>
+    </div>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">暗い背景での色替え</h3>
+    <p>
+        <span class="em">[data-is-dark]</span>の要素が画面上部にある間、ナビ自身に<span class="em">.:on-dark</span>が付きます。<br>
+        暗い背景のセクションに重なったときの色替え用フックです。配色は案件側で定義してください。
+    </p>
+<pre class="code language-HTML"><code class="HTML">&lt;section id=&quot;works&quot; data-is-dark&gt;&lt;/section&gt;</code></pre>
+<pre class="code language-SCSS"><code class="SCSS">.c-side &#123;
+    &amp;.\:on-dark &#123;
+        .c-side__link &#123;
+            color: var(--color-white);
+        &#125;
+    &#125;
+&#125;</code></pre>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">最後の項目の補正</h3>
+    <p>
+        最後のセクションは、判定位置（ヘッダー下）まで上がりきる前にページの終端に達することがあります。<br>
+        必要な余白は「ビューポート高 − 判定位置 − 最終セクションの高さ」で決まるため、コンテンツ量と画面の高さの組み合わせ次第では最下部まで送っても現在地がひとつ前の項目のまま残ります。
+    </p>
+    <p class="mt-20">
+        そこで、スクロールの終端に届いた時点で最後の項目を現在地にするトリガーを別に張っています。始点は<span class="em">ScrollTrigger.maxScroll(window)</span>の1px手前です。
+    </p>
+    <ul class="list-disc mt-10">
+        <li>終端ちょうどを始点にすると<span class="em">progress</span>が0のままで発動しないため、終端が範囲の内側に入るようにしています。</li>
+        <li>終端に届いた時点で、他の項目をいったんすべて外してから最後の項目を付けます。手前のセクションも判定位置に届かず現在地のまま残っていることがあるためです。</li>
+        <li>そこから戻るときは、戻った先のトリガーが範囲を出ておらず<span class="em">onEnterBack</span>が発火しません。スクロール位置と各トリガーの<span class="em">start</span> / <span class="em">end</span>を突き合わせて現在地を付け直しています。</li>
+        <li>スクロールできないページでは終端が先頭と同じ位置になるため、始点に<span class="em">Number.MAX_SAFE_INTEGER</span>を返して発火させません。</li>
+    </ul>
+    <p class="mt-20">
+        最後のセクションが通常どおり判定位置に届くページでは結果が変わらないため、補正は影響しません。
+    </p>
+</section>
+
+</Layout>

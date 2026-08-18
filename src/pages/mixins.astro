@@ -43,10 +43,10 @@ import Layout from '/src/layouts/Doc.astro';
 
 <h4>Max</h4>
 <p class="mt-10">Breakpoint以下に適用させたい場合<br>
-    ※2xlなど数字が始まりの場合は @include mq-max('2xl') のように文字列で指定する必要があります。
+    ※2xlなど数字が始まりの場合は @include mq-down('2xl') のように文字列で指定する必要があります。
 </p>
 <pre class="code"><code class="SCSS">.foo&#123;
-    &#064;include mq-max(lg)&#123;
+    &#064;include mq-down(lg)&#123;
         ...
     &#125;
 &#125;

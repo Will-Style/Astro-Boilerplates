@@ -2,9 +2,13 @@
 
 # generated types
 .astro/
+.cache/
 
 # dependencies
 node_modules/
+
+# node_modulesからコピーされるプレビュー用のWordPressブロックCSS
+public/assets/css/wp-blocks.css
 
 # logs
 npm-debug.log*
@@ -13,7 +17,6 @@ yarn-error.log*
 pnpm-debug.log*
 
 # environment variables
-.env
 .env.production
 
 # macOS-specific files

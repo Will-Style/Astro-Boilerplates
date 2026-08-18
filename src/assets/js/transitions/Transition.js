@@ -3,8 +3,12 @@ import gsap from "gsap";
 export default class {
 
     constructor(){
-        this.run();
+        window.addEventListener('load',()=>{
+            this.run();
+
+        });
     }
+  
     run(){
 
         // ローディングの確認をしたいときはtrueに
@@ -12,16 +16,27 @@ export default class {
         const keyName = 'visited';
         const keyValue = true;
 
-        this.visited = sessionStorage.getItem(keyName);
-        if ( !this.visited || debug ) {
-            //sessionStorageにキーと値を追加
-            sessionStorage.setItem(keyName, keyValue);
-        
+        // this.visited = sessionStorage.getItem(keyName);
+        this.visited = this.parseURL(document.referrer);
+        if(document.referrer == location.href){
+            debug = true;
+        }
+        if ( this.parseURL(document.referrer) != location.protocol + '//' + location.host || debug ) {
+      
             //ここに初回アクセス時の処理
             // ローディングアニメーションなど
 
+           
             const intro = document.querySelector("[data-intro]");
             if(intro){
+
+                gsap.set('[data-intro]',{
+                    opacity:1,
+                });
+                gsap.set('#page',{
+                    opacity:1,
+                });
+
                 const tl = gsap.timeline();
                 
                 // ここにロゴアニメーションを挿入する
@@ -49,82 +64,52 @@ export default class {
             }
         } else {
             //ここに通常アクセス時の処理
+            // ページ間のフェードは cross-document View Transitions(CSS)が担うため、
+            // ここでは即時表示にする
             const intro = document.querySelector("[data-intro]");
             if(intro){
-                
+
                 gsap.set('[data-intro]',{
                     display:"none",
                 });
-                gsap.from("#content",{
-                    opacity:0,
-                    y : "40px",
-                    duration:.6,
-                    ease:"Power4.easeOut",
-                    onComplete(){
-                        gsap.set("#content",{
-                            "clearProps":"all"
-                        });
-                    }
+
+            }
+            const header = document.querySelectorAll('[data-header]');
+            if(header){
+                gsap.set(header,
+                {
+                    opacity: 1,
                 });
             }
-        }
-        
-        const links = document.querySelectorAll("a");
-        
-        links.forEach((link) => {
 
-            link.addEventListener("click", (e) => {
-                if(this.preventCheck(link)){
-                    return; 
-                }
-                // ページ遷移をキャンセルする
-                e.preventDefault();
-                // ページ遷移前のアニメーション
-                gsap.to("#content",{
-                    opacity:0,
-                    y : "-40px",
-                    ease:"Expo.easeInOut",
-                    duration:.6,
-                    onComplete(){
-                        window.location.href = link.href;
-                    }
-                });
+            gsap.set("#page",{
+                opacity: 1,
             });
+            const TransitionEnd = new CustomEvent('TransitionEnd');
+            dispatchEvent(TransitionEnd);
+        }
+
+        // キャッシュから表示したときの挙動（ブラウザバックなど）
+        window.addEventListener('pageshow', (e) => {
+            if (e.persisted) {
+                gsap.set("#page",{
+                    "opacity" :1,
+                });
+                const header = document.querySelectorAll('[data-header]');
+                gsap.set(header,
+                {
+                    opacity: 1,
+                });
+            }
         });
     }
 
-    preventCheck(link){
-        const href = link.href;
-        // 外部リンクなら無効
-        const domain = location.protocol + '//' + location.host;
-        if (!href.startsWith(domain)) {
-            return true;
+    parseURL(url) {
+        if(!url){
+            return "";
         }
-        const target = link.getAttribute('target');
-        if((target == "_blank" || target == "_new") && target){
-            return true;
-        }
-        // アンカーリンクなら無効
-        const attr_href = link.getAttribute("href");
-        if (attr_href.startsWith('#') ){
-            return true;
-        }
-        if (attr_href.startsWith('tel:') ){
-            return true;
-        }
-        // 拡張子が該当する場合はtarget="_blank"に
-        if (/\.(xlsx?|docx?|pptx?|pdf|jpe?g|png|gif|svg)/.test(href.toLowerCase())) {
-            return true;
-        }
-        // 該当クラスに属していればBarbaを無効に
-        let ignoreClasses = ["no-trans",'ab-item'];
-        let r = false;
-        ignoreClasses.some((cls) => {
-            if(link.classList.contains(cls)){
-                r = true;
-            }
-            return r;
-        });
-        return r;
+        const a=document.createElement('a');
+        a.href=url;
+        return a.protocol + '//' + a.host;
     }
 };

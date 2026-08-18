@@ -1,5 +1,5 @@
 
-import { defineComponent } from "https://unpkg.com/vue@3/dist/vue.esm-browser.prod.js";
+import { defineComponent } from "vue/dist/vue.esm-browser.prod.js";
 
 export default defineComponent({
     setup(errors,verified,isValidates) {
@@ -8,10 +8,27 @@ export default defineComponent({
 
             const el = ( event.target ) ?  event.target : event;
             const name = el.getAttribute('name');
-            if(el.value === ""){
+            if(el.value === "" || el.value == "選択してください"){
                 errors.value[name] = true;
             }else{
                 errors.value[name] = false;
+            }
+            isValidates();
+        };
+
+        const notEmptyKana = (event) => {
+
+            const el = ( event.target ) ?  event.target : event;
+            const name = el.getAttribute('name');
+           
+            if(el.value === ""){
+                errors.value[name] = 'empty';
+            }else{
+                if (el.value.match(/^[ ァ-ヶー\u3000]*$/)) {
+                    errors.value[name] = false;
+                }else{
+                    errors.value[name] = 'not_kana';
+                }
             }
             isValidates();
         };
@@ -75,6 +92,7 @@ export default defineComponent({
 
         return {
             notEmpty,
+            notEmptyKana,
             notEmail,
             notChecked,
             notCheckedAny,

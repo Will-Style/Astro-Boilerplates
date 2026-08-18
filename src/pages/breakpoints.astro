@@ -47,7 +47,7 @@ import Layout from '/src/layouts/Doc.astro';
             <tr>
                 <td>2 Extra large</td>
                 <td><code>2xl</code></td>
-                <td><span class="em">≥1400px</span></td>
+                <td><span class="em">≥1480px</span></td>
             </tr>
         </tbody>
     </table>
@@ -55,15 +55,15 @@ import Layout from '/src/layouts/Doc.astro';
 </section>
 <section class="t-section">
     <h3 class="t-section__heading">Variables</h3>
-    <p>細かく変更したい場合は <span class="em">src/assets/scss/global/_variables.scss</span> の値を変更してください。</p>
-<pre class="code language-SCSS" data-file-path="src/assets/scss/global/_variables.scss"><code class="SCSS">$grid-breakpoints: (
+    <p>細かく変更したい場合は <span class="em">src/assets/scss/global/_valiables.scss</span> の値を変更してください。</p>
+<pre class="code language-SCSS" data-file-path="src/assets/scss/global/_valiables.scss"><code class="SCSS">$grid-breakpoints: (
     'min': 0,
     'xs': 414px,
     'sm': 576px,
     'md': 768px,
     'lg': 1024px,
     'xl': 1280px,
-    '2xl': 1400px
+    '2xl': 1480px
 );</code></pre>
 </section>
 
@@ -93,10 +93,10 @@ import Layout from '/src/layouts/Doc.astro';
 
 <h4 class="t-section__title">Max</h4>
 <p class="mt-10">Breakpoint以下に適用させたい場合<br>
-    ※2xlなど数字が始まりの場合は @include mq-max('2xl') のように文字列で指定する必要があります。
+    ※2xlなど数字が始まりの場合は @include mq-down('2xl') のように文字列で指定する必要があります。
 </p>
 <pre class="code"><code class="SCSS">.foo&#123;
-    &#064;include mq-max(lg)&#123;
+    &#064;include mq-down(lg)&#123;
         ...
     &#125;
 &#125;

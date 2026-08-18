@@ -1,0 +1,80 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Share">
+<h1 class="t-page__title">Share</h1>
+
+<p class="mt-40">
+    記事のシェア行に使うユーティリティです。<span class="em">utilities/Share.js</span>がTwitter / Facebookの共有ウィンドウと、URLのコピーを受け持ちます。
+</p>
+
+<section class="t-section">
+    <h3 class="t-section__heading">共有ウィンドウ</h3>
+    <p>
+        <span class="em">[data-share-tw]</span> / <span class="em">[data-share-fb]</span>を付けたリンクは、中央配置のポップアップで開きます。
+    </p>
+<pre class="code language-HTML"><code class="HTML">&lt;a href=&quot;https://twitter.com/intent/tweet?url=...&quot; data-share-tw&gt;X&lt;/a&gt;
+&lt;a href=&quot;https://www.facebook.com/sharer.php?u=...&quot; data-share-fb&gt;Facebook&lt;/a&gt;</code></pre>
+    <p class="mt-20">
+        サイズや位置は<span class="em">data-width</span> / <span class="em">data-height</span> / <span class="em">data-x</span> / <span class="em">data-y</span> / <span class="em">data-name</span>で個別に指定できます。
+    </p>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">URLのコピー</h3>
+    <p>
+        <span class="em">data-copy-url</span>を付けるだけです。属性に値があればそれを、空なら今見ているページのURLを配ります。<br>
+        コピーの成否はトーストで知らせます。
+    </p>
+<pre class="code language-HTML"><code class="HTML">&lt;!-- 今見ているページのURL --&gt;
+&lt;button type=&quot;button&quot; class=&quot;blog__share__button blog__share__button--copy&quot; data-copy-url&gt;
+    URLをコピー
+&lt;/button&gt;
+
+&lt;!-- 別のURLを配る --&gt;
+&lt;button type=&quot;button&quot; data-copy-url=&quot;https://example.com/campaign/&quot;&gt;
+    URLをコピー
+&lt;/button&gt;</code></pre>
+    <p class="mt-20">
+        マークアップは<span class="em">blog/single.astro</span>と<span class="em">news/single.astro</span>のシェア行に入っています。
+    </p>
+
+    <h4 class="t-section__sub">書き込みは2段構え</h4>
+    <p>
+        <span class="em">navigator.clipboard</span>は「セキュアなコンテキスト」（<span class="em">https://</span>と<span class="em">localhost</span>）でしか生えません。<br>
+        本番がSSLなら通常はこちらを通りますが、<span class="em">http://</span>の検証環境やLANのIPで開いたdevサーバーでは<span class="em">undefined</span>になります。そのため<span class="em">document.execCommand('copy')</span>へ落とす経路を残しています。
+    </p>
+    <ul class="list-disc mt-10">
+        <li>SSL下でも、権限拒否やウィンドウが未フォーカスのときはrejectし得るので、その失敗も同じ経路で拾います。</li>
+        <li>クリップボードへの書き込みはユーザー操作のハンドラ内から同期的に呼びます。<span class="em">await</span>を挟むとSafariが拒否するためです。</li>
+        <li>旧方式は画面外に<span class="em">readonly</span>の<span class="em">textarea</span>を作ってコピーします。iOSは<span class="em">select()</span>だけでは選択されないので<span class="em">setSelectionRange()</span>まで呼び、キーボードやズームを誘発しないよう<span class="em">readonly</span>かつ1pxで置いています。</li>
+        <li>利用者が選択していた範囲は退避してから戻します。コピーボタンを押しただけで本文の選択が消えるのを避けるためです。</li>
+        <li>成否は<span class="em">Promise&lt;boolean&gt;</span>で返り、成功なら<span class="em">vanillaToast.show()</span>、失敗なら<span class="em">vanillaToast.error()</span>が出ます。</li>
+    </ul>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">トーストのCSS</h3>
+    <p>
+        <span class="em">vanilla-toast</span>はJSだけをimportしても位置も配色も付きません。フッターの下に素のテキストが流れるだけになります。<br>
+        <span class="em">foundation/_vanilla-toast.scss</span>でパッケージ側のCSSをそのまま読み込み、コンテナの重なり順だけ上書きしています。
+    </p>
+<pre class="code language-SCSS" data-file-path="src/assets/scss/foundation/_vanilla-toast.scss"><code class="SCSS">@use 'vanilla-toast/vanilla-toast.css';
+
+#vanilla-toast-container &#123;
+    // 固定ヘッダー（z-index: 100）より前に出す
+    z-index: 1000;
+&#125;</code></pre>
+    <p class="mt-20">
+        <span class="em">style.scss</span>が<span class="em">@use './foundation/*'</span>でまとめて読むので、ファイルを置けば有効になります。
+    </p>
+
+    <div class="t-alert">
+        <span class="t-alert__title">文言は英語のままです</span>
+        <p>
+            トーストに出るのは<span class="em">Link copied.</span>と<span class="em">Copy failed.</span>です。日本語のサイトではそのまま出さず、<span class="em">Share.js</span>の2箇所を案件の文言に差し替えてください。
+        </p>
+    </div>
+</section>
+
+</Layout>

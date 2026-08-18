@@ -1,55 +1,85 @@
-# Astro Starter Kit: Basics
+# Astro-Boilerplate Document
+
+[Astro-Boilerplates](https://github.com/Will-Style/Astro-Boilerplates) のドキュメントサイトです。
+
+`src/assets/` 配下（SCSS / JS）と各種設定ファイルは本体リポジトリと同じものを置いています。
+本体側を更新したら、こちらにも同じ内容を反映してからドキュメントを書き換えてください。
+
+## Requirements
+
+本体と同じく、パッケージマネージャは **pnpm** を使います。
+npm / yarn では `pnpm-lock.yaml` が使われず、依存のバージョンが揃わないので使わないでください。
+
+| ツール | バージョン |
+| --- | --- |
+| Node.js | 20 以上 |
+| pnpm | 10 以上 |
+
+pnpm が入っていない場合は Corepack で用意できます（Node.js に同梱）。
 
 ```
-npm create astro@latest -- --template basics
+corepack enable
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+## Usage
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-![basics](https://user-images.githubusercontent.com/4677417/186188965-73453154-fdec-4d6b-9c34-cb35c248ae5b.png)
-
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+Installation
 
 ```
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+pnpm install
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+開発サーバー（Lint 実行後に起動。`--host` 付きで LAN からも見られます）
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```
+pnpm dev
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+本番ビルド
 
-## 🧞 Commands
+```
+pnpm build
+```
 
-All commands are run from the root of the project, from a terminal:
+ビルドせず画像の変換だけを実行
 
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `npm install`          | Installs dependencies                            |
-| `npm run dev`          | Starts local dev server at `localhost:3000`      |
-| `npm run build`        | Build your production site to `./dist/`          |
-| `npm run preview`      | Preview your build locally, before deploying     |
-| `npm run astro ...`    | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro --help` | Get help using the Astro CLI                     |
+```
+pnpm img          # 未変換のものだけ
+pnpm img:force    # 変換済みのものも作り直す
+```
 
-## 👀 Want to learn more?
+Lint（`--fix` 付きで stylelint → eslint の順に実行）
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```
+pnpm lint
+```
+
+ビルド結果の確認
+
+```
+pnpm preview
+```
+
+## Structure
+
+| パス | 内容 |
+| --- | --- |
+| `src/pages/*.astro` | ドキュメントの各ページ |
+| `src/layouts/Doc.astro` | サイドバーありのレイアウト |
+| `src/layouts/Doc-NotSide.astro` | サイドバーなしのレイアウト（`/blog/` `/check/` `/playground/`） |
+| `src/assets/scss/project/_test.scss` | ドキュメントサイト固有のスタイル |
+| `src/assets/` の上記以外 | 本体リポジトリと同期する領域 |
+
+## 本体との差分
+
+同期する際は、以下がドキュメント側だけの変更であることに注意してください。
+
+- `astro.config.mjs` — WordPress テーマの書き出し（`ExportTheme()`）は無効。
+  エントリ名はレイアウトごとに分けている（本体はレイアウトが1つなので `main.js` 固定）
+- `src/layouts/` — 本体の `Layout.astro` ではなくドキュメント用の 2 レイアウトを使う
+- `src/components/` — ドキュメント用（`DocLogo.astro` / `DocNav.astro`）。
+  サイドバーとドロワーのリンクは `DocNav.astro` の `navGroups` に一本化している
+- `src/assets/scss/project/_test.scss` — ドキュメントサイト固有
+- `src/assets/js/utilities/Drawer.js` — **同期対象なのに本体と差異あり**。
+  GSAP の開閉アニメーションを外し、`close()` で直接 `dialog.close()` を呼ぶようにしている。
+  本体から同期し直すとこの変更が消えるので注意

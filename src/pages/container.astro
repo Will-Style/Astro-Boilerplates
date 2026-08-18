@@ -19,13 +19,14 @@ import Layout from '/src/layouts/Doc.astro';
     <p>
         幅はブレークポイントでの設定が可能です。
     </p>
-<pre class="code language-SCSS" data-file-path="src/assets/scss/global/_variables.scss"><code class="SCSS">$container-max-widths: (
+<pre class="code language-SCSS" data-file-path="src/assets/scss/global/_valiables.scss"><code class="SCSS">$container-max-widths: (
     'sm': 100%,
-    'md': 768px,
-    'lg': 1024px,
-    'xl': 1230px,
-    '2xl': 1360px,
+    'xl': 100%,
+    '2xl': 1800px,
 );</code></pre>
+    <p class="mt-20">
+        <small class="t-note">※初期値では<span class="em">2xl</span>（1480px以上）まで画面幅いっぱいに広がり、そこから先で1800pxで頭打ちになります。</small>
+    </p>
 
 </section>
 
@@ -36,10 +37,12 @@ import Layout from '/src/layouts/Doc.astro';
         ※minは最低幅での左右余白。
     </p>
 
-<pre class="code language-SCSS" data-file-path="src/assets/scss/global/_variables.scss"><code class="SCSS">$container-padding: (
-    'min': 20px,
+<pre class="code language-SCSS" data-file-path="src/assets/scss/global/_valiables.scss"><code class="SCSS">$container-padding: (
+    '2xl': 80px,
+    'lg': 60px,
+    'md': 40px,
     'sm': 24px,
-    'xl': 35px,
+    'min': 20px,
 );</code></pre>
 
 </section>

@@ -1,0 +1,143 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="ScrollTrigger">
+<h1 class="t-page__title">ScrollTrigger</h1>
+
+<p class="mt-40">
+    スクロールに連動した登場アニメーションです。<span class="em">[data-scroll-trigger]</span>を付けた要素が画面に入ると<span class="em">.:visible</span>が付き、CSS側のアニメーションが走ります。
+</p>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Source</h3>
+<pre class="code language-HTML"><code class="HTML">&lt;div data-scroll-trigger=&quot;top&quot;&gt;&lt;/div&gt;
+
+&lt;!-- 遅延させる（秒） --&gt;
+&lt;div data-scroll-trigger=&quot;top&quot; data-delay=&quot;0.2&quot;&gt;&lt;/div&gt;</code></pre>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">種別</h3>
+    <p>使用できるのは以下の5種です。</p>
+
+    <table class="t-table mt-30">
+        <thead>
+            <tr>
+                <th>種別</th>
+                <th>動き</th>
+                <th>用途</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>top</code></td>
+                <td>opacity + translateY</td>
+                <td>既定の登場アニメーション</td>
+            </tr>
+            <tr>
+                <td><code>fade</code></td>
+                <td>opacityのみ</td>
+                <td>位置を動かさないので、組み上がったリストやナビ向け</td>
+            </tr>
+            <tr>
+                <td><code>mask</code></td>
+                <td>clip-path: inset(100% 0 0 0) → inset(0)</td>
+                <td>下辺から現れる。画像やサムネイル向け</td>
+            </tr>
+            <tr>
+                <td><code>text</code></td>
+                <td>1文字ずつの文字送り</td>
+                <td>見出しなど</td>
+            </tr>
+            <tr>
+                <td><code>blur</code></td>
+                <td>ぼかしから合焦</td>
+                <td>キービジュアルなど</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="mt-20">
+        いずれもtransitionは<span class="em">.:visible</span>が付いた瞬間だけ有効にし、<span class="em">prefers-reduced-motion: reduce</span>では即表示にしています。<br>
+        <small class="t-note">※初期状態側にtransitionを持たせると、<a href="/transition/">View Transitions</a>やロードのタイミングで初期状態そのものが動いてしまいます。</small>
+    </p>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">文字送り（text）</h3>
+    <p>
+        <span class="em">data-scroll-trigger="text"</span>を指定すると、テキストが1文字ずつ<span class="em">&lt;span&gt;</span>に分解されて順に送られます。
+    </p>
+
+    <table class="t-table mt-30">
+        <thead>
+            <tr>
+                <th>属性</th>
+                <th>初期値</th>
+                <th>内容</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>data-each</code></td>
+                <td><span class="em">.02</span></td>
+                <td>1文字ごとの間隔（秒）</td>
+            </tr>
+            <tr>
+                <td><code>data-duration</code></td>
+                <td><span class="em">.4</span></td>
+                <td>1文字あたりの尺（秒）</td>
+            </tr>
+            <tr>
+                <td><code>data-delay</code></td>
+                <td><span class="em">0</span></td>
+                <td>開始までの遅延（秒）</td>
+            </tr>
+            <tr>
+                <td><code>data-y</code></td>
+                <td><span class="em">100%</span></td>
+                <td>移動量</td>
+            </tr>
+            <tr>
+                <td><code>data-opacity</code></td>
+                <td><span class="em">1</span></td>
+                <td>開始時のopacity</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="mt-20">
+        イージングには<span class="em">gsap/CustomEase</span>（<span class="em">.73,.21,.25,1.02</span>）を使用しています。CustomEaseはgsapのパッケージに同梱されているため、追加インストールは不要です。
+    </p>
+    <p class="mt-20">
+        分解した<span class="em">&lt;span&gt;</span>には<span class="em">translate="no"</span>と<span class="em">aria-hidden="true"</span>が付きます。翻訳ツールによる分解崩れと、読み上げが1文字ずつになるのを防ぐためです。<br>
+        読み上げ用の文字列は親要素の<span class="em">aria-label</span>側に置いてください。
+    </p>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">取りこぼしの救済</h3>
+    <p>
+        IntersectionObserverだけに頼ると、読み込み直後にすでに画面内にある要素などで発火を取りこぼすことがあります。<br>
+        未発火の要素を<span class="em">pending</span>、発動済みを<span class="em">activated</span>のSetで管理し、以下のタイミングで<span class="em">getBoundingClientRect()</span>を見て救済します。
+    </p>
+    <ul class="list-disc mt-10">
+        <li>初期化直後</li>
+        <li><span class="em">load</span></li>
+        <li><span class="em">resize</span></li>
+        <li><span class="em">scroll</span></li>
+        <li><span class="em">Lenis.on('scroll')</span></li>
+    </ul>
+    <p class="mt-20">
+        <span class="em">activated</span>があるため、observerと救済の両方から呼ばれても登場アニメーションは一度きりです。
+    </p>
+
+    <div class="t-alert">
+        <span class="t-alert__title">初期表示分は1秒遅れます</span>
+        <p>
+            内部の<span class="em">isInit</span>は<span class="em">load</span>の400ms後に<span class="em">true</span>になります。<span class="em">false</span>の間は<span class="em">data-delay</span>未指定の要素に1秒の遅延が入り、初期表示分がイントロの後ろにずれる作りです。
+        </p>
+    </div>
+</section>
+
+</Layout>

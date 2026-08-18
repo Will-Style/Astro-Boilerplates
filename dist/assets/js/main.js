@@ -1,1 +1,0 @@
-import"../../_astro/style.4fded309.js";import"https://unpkg.com/vue@3/dist/vue.esm-browser.prod.js";const t=()=>{document.querySelectorAll("pre code:not(.hljs)").forEach(e=>{hljs.highlightElement(e)})};document.addEventListener("DOMContentLoaded",()=>{t(),window.barba&&window.barba.hooks.after(e=>{t()})},!1);

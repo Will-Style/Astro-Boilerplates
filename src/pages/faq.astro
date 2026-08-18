@@ -1,0 +1,72 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="FAQ">
+<h1 class="t-page__title">FAQ</h1>
+
+<p class="mt-40">
+    よくあるご質問のページ一式です。開閉そのものは<a href="/accordion/">Accordion</a>の仕組みをそのまま使い、見た目とページ構成を追加しています。
+</p>
+
+<table class="t-table mt-30">
+    <thead>
+        <tr>
+            <th>ファイル</th>
+            <th>内容</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><span class="em">src/pages/faq/index.astro</span></td>
+            <td>ページ本体</td>
+        </tr>
+        <tr>
+            <td><span class="em">scss/component/_qa.scss</span></td>
+            <td>設問・回答の見た目</td>
+        </tr>
+        <tr>
+            <td><span class="em">scss/project/_faq.scss</span></td>
+            <td>セクションの余白とアンカー位置の補正</td>
+        </tr>
+    </tbody>
+</table>
+
+<section class="t-section">
+    <h3 class="t-section__heading">組み立て</h3>
+    <ul class="list-disc mt-10">
+        <li>開閉は<span class="em">utilities/Accordion.js</span>と<span class="em">__Boilerplates/component/_bp-accordion.scss</span>の<span class="em">[data-accordion]</span>が担当します。</li>
+        <li><span class="em">_qa.scss</span>は見た目だけを持ちます。<span class="em">.c-accordion</span>というクラス自体に定義はありませんが、属性セレクタで効いているため問題ありません。</li>
+        <li><span class="em">data-accordion="true"</span>のトグルモードなので、ひとつ開くと他が閉じます。</li>
+        <li><span class="em">&lt;details open&gt;</span>の付いた先頭の1件が初期状態で開きます。</li>
+        <li>サイドナビの項目に対応するカテゴリを6セクション用意しています。設問と回答は雛形なので、案件ごとに差し替えてください。</li>
+    </ul>
+    <p class="mt-20">
+        <span class="em">project/_faq.scss</span>にはセクションの余白と<span class="em">scroll-margin-top</span>を置いています。<br>
+        後者はサイドナビのアンカーで飛んだとき、見出しが固定ヘッダーの下に潜らないようにするためのものです。
+    </p>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">構造化データ</h3>
+    <p>
+        schema.orgの<span class="em">FAQPage</span>はコンテンツ列の<span class="em">div</span>に1つだけ置き、各設問が配下の<span class="em">mainEntity</span>として並ぶ形にしています。<br>
+        カテゴリごとに<span class="em">FAQPage</span>を持たせるとページ内に複数できてしまうためです。
+    </p>
+<pre class="code language-HTML"><code class="HTML">&lt;div itemscope itemtype=&quot;https://schema.org/FAQPage&quot;&gt;
+
+    &lt;details itemscope itemprop=&quot;mainEntity&quot;
+        itemtype=&quot;https://schema.org/Question&quot; data-accordion=&quot;true&quot; open&gt;
+        &lt;summary itemprop=&quot;name&quot;&gt;設問&lt;/summary&gt;
+        &lt;div itemscope itemprop=&quot;acceptedAnswer&quot;
+            itemtype=&quot;https://schema.org/Answer&quot;&gt;
+            &lt;div itemprop=&quot;text&quot;&gt;回答&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/details&gt;
+
+&lt;/div&gt;</code></pre>
+    <p class="mt-20">
+        設問を追加するときは<span class="em">Question</span> / <span class="em">Answer</span>の<span class="em">itemprop</span>ごとコピーしてください。
+    </p>
+</section>
+
+</Layout>

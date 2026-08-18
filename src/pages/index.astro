@@ -32,17 +32,85 @@ Language support for Astro</code></pre>
 </section>
 
 <section class="t-section">
+<h3 class="t-section__heading">動作環境</h3>
+<p>パッケージマネージャは<span class="em">pnpm</span>を使います。</p>
+
+<table class="t-table mt-20">
+    <thead>
+        <tr>
+            <th>ツール</th>
+            <th>バージョン</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Node.js</td>
+            <td><span class="em">20以上</span></td>
+        </tr>
+        <tr>
+            <td>pnpm</td>
+            <td><span class="em">10以上</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<p class="mt-20">pnpmが入っていない場合はCorepack（Node.jsに同梱）で用意できます。</p>
+<pre class="code mt-10">
+<code class="shell">corepack enable</code></pre>
+<p class="mt-20">
+    <span class="em">package.json</span>の<span class="em">packageManager</span>に版を固定しているため、Corepack経由ならこの版のpnpmが自動で使われます。<br>
+    <span class="em">engines</span>にはNode 20以上・pnpm 10以上を指定しています。
+</p>
+
+<div class="t-alert">
+    <span class="t-alert__title">npm / yarn では入れないでください</span>
+    <p>
+        <span class="em">pnpm-lock.yaml</span>が使われず、依存のバージョンが揃いません。<span class="em">package-lock.json</span>や<span class="em">yarn.lock</span>ができてしまった場合は消してから<span class="em">pnpm install</span>をやり直してください。
+    </p>
+</div>
+</section>
+
+<section class="t-section">
 <h3 class="t-section__heading">使い方</h3>
 <h4 class="t-section__sub">パッケージのインストール</h4>
 <pre class="code mt-10">
-<code class="shell">yarn install</code></pre>
+<code class="shell">pnpm install</code></pre>
 <h4 class="t-section__sub">開発コマンド</h4>
+<p><small class="t-note">※Lint実行後に起動します。<span class="em">--host</span>付きでLANからも見られます。</small></p>
 <pre class="code mt-10">
-<code class="shell">yarn dev</code></pre>
+<code class="shell">pnpm dev</code></pre>
 <h4 class="t-section__sub">ビルドコマンド</h4>
 <pre class="code mt-10">
-<code class="shell">yarn build
-yarn prod</code></pre>
+<code class="shell">pnpm build
+pnpm prod</code></pre>
+<h4 class="t-section__sub">そのほか</h4>
+<pre class="code mt-10">
+<code class="shell"># ビルドせず画像の変換だけを実行
+pnpm img          # 未変換のものだけ
+pnpm img:force    # 変換済みのものも作り直す
+
+# stylelint → eslint の順に --fix 付きで実行
+pnpm lint
+
+# ビルド結果の確認
+pnpm preview</code></pre>
+
+<h4 class="t-section__sub">ビルドスクリプトの許可</h4>
+<p>
+    pnpm 10は、インストール時に走る依存側のビルドスクリプトを既定でブロックします。<br>
+    ネイティブビルドが必要なものだけ<span class="em">package.json</span>の<span class="em">pnpm.onlyBuiltDependencies</span>に挙げてあります。
+</p>
+<pre class="code mt-10" data-file-path="package.json">
+<code class="json">"pnpm": &#123;
+    "onlyBuiltDependencies": [
+        "@parcel/watcher",
+        "esbuild",
+        "sharp"
+    ]
+&#125;</code></pre>
+<p class="mt-10">
+    <a href="/image/">画像の書き出し</a>は<span class="em">sharp</span>に依存するので、ここを削ると変換が動きません。
+</p>
 </section>
 
 <section class="t-section">
@@ -50,10 +118,12 @@ yarn prod</code></pre>
 <p>ファイル構成は以下のようになっています。</p>
 <pre class="code mt-20">
 <code class="text">.env - 環境変数ファイル
-.eslintrc.cjs - eslint設定ファイル
+eslint.config.mjs - eslint設定ファイル（Flat Config）
 .stylelintrc.json - stylelint設定ファイル
-astro.config.mjs - astro設定ファイル
+astro.config.mjs - astro設定ファイル（画像の変換・テーマの書き出しもここ）
+pnpm-lock.yaml - 依存のバージョンを固定するファイル
 dist/ - build時に生成される
+themes/ - build時に生成されるWordPressテーマ用のPHP
 public/ - ルートに配置したいファイル置き場（ビルド時にそのままコピーされる）
 src/
   └ assets/
@@ -70,12 +140,16 @@ src/
     └ js/
       └ forms/ - フォームに関するJSファイル
       └ models/ - 開発時に配置するJSファイル
-      └ transitions/ - 画面遷移用のJSファイル
+      └ transitions/ - 初回アクセス時のイントロ演出
       └ utilities/ - 標準ライブラリ（サイトでよく使うコードをまとめています）
       └ app.js
   └ components/
   └ layouts/
-  └ pages/</code></pre>
+  └ pages/
+    └ -parts/ - コンポーネントを単体で描画するビルド専用ルート</code></pre>
+<p class="mt-20">
+    <span class="em">themes/</span>の書き出しについては<a href="/theme/">Theme Export</a>を参照してください。
+</p>
 </section>
 
 

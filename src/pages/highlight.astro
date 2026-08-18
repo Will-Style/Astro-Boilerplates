@@ -1,0 +1,82 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Highlight">
+<h1 class="t-page__title">Highlight</h1>
+
+<p class="mt-40">
+    コードブロックのシンタックスハイライトです。<span class="em">highlight.js</span>を使いますが、<strong>既定では読み込みません</strong>。<br>
+    コードを載せる案件だけ有効にしてください。
+</p>
+
+<section class="t-section">
+    <h3 class="t-section__heading">有効にする</h3>
+    <p>
+        <span class="em">utilities/index.js</span>のコメントアウトを2箇所（importとexport）外します。
+    </p>
+<pre class="code language-JavaScript" data-file-path="src/assets/js/utilities/index.js"><code class="JavaScript">import Highlight from './Highlight';
+
+export &#123;
+    Highlight,
+&#125;;</code></pre>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Source</h3>
+    <p>
+        <span class="em">[data-highlight]</span>の中の<span class="em">&lt;code&gt;</span>が対象です。言語は<span class="em">class</span>で指定します。
+    </p>
+<pre class="code language-HTML"><code class="HTML">&lt;pre data-highlight&gt;&lt;code class=&quot;language-javascript&quot;&gt;
+const foo = 'bar';
+&lt;/code&gt;&lt;/pre&gt;</code></pre>
+    <p class="mt-20">
+        配色は<span class="em">foundation/_highlight.scss</span>が読み込むテーマ側が持ちます。<span class="em">highlight.js/styles/</span>の他のファイルに差し替え可能です。
+    </p>
+<pre class="code language-SCSS" data-file-path="src/assets/scss/foundation/_highlight.scss"><code class="SCSS">@use 'highlight.js/styles/atom-one-dark.css';</code></pre>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">なぜ既定で読み込まないか</h3>
+    <p>
+        <span class="em">utilities/index.js</span>は静的importなので、そこに並んでいるモジュールはコードを一切載せないページでも<span class="em">main.js</span>に含まれます。<br>
+        全言語版の<span class="em">highlight.js</span>は単体で1MB近くあり、その分がトップページにも乗っていました。
+    </p>
+
+    <table class="t-table mt-30">
+        <thead>
+            <tr>
+                <th>状態</th>
+                <th>main.js</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>全言語版（<span class="em">highlight.js</span>）を常時読み込み</td>
+                <td><span class="em">1,225,040 B</span></td>
+            </tr>
+            <tr>
+                <td>主要言語版（<span class="em">highlight.js/lib/common</span>）へ変更</td>
+                <td><span class="em">411,198 B</span></td>
+            </tr>
+            <tr>
+                <td><span class="em">index.js</span>からも外して再ビルド</td>
+                <td><span class="em">245,438 B</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="mt-20">
+        もとの2割まで下がりました。有効にした状態でも読み込まれるのは主要言語版です。<br>
+        対応していない言語を使う場合は<span class="em">Highlight.js</span>側で<span class="em">registerLanguage()</span>を足してください。<br>
+        <small class="t-note">※対応言語は<a href="https://github.com/highlightjs/highlight.js/blob/main/SUPPORTED_LANGUAGES.md" target="_blank">SUPPORTED_LANGUAGES.md</a>を参照してください。</small>
+    </p>
+
+    <div class="t-alert">
+        <span class="t-alert__title">distはビルドし直してからコミットしてください</span>
+        <p>
+            <span class="em">dist/</span>をGit管理下に置いている場合、srcだけ直してコミットすると古いバンドルが残ります。実際に、コミット済みの<span class="em">dist/assets/js/main.js</span>が主要言語版を抱えたままの411KBになっていた例があります。
+        </p>
+    </div>
+</section>
+
+</Layout>

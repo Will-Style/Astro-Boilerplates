@@ -1,0 +1,1 @@
+import{g as r,S as i}from"../Doc-NotSide.DA6yiMTT.js";import"./_commonjsHelpers.Cpj98o6Y.js";import"./overlayscrollbars.DHIIrIQ1.js";r.registerPlugin(i);class n{triggers=[];constructor(){this.run(),this.intro_animation()}run(){}intro_animation(){}}export{n as default};

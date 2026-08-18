@@ -8,6 +8,13 @@ import Layout from '/src/layouts/Doc.astro';
 <p class="mt-20">
     <a href="https://github.com/Will-Style/WordPress-Theme-From-Astro" target="_blank" class="c-button c-button--fill"><span>WP Theme</span></a>
 </p>
+
+<div class="t-alert">
+    <span class="t-alert__title">共通パーツとページ本体はビルドが書き出します</span>
+    <p>
+        Astro側のコンポーネントとページは、ビルド時に<span class="em">themes/</span>へPHPとして書き出されます。手作業での切り出しは不要です。詳しくは<a href="/theme/">Theme Export</a>を参照してください。
+    </p>
+</div>
 <section class="t-section">
     <h3 class="t-section__heading">WPの設定について</h3>
     <p>
@@ -40,7 +47,7 @@ import Layout from '/src/layouts/Doc.astro';
     /config/deny-list-blocks.js # ブロックエディタで非表示にしたいブロックを記載
     /config/feed-request.php # カスタム投稿タイプをFeedに含めるための記述
     /config/get-terms-list.php # カテゴリーリストを呼び出すための関数を記述
-    /config/namespace.php # Barba用のnamespaceの記述
+    /config/namespace.php # ページ判別用のnamespaceの記述
     /config/new_wp-embed-template.css # WPのリンクを埋め込んだ際のCSSを記述（見た目をカスタマイズしています）
     /config/pagenavi.php # wp_pagenaviの拡張
     /config/post-types.php # カスタム投稿タイプの記述

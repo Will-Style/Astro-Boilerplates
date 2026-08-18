@@ -1,7 +1,6 @@
-import barba from "@barba/core";
 import Validates from "/src/assets/js/forms/Validates";
 import Methods from "/src/assets/js/forms/Methods";
-import { createApp,ref } from "https://unpkg.com/vue@3/dist/vue.esm-browser.prod.js";
+import { createApp,ref } from "vue/dist/vue.esm-browser.prod.js";
 
 export default class {
     // フォームのIDを指定
@@ -27,7 +26,7 @@ export default class {
                         email: null,
                         message: null,
                         items: null,
-                        file02: null,
+                        privacy_agree: null,
                     });
 
                     const methods = Methods.setup();
@@ -36,6 +35,8 @@ export default class {
                     const isConfirm = ref(false);
                     
                     const data = ref({});
+
+                    const year = ref((new Date().getFullYear() - 20));
 
                     // 確認画面表示処理
                     const confirm = (e) => {
@@ -208,39 +209,54 @@ export default class {
                             return false;
                         }
                         prosessing.value = true;
-                        await methods.validate_upload(ev,(res) => {
-                            
-                            files.value[name] = res;
+                        try {
+                            await methods.validate_upload(ev,(res) => {
+
+                                files.value[name] = res;
+
+                                if(errors.value[name] !== undefined){
+                                    errors.value[name] = false;
+                                }
+                            });
+                        } finally {
+                            // 失敗時もフラグを解除して操作不能にならないようにする
                             prosessing.value = false;
-                            
-                            if(errors.value[name] !== undefined){
-                                errors.value[name] = false;
-                            }
-                        });
-                        isValidates();
+                            isValidates();
+                        }
                     };
 
                      // ファイル削除処理
-                     const unlinkFile = (url,name) => {
+                     const unlinkFile = async (url,name) => {
                         if(prosessing.value){
                             return false;
                         }
                         prosessing.value = true;
-                        methods.unlink_file(url,() => {
-                            files.value[name] =  {
-                                url:"",
-                                name:""
-                            };
+                        try {
+                            await methods.unlink_file(url,() => {
+                                files.value[name] =  {
+                                    url:"",
+                                    name:""
+                                };
+
+                                if(errors.value[name] !== undefined){
+                                    errors.value[name] = true;
+                                }
+                            });
+                        } finally {
+                            // 失敗時もフラグを解除して操作不能にならないようにする
                             prosessing.value = false;
-                            
-                            if(errors.value[name] !== undefined){
-                                errors.value[name] = true;
-                            }
-                        });
-                        isValidates();
+                            isValidates();
+                        }
                     };
 
 
+                    const params = new URLSearchParams(window.location.search);
+                    const type = ref();
+                    if(window.location.search){
+                        type.value = params.get('type');
+                        errors.value.contact_type = false;
+                        isValidates();
+                    }
 
                     return {
                         verified,
@@ -270,6 +286,8 @@ export default class {
                         files,
                         onUpload,
                         unlinkFile,
+                        type,
+                        year
                     };
                 }
             });

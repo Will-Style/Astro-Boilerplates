@@ -93,7 +93,33 @@ const errors = ref(&#123;
 &lt;/div&gt;
 &lt;div class=&quot;form__invalid&quot; v-if=&quot;errors.contact_type&quot;&gt;お問い合わせの種類を選択してください。&lt;/div&gt;</code></pre>
 
-<p>※example.jsにはより詳細なフォームの場合（ファイルアップロードなど）の仕様が記載されています。</p>
+<p>※example.jsにはより詳細なフォームの場合の仕様が記載されています。</p>
+
+<h3 class="t-section__title">ファイルアップロード</h3>
+<p>
+    上限は<span class="em">maxsize</span>属性で指定します。<span class="em">1024*1024*10</span>のような式で書けます（数値と演算子だけを通す検証があります）。<br>
+    属性を書かなかった場合の既定値は<span class="em">10MB</span>です。
+</p>
+<pre class="code"><code>&lt;input type=&quot;file&quot; name=&quot;file&quot; maxsize=&quot;1024*1024*10&quot;
+    accept=&quot;image/*,application/pdf,application/zip&quot;&gt;</code></pre>
+<p class="mt-20">
+    アップロードと削除は<span class="em">forms/Methods.js</span>の<span class="em">onUpload</span> / <span class="em">unlinkFile</span>が受け持ちます。
+</p>
+<ul class="list-disc mt-10">
+    <li>通信の成否は<span class="em">Response.ok</span>で判定します。<span class="em">status</span>は<span class="em">200</span>や<span class="em">500</span>といった数値なので、<span class="em">!r.status</span>ではエラー応答を拾えません。</li>
+    <li>処理中に当てる<span class="em">pointerEvents: "none"</span>の後始末は<span class="em">finally</span>に集約しています。早期returnのたびに書くと書き漏れたパスでインラインスタイルが残り、ファイル選択そのものがクリックできなくなります。</li>
+    <li>同様に<span class="em">prosessing</span>フラグの解除と<span class="em">isValidates()</span>も<span class="em">finally</span>で行います。失敗時に立ちっぱなしになると、以降のアップロードが一切受け付けられません。</li>
+    <li>ファイル選択ダイアログをキャンセルした場合は何もせず抜けます。</li>
+    <li>アップロード失敗・削除失敗のそれぞれに、やり直しを促すメッセージを出します。</li>
+</ul>
+
+<div class="t-alert">
+    <span class="t-alert__title">独自にアップロード処理を書くときは</span>
+    <p>
+        後始末を<span class="em">finally</span>に置いてください。一度失敗すると復帰できなくなる不具合は、この書き漏れが原因でした。
+    </p>
+</div>
+
 <h3 class="t-section__title">確認画面</h3>
 <p>バリデーションにてすべてのエラーが無くなると送信ボタンを押すことができるようになります。<br>
 confirm関数にて表示処理をしています。（isComfirmにtrueを入れるだけ。）</p>

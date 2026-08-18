@@ -1,5 +1,5 @@
 
-import { defineComponent } from "https://unpkg.com/vue@3/dist/vue.esm-browser.prod.js";
+import { defineComponent } from "vue/dist/vue.esm-browser.prod.js";
 
 export default defineComponent({
     setup() {
@@ -22,13 +22,20 @@ export default defineComponent({
             return [...Array(31)].map((_, i) => i + 1);
         };
 
-        const validate_upload = async (ev,cb,index) => {
+        const validate_upload = async (ev,callback) => {
+            const input = ev.target;
             try {
-                const file = ev.target.files[0];
-                let accepts = ev.target.getAttribute("accept");
-                let maxsize = ev.target.getAttribute("maxsize");
+                input.style.pointerEvents = "none";
+                input.style.cursor = "wait";
+                const file = input.files && input.files[0];
+                // ファイル選択がキャンセルされた場合は何もしない
+                if(!file){
+                    return false;
+                }
+                let accepts = input.getAttribute("accept");
+                let maxsize = input.getAttribute("maxsize");
                 //check file type and size requirements
-                let calc = 5242880;
+                let calc = 10485760;
                 if(maxsize && maxsize.match(/[^0-9\+\-\*\/~\(\)\{\}\.]/g) == null){
                     calc = Function('return ('+maxsize+');')();
                 }
@@ -44,46 +51,75 @@ export default defineComponent({
                 }
                 if (!accepts.includes(file.type)) {
                     alert("ファイルタイプが正しくありません。");
-                    ev.target.value = "";
-                    return;
+                    return false;
                 }
                 if (file.size > calc){
                     alert(`ファイルサイズが大きすぎます。`);
-                    ev.target.value = "";
-                    return;
+                    return false;
                 }
-            
+
                 const fd = new FormData();
                 fd.append("img", file);
-            
 
-                let res = await fetch("/wp-json/ws/v1/upload-image", {
+                // const res = {
+                //     url:"aaa.com",
+                //     name:"aaa",
+                // }
+                // callback(res)
+                // return true;
+                const r = await fetch("/wp-json/ws/v1/upload-image", {
                     method: "post",
                     body: fd
-                })
-                .then(r => {
-                    if (!r.status) {
-                        throw Error(r.statusText);
-                    }
-                    ev.target.value = "";
-                    return r;
-                }) 
-                .then(r => r.json());
-            
-                if (res.status) {
-                    cb(res,index);
-                } else {
-                    alert(`Error uploading image: ${res.msg}`);
+                });
+                if (!r.ok) {
+                    throw Error(r.statusText || `HTTP ${r.status}`);
                 }
+                const res = await r.json();
+
+                if (res.status) {
+                    callback(res);
+                    return true;
+                }
+                alert(`ファイルのアップロードに失敗しました。${res.msg ? "\n" + res.msg : ""}`);
+                return false;
             } catch (e) {
                 console.log(e);
+                alert("ファイルのアップロードに失敗しました。\n通信環境をご確認のうえ、もう一度お試しください。");
+                return false;
+            } finally {
+                // 成功・失敗にかかわらず入力欄を必ず操作可能な状態へ戻す
+                input.value = "";
+                input.removeAttribute("style");
+            }
+        };
+
+        const unlink_file = async (url,callback) => {
+            try {
+                const fd = new FormData();
+                fd.append("url", url);
+
+                const r = await fetch("/wp-json/ws/v1/unlink-image", {
+                    method: "post",
+                    body: fd
+                });
+                if (!r.ok) {
+                    throw Error(r.statusText || `HTTP ${r.status}`);
+                }
+                await r.json();
+
+                callback();
+                return true;
+            } catch (e) {
+                console.log(e);
+                alert("ファイルの削除に失敗しました。\n通信環境をご確認のうえ、もう一度お試しください。");
+                return false;
             }
         };
 
         const scrollTo = (form) => {
 
             const rect = form.getBoundingClientRect();
-            const scrollTop = window.pageYOffset;
+            const scrollTop = window.scrollY;
             let top = rect.top + scrollTop;
             const header = document.querySelector('[data-header]');
             if(header){
@@ -102,6 +138,7 @@ export default defineComponent({
             month_array,
             date_array,
             validate_upload,
+            unlink_file,
             scrollTo
         };
     }

@@ -13,39 +13,27 @@ const { title } = Astro.props;
 	<head>
 		<meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="view-transition" content="same-origin">
 		<title>{title}</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;500&family=Noto+Sans+JP:wght@400;600&family=Onest:wght@400;600&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-        <script is:inline src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.5.1/build/highlight.min.js"></script>
         <script src="/src/assets/js/app.js"></script>
-        <script src="/src/assets/scss/style.scss" ></script>
         <script>
-            const highlightMain = () => {
-                document.querySelectorAll('pre code:not(.no-hljs)').forEach((el) => {
-                    hljs.highlightElement(el);
-                });
-            }
-            
-            document.addEventListener("DOMContentLoaded", ()=>{
-                
-                highlightMain()
-    
-                if(window.barba){
-                    window.barba.hooks.after((data) => {
-                        highlightMain()
-                    })
-                }
-            }, false);
-            
+            // ドキュメント内のコードブロックをハイライトする。
+            // 本体の utilities/Highlight.js は [data-highlight] 限定なので、
+            // ドキュメント側はページ全体の pre code を対象にする
+            import hljs from 'highlight.js/lib/common';
+
+            document.querySelectorAll('pre code:not(.no-hljs)').forEach((el) => {
+                hljs.highlightElement(el);
+            });
         </script>
 	</head>
-	<body data-barba="wrapper">
+	<body>
         <div style="--sidebar-width:0px">
-            <div data-barba="container">
-                <slot />
-            </div>
+            <slot />
         </div>
 	</body>
 </html>

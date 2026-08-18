@@ -1,0 +1,108 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Theme Export">
+<h1 class="t-page__title">Theme Export</h1>
+
+<p class="mt-40">
+    静的モックをWordPressテーマへ移植するときに毎回やる「共通パーツの切り出し」と「ページ本体の抜き出し」を、ビルドに任せます。<br>
+    WordPress固有の関数は書きません。Astroのタグを展開したHTMLを、<span class="em">src</span>と同じ階層のPHPファイルとして<span class="em">themes/</span>へ置くだけです。
+</p>
+
+<table class="t-table mt-30">
+    <thead>
+        <tr>
+            <th>ファイル</th>
+            <th>内容</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><span class="em">astro.config.mjs</span></td>
+            <td>書き出し処理（<span class="em">ExportTheme()</span>）</td>
+        </tr>
+        <tr>
+            <td><span class="em">src/pages/-parts/[...component].astro</span></td>
+            <td>コンポーネントを単体で描画するビルド専用ルート</td>
+        </tr>
+        <tr>
+            <td><span class="em">src/layouts/Layout.astro</span></td>
+            <td>ページ本体を囲む印</td>
+        </tr>
+    </tbody>
+</table>
+
+<section class="t-section">
+    <h3 class="t-section__heading">ページ本体 - 印で囲む</h3>
+    <p>
+        Layoutの<span class="em">&lt;slot /&gt;</span>をHTMLコメントで挟みます。<br>
+        ビルド後にこの区間を抜き出せば、ヘッダーもフッターも<span class="em">&lt;!DOCTYPE&gt;</span>も含まないページ本体だけが手に入ります。
+    </p>
+<pre class="code language-HTML" data-file-path="src/layouts/Layout.astro"><code class="HTML">&lt;div id=&quot;content&quot;&gt;
+    &lt;!--astro-page:start--&gt;
+    &lt;slot /&gt;
+    &lt;!--astro-page:end--&gt;
+&lt;/div&gt;</code></pre>
+
+    <div class="t-alert">
+        <span class="t-alert__title">印を消すとページ全体が書き出されます</span>
+        <p>
+            Layoutを差し替えるときは<span class="em">astro-page:start</span> / <span class="em">astro-page:end</span>を残してください。見つからない場合はビルドログに警告が出たうえで、ページ全体がそのまま書き出されます。
+        </p>
+    </div>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">コンポーネント - 単体で描画する</h3>
+    <p>
+        <span class="em">dist</span>にはページしか出力されないため、コンポーネントを1つずつ描画するビルド専用ルートを置いています。<br>
+        <span class="em">import.meta.glob</span>で拾うので、コンポーネントを追加すれば自動的に書き出し対象になります。
+    </p>
+<pre class="code language-JavaScript" data-file-path="src/pages/-parts/[...component].astro"><code class="JavaScript">const modules = import.meta.glob('/src/components/**/*.astro', &#123; eager: true &#125;);
+
+// params.component = 'Top/About' → themes/components/Top/About.php</code></pre>
+    <p class="mt-20">
+        この一時ルートは<span class="em">astro:build:done</span>の最後に<span class="em">dist</span>から削除するので、成果物には残りません。
+    </p>
+    <p class="mt-20">
+        propsが必須のコンポーネントは単体で描画できないため、除外リストに入れます。<span class="em">Picture.astro</span>がこれに当たります。
+    </p>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">出力</h3>
+    <p>
+        <span class="em">src</span>の階層をそのまま保ちます。<span class="em">dist</span>の<span class="em">blog/single/index.html</span>という形には引きずられません。
+    </p>
+<pre class="code"><code class="text">themes/
+├── components/   Astroのタグを展開した状態
+│   ├── Header.php / Footer.php / ListBlog.php
+│   └── Top/About.php
+└── pages/        Layoutを除いたページ本体だけ
+    ├── index.php
+    └── blog/single.php   ← src/pages/blog/single.astro と同じ位置</code></pre>
+    <p class="mt-20">
+        <span class="em">themes/pages/blog/index.php</span>の中身は<span class="em">&lt;main&gt;</span>で始まり<span class="em">&lt;/main&gt;</span>で終わります。<br>
+        インデントはLayoutの階層ぶん残していますが、<span class="em">&lt;pre&gt;</span>の中を壊すリスクを避けるためあえて詰めていません。
+    </p>
+
+    <div class="t-alert">
+        <span class="t-alert__title">themes/ は毎ビルドで丸ごと作り直されます</span>
+        <p>
+            手を入れるならコピーしてから編集してください。
+        </p>
+        <p>
+            また、WordPress本体が出力するHTML（ブロックエディタの本文など）はAstroのビルドを通らないので、同じ扱いをしたい場合は<a href="/wp/">テーマ側の実装</a>が別途必要になります。
+        </p>
+    </div>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">このドキュメントでは無効です</h3>
+    <p>
+        ドキュメントサイトはWordPressテーマとして書き出さないため、<span class="em">astro.config.mjs</span>の<span class="em">ExportTheme()</span>をコメントアウトしています。<br>
+        本体のAstro-Boilerplatesでは有効です。
+    </p>
+</section>
+
+</Layout>

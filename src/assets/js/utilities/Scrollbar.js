@@ -1,38 +1,31 @@
-import barba from "@barba/core";
 import UAParser from "ua-parser-js";
-import { 
-  OverlayScrollbars, 
-  ScrollbarsHidingPlugin, 
-  SizeObserverPlugin, 
-  ClickScrollPlugin 
-} from 'overlayscrollbars';
+import { OverlayScrollbars } from 'overlayscrollbars';
 
-OverlayScrollbars.plugin([ScrollbarsHidingPlugin,SizeObserverPlugin, ClickScrollPlugin]);
-
-import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 
+/**
+ * [data-scrollbars] を付けた要素に、OS 標準よりも細く出しっぱなしにならない
+ * 横スクロールバーを当てる。記事本文の <pre><code> のように、はみ出す幅を持つ
+ * ブロックを想定している。
+ *
+ * ページ全体（body）にも当てたい場合は constructor の run() を有効にする。
+ * ネイティブのスクロールを置き換えるので、Lenis や position: sticky との
+ * 相性を確認したうえで案件ごとに判断する。
+ */
 export default class {
-   
+
     constructor() {
-        // Barbaが有効な場合
+        // iOS のオーバーレイスクロールバーは差し替えず OS 標準のままにする
         const ua = UAParser();
-        const os = ua.os;
-        this.isIOS = false;
+        this.isIOS = ua.os.name == "iOS";
 
-        if (os.name == "iOS") {
-            this.isIOS = true;
-        }
-        
-        this.run(document);
-        this.sidebar(document);
-        this.codes(document);
-
+        this.scrollbar();
+        // this.run(document);
     }
     run(d) {
         try{
-            
-            window.bodyScrollbars = OverlayScrollbars(document.querySelector('body'), 
+
+            window.bodyScrollbars = OverlayScrollbars(d.querySelector('body'),
             {
                 showNativeOverlaidScrollbars: this.isIOS,
                 scrollbars:{
@@ -44,9 +37,11 @@ export default class {
                     body: null,
                 }
             },{
-                
+
                 updated(osInstance, onUpdatedArgs) {
-                    if(onUpdatedArgs.updateHints.sizeChanged 
+                    // 高さだけが変わった（中身の入れ替えではない）ときは
+                    // ScrollTrigger の計測がずれるので取り直す
+                    if(onUpdatedArgs.updateHints.sizeChanged
                         && !onUpdatedArgs.updateHints.contentMutation
                         && !onUpdatedArgs.updateHints.directionChanged
                         && !onUpdatedArgs.updateHints.heightIntrinsicChanged
@@ -55,7 +50,7 @@ export default class {
                         && !onUpdatedArgs.updateHints.overflowEdgeChanged
                         && !onUpdatedArgs.updateHints.overflowStyleChanged
                     ) {
-                        
+
                         ScrollTrigger.refresh();
                     }
                 }
@@ -66,41 +61,23 @@ export default class {
             console.log(e);
         }
     }
-    sidebar(){
+    scrollbar(){
 
-        window.sidebarScrollbars = OverlayScrollbars(document.querySelector('.t-sidebar-fixed'), 
-        {
-            showNativeOverlaidScrollbars: this.isIOS,
-            scrollbars:{
-                visibility: "hidden",
-            },
-            cancel: {
-                nativeScrollbarsOverlaid: true,
-                body: null,
+        const bars = document.querySelectorAll('[data-scrollbars]');
+        // ハイライト等でDOMが差し替わったあとの幅で初期化させる
+        setTimeout(() => {
+            if(bars.length > 0){
+                bars.forEach(bar => {
+                    OverlayScrollbars(bar,
+                    {
+                        showNativeOverlaidScrollbars: this.isIOS,
+                        overflow: {
+                            x: 'scroll',
+                        }
+                    });
+
+                });
             }
-        });
-    }
-    codes(){
-
-        const codes = document.querySelectorAll('pre.code ');
-
-        codes.forEach(code => {
-            OverlayScrollbars(code, 
-            {
-                showNativeOverlaidScrollbars: this.isIOS,
-                overflow: {
-                    y: 'scroll',
-                },
-                
-                scrollbars:{
-                    visibility: "hidden",
-                },
-                cancel: {
-                    nativeScrollbarsOverlaid: true,
-                    body: null,
-                }
-            });
-
-        });
+        }, 100);
     }
 }

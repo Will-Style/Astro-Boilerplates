@@ -1,0 +1,85 @@
+---
+import Layout from '/src/layouts/Doc.astro';
+---
+<Layout title="Drawer">
+<h1 class="t-page__title">Drawer</h1>
+
+<p class="mt-40">
+    グローバルメニュー（ドロワー）の開閉です。ネイティブの<span class="em">&lt;dialog&gt;</span>と<span class="em">showModal()</span>を使うため、フォーカストラップ・Esc・背景の<span class="em">inert</span>化・暗幕（<span class="em">::backdrop</span>）はブラウザに任せています。<br>
+    <span class="em">utilities/Drawer.js</span>が持つのは「いつ開く／閉じるか」とGSAPの出入りだけです。
+</p>
+
+<section class="t-section">
+    <h3 class="t-section__heading">Source</h3>
+
+    <table class="t-table mt-30">
+        <thead>
+            <tr>
+                <th>フック</th>
+                <th>内容</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><span class="em">[data-hamburger]</span></td>
+                <td>開閉ボタン</td>
+            </tr>
+            <tr>
+                <td><span class="em">#js-drawer</span></td>
+                <td>ドロワー本体（<span class="em">&lt;dialog&gt;</span>）</td>
+            </tr>
+            <tr>
+                <td><span class="em">[data-drawer-close]</span></td>
+                <td>閉じるボタン</td>
+            </tr>
+            <tr>
+                <td><span class="em">[data-drawer-container]</span></td>
+                <td>スクロール領域（閉じたときに先頭へ戻す）</td>
+            </tr>
+            <tr>
+                <td><span class="em">[data-drawer-items]</span></td>
+                <td>開閉時にGSAPでフェードさせる項目</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="mt-20">
+        閉じるときはoutアニメーションを最後まで再生してから<span class="em">dialog.close()</span>を呼びます。<br>
+        <span class="em">[open]</span>は閉じ切るまで付いたままなので、CSS側のout用フックとして<span class="em">is-closing</span>を別に付けています。
+    </p>
+</section>
+
+<section class="t-section">
+    <h3 class="t-section__heading">ハンバーガーのフォーカスリング</h3>
+    <p>
+        指やマウスで開いたときだけ、ハンバーガーにフォーカスリングが出ないようにしています。キーボードで辿ってきたときのリングは従来どおり出ます。
+    </p>
+
+    <h4 class="t-section__sub">なぜ出ていたか</h4>
+    <p>
+        <span class="em">showModal()</span>の時点で、ブラウザがdialog内の<span class="em">autofocus</span>要素へフォーカスを移します。<br>
+        この移動を受けて、環境によってはタップで開いただけでもハンバーガー側にリングが出ていました。押した本人には見えていて邪魔なだけなので、ポインタ操作のときだけ消します。
+    </p>
+
+    <h4 class="t-section__sub">判定</h4>
+    <ul class="list-disc mt-10">
+        <li>クリックの<span class="em">detail</span>が0ならキーボード（Enter / Space）由来と見なします。ポインタ由来なら<span class="em">&lt;html&gt;</span>に<span class="em">is-pointer-open</span>を付けます。</li>
+        <li>付けるのは<span class="em">showModal()</span>の<strong>前</strong>です。フォーカスは開いた時点で移るため、後から付けても間に合いません。</li>
+        <li><span class="em">keydown</span>が来た時点でクラスを外します（<span class="em">&#123; once: true &#125;</span>）。以降はTabで辿ったときのリングが通常どおり出ます。</li>
+        <li>外す関数は毎回同じものを渡しているので、開くたびに登録しても二重には積まれません。</li>
+    </ul>
+
+<pre class="code language-SCSS" data-file-path="src/assets/scss/component/_hamburger.scss"><code class="SCSS">// クラスがある間だけ消す
+.is-pointer-open .hamburger:focus &#123;
+    outline: none;
+&#125;</code></pre>
+
+    <div class="t-alert">
+        <span class="t-alert__title">マークアップを差し替えるときは</span>
+        <p>
+            CSS側はこの1行だけですが、<span class="em">is-pointer-open</span>を前提にしたセレクタが<span class="em">_hamburger.scss</span>にあることを覚えておいてください。
+        </p>
+    </div>
+</section>
+
+</Layout>

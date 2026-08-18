@@ -8,7 +8,7 @@ export default class {
     accordion_details = "[data-accordion-details]";
     accordion_summary = "[data-accordion-summary]";
     accordion_content = "[data-accordion-content]";
-    active_class = "is-active";
+    active_class = ":is-active";
 
     details = [];
     summary = [];
@@ -52,7 +52,7 @@ export default class {
                     details.forEach((detail, index) => {
                         const summary = detail.querySelector(this.accordion_summary);
                         const content = detail.querySelector(this.accordion_content);
-
+                        
                         if (detail.hasAttribute("open")) {
 
                             summary.classList.add(this.active_class);
