@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "command": "yarn dev",
+      "command": "pnpm dev",
       "name": "Will Style Dev server",
       "request": "launch",
       "type": "node-terminal"

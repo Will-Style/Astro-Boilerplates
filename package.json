@@ -1,5 +1,10 @@
 {
     "name": "astro-project",
+    "packageManager": "pnpm@10.33.4",
+    "engines": {
+        "node": ">=20",
+        "pnpm": ">=10"
+    },
     "scripts": {
         "style:lint": "stylelint \"src/**/*.scss\"",
         "es:lint": "eslint \"src/**/*.js\"",
