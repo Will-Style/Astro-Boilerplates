@@ -12,6 +12,9 @@ import { fileURLToPath } from 'url'
 
 const assets_path = "assets/"
 
+// GitHub Pagesのようにサブパスで配信するときだけ指定する（例: BASE_PATH=/repo-name）
+const base_path = (process.env.BASE_PATH ?? '').replace(/\/+$/, '')
+
 // envファイルのtrueやfalseをbooleanに変換する
 const envString2Boolean = () => ({
     configResolved: config => {
@@ -33,7 +36,7 @@ const envString2Boolean = () => ({
 
 export default defineConfig({
 
-    base:  "",
+    base: base_path,
     publicDir: 'public',
     // Astro 3以降はデフォルトtrue(HTMLの改行・空白を削除)なので無効化する
     compressHTML: false,
@@ -101,12 +104,41 @@ export default defineConfig({
         // ドキュメントサイトはWordPressテーマとして書き出さないため無効にしている
         // （本体のAstro-Boilerplatesでは有効）
         // ExportTheme(),
-        WpBlocksPreviewStyle()
+        WpBlocksPreviewStyle(),
+        PrefixBasePath()
         // image({
         //     cacheDir: "./.cache/image"
         // }),
     ]
 });
+
+// ページ内に直接書いた「/」始まりのリンクや画像に base を付ける
+// （Astroが付けるのは自身が出力するCSS/JSだけのため）
+function PrefixBasePath() {
+    return {
+        name: 'prefix-base-path',
+        hooks: {
+            'astro:build:done': async ({ dir }) => {
+                if (!base_path) {
+                    return
+                }
+                const distDir = fileURLToPath(dir)
+                const files = await fsp.readdir(distDir, { recursive: true })
+                for (const file of files.filter(name => name.endsWith('.html'))) {
+                    const target = path.join(distDir, file)
+                    const html = await fsp.readFile(target, 'utf8')
+                    // コード例の文字列を書き換えないよう、タグの中の属性だけを対象にする
+                    const replaced = html.replace(/<[a-z][^>]*>/gi, tag =>
+                        tag.replace(/(\s(?:href|src|action|poster|data-src)=")(\/(?!\/)[^"]*)/g, (match, attr, url) =>
+                            url === base_path || url.startsWith(`${base_path}/`) ? match : `${attr}${base_path}${url}`
+                        )
+                    )
+                    await fsp.writeFile(target, replaced)
+                }
+            }
+        }
+    }
+}
 
 const IMAGES_SRC = './src/assets/images'
 const IMAGES_DEST = `./public/${assets_path}images`

@@ -5,7 +5,7 @@ import Layout from '/src/layouts/Doc.astro';
 <h1 class="t-page__title">Share</h1>
 
 <p class="mt-40">
-    記事のシェア行に使うユーティリティです。<span class="em">utilities/Share.js</span>がTwitter / Facebookの共有ウィンドウと、URLのコピーを受け持ちます。
+    記事のシェア行に使うユーティリティです。<span class="em">utilities/Share.js</span>がTwitter / Facebookの共有ウィンドウと、URLのコピー（スマホではOS標準のシェアシート）を受け持ちます。
 </p>
 
 <section class="t-section">
@@ -38,6 +38,17 @@ import Layout from '/src/layouts/Doc.astro';
     <p class="mt-20">
         マークアップは<span class="em">blog/single.astro</span>と<span class="em">news/single.astro</span>のシェア行に入っています。
     </p>
+
+    <h4 class="t-section__sub">スマホではシェアシートが開く</h4>
+    <p>
+        タッチ端末では、同じボタンがコピーの代わりに<span class="em">navigator.share</span>（Web Share API）でOS標準のシェアシートを開きます。マークアップの変更は不要です。
+    </p>
+    <ul class="list-disc mt-10">
+        <li>ChromeやSafariはPCでもこのAPIを実装しているため、<span class="em">(hover: hover) and (pointer: fine)</span>に当てはまる端末は対象外にしています。PCでは従来どおりコピーします。</li>
+        <li>シェアシートが開く端末では、ボタンの<span class="em">aria-label</span>を「シェアする」に差し替えます。</li>
+        <li>シートを閉じただけのときは何もしません。それ以外の理由で失敗したときはコピーに切り替えます。</li>
+        <li><span class="em">navigator.share</span>もセキュアなコンテキスト（<span class="em">https://</span>と<span class="em">localhost</span>）でしか使えません。<span class="em">http://</span>ではスマホでもコピーになります。</li>
+    </ul>
 
     <h4 class="t-section__sub">書き込みは2段構え</h4>
     <p>

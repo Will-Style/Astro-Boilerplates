@@ -47,12 +47,15 @@ import Layout from '/src/layouts/Doc.astro';
     /config/deny-list-blocks.js # ブロックエディタで非表示にしたいブロックを記載
     /config/feed-request.php # カスタム投稿タイプをFeedに含めるための記述
     /config/get-terms-list.php # カテゴリーリストを呼び出すための関数を記述
+    /config/lazy-blocks.php # LazyBlocksのブロックを自動登録する記述
     /config/namespace.php # ページ判別用のnamespaceの記述
     /config/new_wp-embed-template.css # WPのリンクを埋め込んだ際のCSSを記述（見た目をカスタマイズしています）
     /config/pagenavi.php # wp_pagenaviの拡張
     /config/post-types.php # カスタム投稿タイプの記述
     /config/sendmail/sendmail.php # メールフォームの送信
-    /config/sendmail/sendmail-complete.php # 完了画面のリダイレクト設定</code></pre>
+    /config/sendmail/sendmail-complete.php # 完了画面のリダイレクト設定
+    /_lzb-export-blocks.json # LazyBlocksのブロック定義
+    /blocks/ # LazyBlocksの表示テンプレート</code></pre>
 
     <h3 class="t-section__title">トップページについて</h3>
     <ul class="list-disc mt-10">
@@ -90,6 +93,7 @@ import Layout from '/src/layouts/Doc.astro';
     <ul class="list-disc mt-10">
         <li>フロントのCSSはimport済み</li>
         <li>editor-style.cssにCSSを記述することでエディタ内での見た目の変更が可能。</li>
+        <li>LazyBlocksのブロックは /_lzb-export-blocks.json から自動で登録されるため、管理画面でのインポートは不要。見た目と変数は<a href="/blocks/">Blocks</a>を参照。</li>
         <li>LazyBlocksを導入しているためテーマでの作成の場合は /blocks/lazyblock-[name]/block.php ファイルの作成でカスタムブロックを作成可能。<br>
         <a href="https://olein-design.com/blog/wordpress-lazy-blocks" target="_blank">https://olein-design.com/blog/wordpress-lazy-blocks</a></li>
     </ul>

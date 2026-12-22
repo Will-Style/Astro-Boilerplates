@@ -170,4 +170,67 @@
 
     // // 最後リンクの矢印
     // --pagination-arrow-last: "keyboard_double_arrow_right";
+
+    /**
+    * 記事内ブロック（Lazy Blocks）
+    * 末尾が -sm の変数は sm 未満の画面幅で使われる。確認は /-examples/blocks/
+    */
+    // 定義リスト
+    // --blog-details-border-color: var(--color-border);
+    // --blog-details-dt-width: 30%;
+    // --blog-details-font-size: calc(15 / 16 * 1rem);
+    // 概要
+    // --blog-outline-bg: var(--color-bg-gray-light);
+    // --blog-outline-padding: clamp(20px, 3vw, 40px);
+    // --blog-outline-title-size: calc(16 / 16 * 1rem);
+    // --blog-outline-color: var(--color-gray-dark);
+    // --blog-outline-font-size: calc(13 / 16 * 1rem);
+    // 囲みボックス
+    // --blog-box-bg: var(--color-bg-gray-light);
+    // --blog-box-padding: 20px 24px;
+    // --blog-box-title-size: calc(18 / 16 * 1rem);
+    // コードハイライト
+    // --blog-highlight-title-size: calc(15 / 16 * 1rem);
+    // --blog-highlight-notice-color: var(--color-gray);
+    // 記事内スライダー
+    // --blog-slider-image-max-width: 800px;
+    // --blog-slider-arrow-color: var(--color-base);
+    // --blog-slider-progress-bg: var(--color-bg-gray);
+    // --blog-slider-progress-color: var(--color-gray-dark);
+    // 対談: 登壇者一覧
+    // --blog-talkmember-border-color: var(--color-border);
+    // --blog-talkmember-title-color: var(--color-gray);
+    // --blog-talkmember-avatar-radius: 50%;
+    // --blog-talkmember-avatar-size: 70px;
+    // --blog-talkmember-avatar-size-sm: 56px;
+    // --blog-talkmember-position-color: var(--color-gray);
+    // 対談: 発言
+    // --blog-talk-margin: clamp(30px, 5vw, 60px);
+    // --blog-talk-title-size: calc(18 / 16 * 1rem);
+    // --blog-talk-line-color: var(--color-gray);
+    // --blog-talk-gap: 15px;
+    // --blog-talk-avatar-width: 90px;
+    // --blog-talk-avatar-width-sm: 60px;
+    // --blog-talk-avatar-radius: 50%;
+    // --blog-talk-avatar-size: 50px;
+    // --blog-talk-avatar-size-sm: 48px;
+    // --blog-talk-name-color: var(--color-gray-dark);
+    // 吹き出し
+    // --blog-balloon-avatar-size: 60px;
+    // --blog-balloon-tail-size: 12px;
+    // --blog-balloon-bg: var(--color-bg-gray-light);
+    // --blog-balloon-color: var(--color-base);
+    // --blog-balloon-border-color: transparent;
+    // --blog-balloon-gap: 24px;
+    // --blog-balloon-margin: clamp(20px, 3vw, 30px);
+    // --blog-balloon-avatar-size-sm: 48px;
+    // --blog-balloon-gap-sm: 18px;
+    // --blog-balloon-avatar-radius: 50%;
+    // --blog-balloon-name-color: var(--color-gray-dark);
+    // --blog-balloon-name-size: calc(11 / 16 * 1rem);
+    // --blog-balloon-radius: 8px;
+    // --blog-balloon-padding: 16px 20px;
+    // --blog-balloon-reverse-bg: var(--blog-balloon-bg, var(--color-bg-gray-light));
+    // --blog-balloon-reverse-color: var(--blog-balloon-color, var(--color-base));
+    // --blog-balloon-reverse-border-color: var(--blog-balloon-border-color, transparent);
 }

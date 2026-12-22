@@ -60,6 +60,18 @@ pnpm lint
 pnpm preview
 ```
 
+## Deploy（GitHub Pages）
+
+`main` へ push すると `.github/workflows/deploy.yml` がビルドして公開します。
+初回だけ、リポジトリの Settings > Pages > Source を **GitHub Actions** にしてください。
+
+サブパス（`/リポジトリ名/`）は `BASE_PATH` で渡しています。ページ内のリンクは今までどおり
+`/theme/` のように書けば、ビルド時に補われます。手元で確認する場合は次のとおりです。
+
+```
+BASE_PATH=/repo-name pnpm build
+```
+
 ## Structure
 
 | パス | 内容 |
@@ -74,7 +86,7 @@ pnpm preview
 
 同期する際は、以下がドキュメント側だけの変更であることに注意してください。
 
-- `astro.config.mjs` — WordPress テーマの書き出し（`ExportTheme()`）は無効。
+- `astro.config.mjs` — `BASE_PATH` と `PrefixBasePath()` はドキュメント側だけの追加。WordPress テーマの書き出し（`ExportTheme()`）は無効。
   エントリ名はレイアウトごとに分けている（本体はレイアウトが1つなので `main.js` 固定）
 - `src/layouts/` — 本体の `Layout.astro` ではなくドキュメント用の 2 レイアウトを使う
 - `src/components/` — ドキュメント用（`DocLogo.astro` / `DocNav.astro`）。

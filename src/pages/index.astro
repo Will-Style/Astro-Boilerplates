@@ -6,6 +6,15 @@ import Layout from '/src/layouts/Doc.astro';
 <h1 class="t-page__title">はじめに</h1>
 
 <section class="t-section">
+<h3 class="t-section__heading">更新情報</h3>
+<ul class="list-disc">
+    <li>2026.12 - 記事内ブロックの変数化、吹き出しブロックの追加、対談の左右切り替え（<a href="/blocks/">Blocks</a>）</li>
+    <li>2026.12 - WordPressテーマでLazy Blocksのブロックを自動登録（<a href="/blocks/">Blocks</a>）</li>
+    <li>2026.08 - スマホのURLコピーボタンをWeb Share APIに対応（<a href="/share/">Share</a>）</li>
+</ul>
+</section>
+
+<section class="t-section">
 <h3 class="t-section__heading">ダウンロード</h3>
 <p class="mt-20">
     新たな開発環境をGitHubより入手できます。また、Referenceより使用方法を確認ください。
@@ -146,7 +155,8 @@ src/
   └ components/
   └ layouts/
   └ pages/
-    └ -parts/ - コンポーネントを単体で描画するビルド専用ルート</code></pre>
+    └ -parts/ - コンポーネントを単体で描画するビルド専用ルート
+    └ -examples/ - フォームと記事内ブロックの確認用ページ</code></pre>
 <p class="mt-20">
     <span class="em">themes/</span>の書き出しについては<a href="/theme/">Theme Export</a>を参照してください。
 </p>
