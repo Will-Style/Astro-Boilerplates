@@ -1,0 +1,211 @@
+---
+// 記事内ブロック（Lazy Blocks）の確認用ページ
+// 変数の一覧は _blog.scss の var(--blog-*, 既定値) から自動で拾うため、手での更新は不要
+import fs from 'node:fs';
+import Picture from '/src/components/Picture.astro';
+import Layout from '/src/layouts/Layout.astro';
+
+const scss = fs.readFileSync('./src/assets/scss/project/_blog.scss', 'utf8');
+
+const variables = new Map<string, string>();
+for (const match of scss.matchAll(/var\(\s*(--blog-[\w-]+)\s*,/g)) {
+    // 既定値に clamp() や var() が入れ子になるため、括弧の対応を数えて終端を探す
+    const start = match.index + match[0].length;
+    let end = start;
+    for (let depth = 1; depth > 0 && end < scss.length; end++) {
+        if (scss[end] === '(') depth++;
+        if (scss[end] === ')') depth--;
+    }
+    if (!variables.has(match[1])) {
+        variables.set(match[1], scss.slice(start, end - 1).replace(/\s+/g, ' ').trim());
+    }
+}
+const variablesOf = (block: string) =>
+    [...variables].filter(([name]) => name.startsWith(`--blog-${block}-`));
+
+const blocks = [
+    { id: 'balloon', title: '吹き出し' },
+    { id: 'talk', title: '対談: 発言' },
+    { id: 'talkmember', title: '対談: 登壇者一覧' },
+    { id: 'box', title: '囲みボックス' },
+    { id: 'outline', title: '概要' },
+    { id: 'details', title: '定義リスト' },
+    { id: 'highlight', title: 'コードハイライト' },
+    { id: 'slider', title: '記事内スライダー' },
+];
+
+const dummy = '/assets/images/dummy.jpg';
+const text = '本文が入ります。'.repeat(14);
+
+const balloons = [
+    { name: '山田', body: '短い発言です。' },
+    { name: '佐藤', body: '右側の発言です。', reverse: true },
+    { name: '山田', body: text },
+    { name: '佐藤', body: text, reverse: true },
+];
+---
+<Layout title="Blocks">
+    <main class="lower blog blog-single">
+        <div class="container">
+            <div class="blog__content">
+                <header class="blog__header">
+                    <h1 class="blog__title">記事内ブロック</h1>
+                </header>
+
+                {blocks.map(({ id, title }) => (
+                    <section id={id} class="pt-60">
+                        <h2>{title} <small><code>.blog__{id}</code></small></h2>
+
+                        <div class="blog__body">
+                            {id === 'balloon' && (
+                                <Fragment>
+                                    {balloons.map(({ name, body, reverse }) => (
+                                        <div class:list={['blog__balloon', { 'blog__balloon--reverse': reverse }]}>
+                                            <div class="blog__balloon__avatar">
+                                                <figure class="blog__balloon__figure">
+                                                    <Picture src={dummy} sizes="120px" class="blog__balloon__image" />
+                                                </figure>
+                                                <div class="blog__balloon__name">{name}</div>
+                                            </div>
+                                            <div class="blog__balloon__body">
+                                                <div class="lazyblock-inner-blocks">
+                                                    <p class="wp-block-paragraph">{body}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+
+                                    <h3>変数を上書きした例</h3>
+                                    <div style="--blog-balloon-bg: #fff; --blog-balloon-border-color: var(--color-primary); --blog-balloon-reverse-bg: var(--color-primary); --blog-balloon-reverse-color: #fff; --blog-balloon-avatar-size: 80px; --blog-balloon-avatar-radius: 12px; --blog-balloon-tail-size: 16px;">
+                                        {balloons.slice(0, 2).map(({ name, body, reverse }) => (
+                                            <div class:list={['blog__balloon', { 'blog__balloon--reverse': reverse }]}>
+                                                <div class="blog__balloon__avatar">
+                                                    <figure class="blog__balloon__figure">
+                                                        <Picture src={dummy} sizes="160px" class="blog__balloon__image" />
+                                                    </figure>
+                                                    <div class="blog__balloon__name">{name}</div>
+                                                </div>
+                                                <div class="blog__balloon__body">
+                                                    <div class="lazyblock-inner-blocks">
+                                                        <p class="wp-block-paragraph">{body}</p>
+                                                        <p class="wp-block-paragraph">2段落目が入ります。</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </Fragment>
+                            )}
+
+                            {id === 'talk' && (
+                                <div class="blog__talk">
+                                    <h2 class="blog__talk__title">対談の見出しが入ります</h2>
+                                    {[{ name: 'Yamada' }, { name: 'Sato', reverse: true }].map(({ name, reverse }) => (
+                                        <div class:list={['blog__talk__content', { 'blog__talk__content--reverse': reverse }]}>
+                                            <div class="blog__talk__avatar">
+                                                <figure class="blog__talk__avatar-figure">
+                                                    <Picture src={dummy} sizes="120px" class="blog__talk__avatar-image" />
+                                                </figure>
+                                            </div>
+                                            <div class="blog__talk__body">
+                                                <div class="blog__talk__avatar-name">{name}</div>
+                                                {text}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            {id === 'talkmember' && (
+                                <div class="blog__talkmember">
+                                    <h2 class="blog__talkmember__title">(Talk member)</h2>
+                                    <div class="blog__talkmember__wrapper">
+                                        <ul class="blog__talkmember__ul">
+                                            {['Yamada', 'Sato'].map(name => (
+                                                <li class="blog__talkmember__li">
+                                                    <figure class="blog__talkmember__figure">
+                                                        <Picture src={dummy} sizes="140px" class="blog__talkmember__image" />
+                                                    </figure>
+                                                    <div class="blog__talkmember__content">
+                                                        <div class="blog__talkmember__position">会社名<br />役職</div>
+                                                        <div class="blog__talkmember__name">{name}</div>
+                                                    </div>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
+                            )}
+
+                            {id === 'box' && (
+                                <div class="blog__box">
+                                    <h2 class="blog__box__title">囲みボックスのタイトル</h2>
+                                    <div class="blog__box__body">
+                                        <div class="lazyblock-inner-blocks">
+                                            <ul class="wp-block-list">
+                                                <li>リストが入ります</li>
+                                                <li>リストが入ります</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            {id === 'outline' && (
+                                <div class="blog__outline">
+                                    <h2 class="blog__outline__title">概要のタイトルが入ります</h2>
+                                    <div class="blog__outline__body">{text}</div>
+                                </div>
+                            )}
+
+                            {id === 'details' && (
+                                <dl class="blog__details">
+                                    {['項目名', '項目名'].map(label => (
+                                        <div class="blog__details__row">
+                                            <dt class="blog__details__dt">{label}</dt>
+                                            <dd class="blog__details__dd"><p>内容が入ります。</p></dd>
+                                        </div>
+                                    ))}
+                                </dl>
+                            )}
+
+                            {id === 'highlight' && (
+                                <div class="blog__highlight" data-highlight>
+                                    <h4 class="blog__highlight__title">タイトル</h4>
+                                    <pre><code class="language-javascript" data-scrollbars>{`const message = 'Hello';\nconsole.log(message);`}</code></pre>
+                                    <p class="blog__highlight__notice">※配色を付けるには utilities/index.js の Highlight を有効にします</p>
+                                </div>
+                            )}
+
+                            {id === 'slider' && (
+                                <div class="blog__slider" data-blog-slider>
+                                    <div class="splide" data-main-slider>
+                                        <div class="splide__track">
+                                            <div class="splide__list">
+                                                {[1, 2, 3].map(() => (
+                                                    <div class="splide__slide"><img src={dummy} alt="" /></div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                        <div class="blog__slider-progress">
+                                            <div class="blog__slider-progress-bar"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        <details class="mt-20">
+                            <summary>▼ 変数一覧（{variablesOf(id).length}）</summary>
+                            <ul>
+                                {variablesOf(id).map(([name, value]) => (
+                                    <li><code>{name}: {value};</code></li>
+                                ))}
+                            </ul>
+                        </details>
+                    </section>
+                ))}
+            </div>
+        </div>
+    </main>
+</Layout>

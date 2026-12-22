@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ja">
+	<head>
+		<meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="view-transition" content="same-origin">
+        
+        
+        
+		<title>Blocks</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/yakuhanjp@3.4.1/dist/css/yakuhanjp_s.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+        <script type="module" src="/assets/js/main.js"></script>
+	<link rel="stylesheet" href="/assets/css/style.css"></head>
+	<body>
+        <a class="visually-hidden-focusable skip-to-content" href="#content">本文までスキップする</a>
+        <div class="intro" data-intro>
+    <div class="intro__overlay-first" data-intro-overlay-first></div>
+    <div class="intro__overlay-second" data-intro-overlay-second></div>
+</div>
+        <div id="page">
+            <dialog id="js-drawer" data-drawer class="l-drawer" aria-label="メニュー">
+    <div class="l-drawer__scroller" data-drawer-container data-lenis-prevent>
+        <div class="l-drawer__wrapper">
+            
+            <div class="l-drawer__container">
+                <header class="l-drawer__header" data-drawer-items-fade>
+                    
+                    <div class="l-drawer__hamburger">
+                        <button class="hamburger" data-hamburger aria-haspopup="true" aria-expanded="false" autofocus>
+                            <span class="visually-hidden">メニューを開閉する</span>
+                            <div class="hamburger__container">
+                                <span class="hamburger__bar" aria-hidden="true"></span>
+                                <span class="hamburger__bar" aria-hidden="true"></span>
+                                <span class="hamburger__bar" aria-hidden="true"></span>
+                            </div>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="l-drawer__content">
+                    <h4 class="l-drawer__nav__title" data-drawer-items>Menu</h4>
+                    <div class="l-drawer__nav__wrapper">
+                        <nav class="l-drawer__nav">
+                            <ul class="l-drawer__nav__ul">
+                                <li class="l-drawer__nav__list">
+                                    <a href="/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                        <span class="l-drawer__nav__str" data-hover-animation-target>トップページ</span>
+                                    </a>
+                                </li>
+                                <li class="l-drawer__nav__list">
+                                    <a href="/about/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                        <span class="l-drawer__nav__str" data-hover-animation-target>ウィルスタイルについて</span>
+                                    </a>
+                                    <ul class="l-drawer__nav__child">
+                                        <li class="l-drawer__nav__list">
+                                            <a href="/about/#strength" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                                <span class="l-drawer__nav__str" data-hover-animation-target>私たちの強み</span>
+                                            </a>
+                                        </li>
+                                        <li class="l-drawer__nav__list">
+                                            <a href="/about/#processes" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                                <span class="l-drawer__nav__str" data-hover-animation-target>3つのプロセス</span>
+                                            </a>
+                                        </li>
+                                        <li class="l-drawer__nav__list">
+                                            <a href="/about/#data" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                                <span class="l-drawer__nav__str" data-hover-animation-target>データで見る</span>
+                                            </a>
+                                        </li>
+                                        <li class="l-drawer__nav__list">
+                                            <a href="/about/#client" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                                <span class="l-drawer__nav__str" data-hover-animation-target>取引実績企業・団体</span>
+                                            </a>
+                                        </li>
+                                        
+                                    </ul>
+                                </li>
+                            </ul>
+                        </nav>
+                        <nav class="l-drawer__nav">
+                            <ul class="l-drawer__nav__ul">
+                                <li class="l-drawer__nav__list">
+                                    <a href="/services/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                        <span class="l-drawer__nav__str" data-hover-animation-target>提供できること</span>
+                                    </a>
+                                    <ul class="l-drawer__nav__child">
+                                        <li class="l-drawer__nav__list">
+                                            <a href="/services/branding/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                                <span class="l-drawer__nav__str" data-hover-animation-target>ブランディング支援</span>
+                                            </a>
+                                        </li>
+                                        <li class="l-drawer__nav__list">
+                                            <a href="/services/business/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                                <span class="l-drawer__nav__str" data-hover-animation-target>ビジネスソリューション</span>
+                                            </a>
+                                        </li>
+                                        <li class="l-drawer__nav__list">
+                                            <a href="/services/recruitment/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                                <span class="l-drawer__nav__str" data-hover-animation-target>採用ソリューション</span>
+                                            </a>
+                                        </li>
+                                        <li class="l-drawer__nav__list">
+                                            <a href="/services/wsu/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                                <span class="l-drawer__nav__str" data-hover-animation-target>DX支援・UIデザイン</span>
+                                            </a>
+                                        </li>
+                                        <li class="l-drawer__nav__list">
+                                            <a href="/services/support/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                                <span class="l-drawer__nav__str" data-hover-animation-target>運用支援</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="l-drawer__nav__list">
+                                    <a href="/faq/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="" data-drawer-items>
+                                        <span class="l-drawer__nav__str" data-hover-animation-target>FAQ</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                        <nav class="l-drawer__nav">
+                            <ul class="l-drawer__nav__ul">
+                                <li class="l-drawer__nav__list">
+                                    <a href="/company/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                        <span class="l-drawer__nav__str" data-hover-animation-target>企業情報</span>
+                                    </a>
+                                    <ul class="l-drawer__nav__child">
+                                        <li class="l-drawer__nav__list">
+                                            <a href="/company/#identity" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                                <span class="l-drawer__nav__str" data-hover-animation-target>コーポレートアイデンティティ</span>
+                                            </a>
+                                        </li>
+                                        <li class="l-drawer__nav__list">
+                                            <a href="/company/#idea" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                                <span class="l-drawer__nav__str" data-hover-animation-target>アイディア</span>
+                                            </a>
+                                        </li>
+                                        <li class="l-drawer__nav__list">
+                                            <a href="/company/#overview" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                                <span class="l-drawer__nav__str" data-hover-animation-target>会社概要</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="l-drawer__nav__list">
+                                    <a href="/recruit/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                        <span class="l-drawer__nav__str" data-hover-animation-target>採用情報</span>
+                                    </a>
+                                    <ul class="l-drawer__nav__child">
+                                        <li class="l-drawer__nav__list">
+                                            <a href="/recruit/#message" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                                <span class="l-drawer__nav__str" data-hover-animation-target>メッセージ</span>
+                                            </a>
+                                        </li>
+                                        <li class="l-drawer__nav__list">
+                                            <a href="/recruit/#position" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                                <span class="l-drawer__nav__str" data-hover-animation-target>募集職種</span>
+                                            </a>
+                                        </li>
+                                        <li class="l-drawer__nav__list">
+                                            <a href="/entry/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                                <span class="l-drawer__nav__str" data-hover-animation-target>エントリーフォーム</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </nav>
+                        <nav class="l-drawer__nav">
+                            <ul class="l-drawer__nav__ul">
+                                <li class="l-drawer__nav__list">
+                                    <a href="/works/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                        <span class="l-drawer__nav__str" data-hover-animation-target>制作実績</span>
+                                    </a>
+                                </li>
+                                <li class="l-drawer__nav__list">
+                                    <a href="/cases/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                        <span class="l-drawer__nav__str" data-hover-animation-target>お客様事例</span>
+                                    </a>
+                                </li>
+                                <li class="l-drawer__nav__list">
+                                    <a href="/blog/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                        <span class="l-drawer__nav__str" data-hover-animation-target>ブログ</span>
+                                    </a>
+                                </li>
+                                <li class="l-drawer__nav__list">
+                                    <a href="/news/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                        <span class="l-drawer__nav__str" data-hover-animation-target>お知らせ</span>
+                                    </a>
+                                </li>
+                                <li class="l-drawer__nav__list">
+                                    <a href="/contact/" class="l-drawer__nav__link" data-drawer-items data-hover-animation data-drawer-close="">
+                                        <span class="l-drawer__nav__str" data-hover-animation-target>お問い合わせ</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="l-drawer__bottom" data-drawer-items-fade>
+                    <div class="l-drawer__links">
+                        <div class="l-drawer__links__items">
+                            <h4 class="l-drawer__links__label">Social</h4>
+                            <ul class="l-drawer__links__ul">
+                                <li class="l-drawer__links__li"><a href="https://x.com/willstyle_inc" target="_blank" class="link-underline"><span>X</span></a></li>
+                                <li class="l-drawer__links__li"><a href="https://www.instagram.com/willstyle_inc/" target="_blank" class="link-underline"><span>Instagram</span></a></li>
+                            </ul>
+                        </div>
+                    </div>                      
+                </div>
+            </div>
+
+        </div>
+    </div>
+</dialog>
+            <header role="banner" class="l-header" data-header>
+    <div class="l-header__wrapper">
+        <h1 class="l-header__logo">
+            <a href="/" class="l-header__logo__link">
+                <svg role="img" aria-label="will style" width="92" height="22" viewBox="0 0 92 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <title>will style</title>
+                    <path d="M54.832 4.15918H59.1104L61.916 11.2773L64.7686 4.15918H67.9424L60.9043 21.1221H57.7764L60.3984 14.6973L56.9482 6.56348H54.832V15.7607H51.8877V6.56348H49.8184V4.15918H51.8877V0H54.832V4.15918ZM90.2061 12.9883C91.0338 12.9884 91.6775 13.6352 91.6777 14.4668C91.6777 15.2987 91.034 15.9462 90.2061 15.9463C89.3781 15.9463 88.7344 15.2987 88.7344 14.4668C88.7346 13.6351 89.3782 12.9883 90.2061 12.9883ZM27.876 15.8076H24.8857V0.046875H27.876V15.8076ZM34.4541 15.8076H31.4639V0.046875H34.4541V15.8076ZM72.5879 15.8076H69.5977V0.046875H72.5879V15.8076ZM80.96 3.88281C84.226 3.88281 86.756 6.24001 86.71 9.79883C86.71 10.0761 86.71 10.5381 86.6641 10.8154H78.0156C78.1996 12.3405 79.4878 13.2654 81.1436 13.2656C82.2935 13.2656 82.9383 13.0344 83.4902 12.4336L85.6064 13.958C84.3184 15.3908 83.03 15.8076 80.96 15.8076C77.74 15.8076 75.0723 13.4038 75.0723 9.79883C75.0723 6.19381 77.74 3.88284 80.96 3.88281ZM4.50781 11.8789L6.62402 5.17676H9.24609L11.4082 12.0176L13.5244 5.17676H15.916L12.5576 15.8066H10.2578L7.95801 8.55078L5.6582 15.8066H3.31152L0 5.17676H2.3457L4.50781 11.8789ZM21.4355 15.8066H18.4922V5.17676H21.4355V15.8066ZM44.0215 4.11328C46.0915 4.11328 48.2537 5.08396 48.3457 7.62598H45.5859C45.5399 6.79423 44.7123 6.47085 44.0684 6.4707C43.3324 6.4707 42.6416 6.74815 42.6416 7.58008C42.6419 8.04202 43.1482 8.31909 43.792 8.50391L45.6318 8.96582C48.2078 9.6591 48.5303 11.4623 48.5303 12.248C48.5301 14.5588 46.2755 15.7139 43.9756 15.7139C41.8138 15.7137 39.5598 14.3738 39.5137 11.9707H42.2275C42.3197 12.8025 43.24 13.4495 44.2979 13.4033C45.1259 13.4033 45.7695 12.941 45.7695 12.2939C45.8155 11.6932 45.4021 11.4153 44.5742 11.2305L43.0557 10.8613C40.2041 10.0757 39.9278 8.73537 39.9277 7.44141C39.9277 5.639 41.8137 4.11348 44.0215 4.11328ZM81.0059 6.4248C79.4419 6.42487 78.2456 7.30297 78.0156 8.82812H83.8584C83.6284 7.30292 82.4779 6.4248 81.0059 6.4248ZM19.9639 0.046875C20.7917 0.046875 21.4353 0.693687 21.4355 1.52539C21.4355 2.35732 20.7919 3.00488 19.9639 3.00488C19.1359 3.00484 18.4922 2.3573 18.4922 1.52539C18.4924 0.693712 19.1361 0.0469141 19.9639 0.046875Z" fill="currentColor"></path>
+                </svg>                                                                                  
+            </a>
+        </h1>
+        <nav class="l-header__gnav">
+            <ul class="l-header__gnav__ul">
+                <li class="l-header__gnav__list">
+                    <a href="/about/" class="l-header__gnav__link" data-hover-animation>
+                        <span class="l-header__gnav__str" data-hover-animation-target>私たちについて</span>
+                    </a>
+                </li>
+                <li class="l-header__gnav__list">
+                    <a href="/services/" class="l-header__gnav__link" data-hover-animation>
+                        <span class="l-header__gnav__str" data-hover-animation-target>提供できること</span>
+                    </a>
+                </li>
+                
+                <li class="l-header__gnav__list">
+                    <a href="/faq/" class="l-header__gnav__link" data-hover-animation>
+                        <span class="l-header__gnav__str" data-hover-animation-target>FAQ</span>
+                    </a>
+                </li>
+                <li class="l-header__gnav__list">
+                    <a href="/company/" class="l-header__gnav__link" data-hover-animation>
+                        <span class="l-header__gnav__str" data-hover-animation-target>企業<span translate="no">情報</span></span>
+                    </a>
+                </li>
+                <li class="l-header__gnav__list">
+                    <a href="/recruit/" class="l-header__gnav__link" data-hover-animation>
+                        <span class="l-header__gnav__str" data-hover-animation-target>採用<span translate="no">情報</span></span>
+                    </a>
+                </li>
+                <li class="l-header__gnav__list">
+                    <a href="/blog/" class="l-header__gnav__link" data-hover-animation>
+                        <span class="l-header__gnav__str" data-hover-animation-target>ブログ</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <a href="/contact/" class="l-header__contact" data-hover-animation>
+            
+            <span class="l-header__contact__str" data-hover-animation-target>お問い合わせ</span>
+        </a>
+        <div class="l-header__hamburger">
+            <button class="hamburger" data-hamburger aria-haspopup="true" aria-expanded="false">
+                <span class="visually-hidden">メニューを開閉する</span>
+                <div class="hamburger__container">
+                    <span class="hamburger__bar" aria-hidden="true"></span>
+                    <span class="hamburger__bar" aria-hidden="true"></span>
+                    <span class="hamburger__bar" aria-hidden="true"></span>
+                </div>
+            </button>
+        </div>
+    </div>
+</header>
+            <div id="content">
+                <!--astro-page:start-->
+                
+    <main class="lower blog blog-single">
+        <div class="container">
+            <div class="blog__content">
+                <header class="blog__header">
+                    <h1 class="blog__title">記事内ブロック</h1>
+                </header>
+
+                <section id="balloon" class="pt-60">
+                        <h2>吹き出し <small><code>.blog__balloon</code></small></h2>
+
+                        <div class="blog__body">
+                            <div class="blog__balloon">
+                                            <div class="blog__balloon__avatar">
+                                                <figure class="blog__balloon__figure">
+                                                    <picture>
+        <source type="image/avif" srcset="/assets/images/dummy-480.avif 480w, /assets/images/dummy-768.avif 768w, /assets/images/dummy-1024.avif 1024w, /assets/images/dummy-1440.avif 1440w, /assets/images/dummy.avif 1920w" sizes="120px">
+        <source type="image/webp" srcset="/assets/images/dummy-480.webp 480w, /assets/images/dummy-768.webp 768w, /assets/images/dummy-1024.webp 1024w, /assets/images/dummy-1440.webp 1440w, /assets/images/dummy.webp 1920w" sizes="120px">
+        <img src="/assets/images/dummy.jpg" srcset="/assets/images/dummy-480.jpg 480w, /assets/images/dummy-768.jpg 768w, /assets/images/dummy-1024.jpg 1024w, /assets/images/dummy-1440.jpg 1440w, /assets/images/dummy.jpg 1920w" sizes="120px" width="1920" height="1200" alt class="blog__balloon__image" loading="lazy" decoding="async">
+    </picture>
+                                                </figure>
+                                                <div class="blog__balloon__name">山田</div>
+                                            </div>
+                                            <div class="blog__balloon__body">
+                                                <div class="lazyblock-inner-blocks">
+                                                    <p class="wp-block-paragraph">短い発言です。</p>
+                                                </div>
+                                            </div>
+                                        </div><div class="blog__balloon blog__balloon--reverse">
+                                            <div class="blog__balloon__avatar">
+                                                <figure class="blog__balloon__figure">
+                                                    <picture>
+        <source type="image/avif" srcset="/assets/images/dummy-480.avif 480w, /assets/images/dummy-768.avif 768w, /assets/images/dummy-1024.avif 1024w, /assets/images/dummy-1440.avif 1440w, /assets/images/dummy.avif 1920w" sizes="120px">
+        <source type="image/webp" srcset="/assets/images/dummy-480.webp 480w, /assets/images/dummy-768.webp 768w, /assets/images/dummy-1024.webp 1024w, /assets/images/dummy-1440.webp 1440w, /assets/images/dummy.webp 1920w" sizes="120px">
+        <img src="/assets/images/dummy.jpg" srcset="/assets/images/dummy-480.jpg 480w, /assets/images/dummy-768.jpg 768w, /assets/images/dummy-1024.jpg 1024w, /assets/images/dummy-1440.jpg 1440w, /assets/images/dummy.jpg 1920w" sizes="120px" width="1920" height="1200" alt class="blog__balloon__image" loading="lazy" decoding="async">
+    </picture>
+                                                </figure>
+                                                <div class="blog__balloon__name">佐藤</div>
+                                            </div>
+                                            <div class="blog__balloon__body">
+                                                <div class="lazyblock-inner-blocks">
+                                                    <p class="wp-block-paragraph">右側の発言です。</p>
+                                                </div>
+                                            </div>
+                                        </div><div class="blog__balloon">
+                                            <div class="blog__balloon__avatar">
+                                                <figure class="blog__balloon__figure">
+                                                    <picture>
+        <source type="image/avif" srcset="/assets/images/dummy-480.avif 480w, /assets/images/dummy-768.avif 768w, /assets/images/dummy-1024.avif 1024w, /assets/images/dummy-1440.avif 1440w, /assets/images/dummy.avif 1920w" sizes="120px">
+        <source type="image/webp" srcset="/assets/images/dummy-480.webp 480w, /assets/images/dummy-768.webp 768w, /assets/images/dummy-1024.webp 1024w, /assets/images/dummy-1440.webp 1440w, /assets/images/dummy.webp 1920w" sizes="120px">
+        <img src="/assets/images/dummy.jpg" srcset="/assets/images/dummy-480.jpg 480w, /assets/images/dummy-768.jpg 768w, /assets/images/dummy-1024.jpg 1024w, /assets/images/dummy-1440.jpg 1440w, /assets/images/dummy.jpg 1920w" sizes="120px" width="1920" height="1200" alt class="blog__balloon__image" loading="lazy" decoding="async">
+    </picture>
+                                                </figure>
+                                                <div class="blog__balloon__name">山田</div>
+                                            </div>
+                                            <div class="blog__balloon__body">
+                                                <div class="lazyblock-inner-blocks">
+                                                    <p class="wp-block-paragraph">本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。</p>
+                                                </div>
+                                            </div>
+                                        </div><div class="blog__balloon blog__balloon--reverse">
+                                            <div class="blog__balloon__avatar">
+                                                <figure class="blog__balloon__figure">
+                                                    <picture>
+        <source type="image/avif" srcset="/assets/images/dummy-480.avif 480w, /assets/images/dummy-768.avif 768w, /assets/images/dummy-1024.avif 1024w, /assets/images/dummy-1440.avif 1440w, /assets/images/dummy.avif 1920w" sizes="120px">
+        <source type="image/webp" srcset="/assets/images/dummy-480.webp 480w, /assets/images/dummy-768.webp 768w, /assets/images/dummy-1024.webp 1024w, /assets/images/dummy-1440.webp 1440w, /assets/images/dummy.webp 1920w" sizes="120px">
+        <img src="/assets/images/dummy.jpg" srcset="/assets/images/dummy-480.jpg 480w, /assets/images/dummy-768.jpg 768w, /assets/images/dummy-1024.jpg 1024w, /assets/images/dummy-1440.jpg 1440w, /assets/images/dummy.jpg 1920w" sizes="120px" width="1920" height="1200" alt class="blog__balloon__image" loading="lazy" decoding="async">
+    </picture>
+                                                </figure>
+                                                <div class="blog__balloon__name">佐藤</div>
+                                            </div>
+                                            <div class="blog__balloon__body">
+                                                <div class="lazyblock-inner-blocks">
+                                                    <p class="wp-block-paragraph">本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。</p>
+                                                </div>
+                                            </div>
+                                        </div><h3>変数を上書きした例</h3>
+                                    <div style="--blog-balloon-bg: #fff; --blog-balloon-border-color: var(--color-primary); --blog-balloon-reverse-bg: var(--color-primary); --blog-balloon-reverse-color: #fff; --blog-balloon-avatar-size: 80px; --blog-balloon-avatar-radius: 12px; --blog-balloon-tail-size: 16px;">
+                                        <div class="blog__balloon">
+                                                <div class="blog__balloon__avatar">
+                                                    <figure class="blog__balloon__figure">
+                                                        <picture>
+        <source type="image/avif" srcset="/assets/images/dummy-480.avif 480w, /assets/images/dummy-768.avif 768w, /assets/images/dummy-1024.avif 1024w, /assets/images/dummy-1440.avif 1440w, /assets/images/dummy.avif 1920w" sizes="160px">
+        <source type="image/webp" srcset="/assets/images/dummy-480.webp 480w, /assets/images/dummy-768.webp 768w, /assets/images/dummy-1024.webp 1024w, /assets/images/dummy-1440.webp 1440w, /assets/images/dummy.webp 1920w" sizes="160px">
+        <img src="/assets/images/dummy.jpg" srcset="/assets/images/dummy-480.jpg 480w, /assets/images/dummy-768.jpg 768w, /assets/images/dummy-1024.jpg 1024w, /assets/images/dummy-1440.jpg 1440w, /assets/images/dummy.jpg 1920w" sizes="160px" width="1920" height="1200" alt class="blog__balloon__image" loading="lazy" decoding="async">
+    </picture>
+                                                    </figure>
+                                                    <div class="blog__balloon__name">山田</div>
+                                                </div>
+                                                <div class="blog__balloon__body">
+                                                    <div class="lazyblock-inner-blocks">
+                                                        <p class="wp-block-paragraph">短い発言です。</p>
+                                                        <p class="wp-block-paragraph">2段落目が入ります。</p>
+                                                    </div>
+                                                </div>
+                                            </div><div class="blog__balloon blog__balloon--reverse">
+                                                <div class="blog__balloon__avatar">
+                                                    <figure class="blog__balloon__figure">
+                                                        <picture>
+        <source type="image/avif" srcset="/assets/images/dummy-480.avif 480w, /assets/images/dummy-768.avif 768w, /assets/images/dummy-1024.avif 1024w, /assets/images/dummy-1440.avif 1440w, /assets/images/dummy.avif 1920w" sizes="160px">
+        <source type="image/webp" srcset="/assets/images/dummy-480.webp 480w, /assets/images/dummy-768.webp 768w, /assets/images/dummy-1024.webp 1024w, /assets/images/dummy-1440.webp 1440w, /assets/images/dummy.webp 1920w" sizes="160px">
+        <img src="/assets/images/dummy.jpg" srcset="/assets/images/dummy-480.jpg 480w, /assets/images/dummy-768.jpg 768w, /assets/images/dummy-1024.jpg 1024w, /assets/images/dummy-1440.jpg 1440w, /assets/images/dummy.jpg 1920w" sizes="160px" width="1920" height="1200" alt class="blog__balloon__image" loading="lazy" decoding="async">
+    </picture>
+                                                    </figure>
+                                                    <div class="blog__balloon__name">佐藤</div>
+                                                </div>
+                                                <div class="blog__balloon__body">
+                                                    <div class="lazyblock-inner-blocks">
+                                                        <p class="wp-block-paragraph">右側の発言です。</p>
+                                                        <p class="wp-block-paragraph">2段落目が入ります。</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    </div>
+                                
+
+                            
+
+                            
+
+                            
+
+                            
+
+                            
+
+                            
+
+                            
+                        </div>
+
+                        <details class="mt-20">
+                            <summary>▼ 変数一覧（17）</summary>
+                            <ul>
+                                <li><code>--blog-balloon-avatar-size: 60px;</code></li><li><code>--blog-balloon-tail-size: 12px;</code></li><li><code>--blog-balloon-bg: var(--color-bg-gray-light);</code></li><li><code>--blog-balloon-color: var(--color-base);</code></li><li><code>--blog-balloon-border-color: transparent;</code></li><li><code>--blog-balloon-gap: 24px;</code></li><li><code>--blog-balloon-margin: clamp(20px, 3vw, 30px);</code></li><li><code>--blog-balloon-avatar-size-sm: 48px;</code></li><li><code>--blog-balloon-gap-sm: 18px;</code></li><li><code>--blog-balloon-avatar-radius: 50%;</code></li><li><code>--blog-balloon-name-color: var(--color-gray-dark);</code></li><li><code>--blog-balloon-name-size: calc(11 / 16 * 1rem);</code></li><li><code>--blog-balloon-radius: 8px;</code></li><li><code>--blog-balloon-padding: 16px 20px;</code></li><li><code>--blog-balloon-reverse-bg: var(--blog-balloon-bg, var(--color-bg-gray-light));</code></li><li><code>--blog-balloon-reverse-color: var(--blog-balloon-color, var(--color-base));</code></li><li><code>--blog-balloon-reverse-border-color: var(--blog-balloon-border-color, transparent);</code></li>
+                            </ul>
+                        </details>
+                    </section><section id="talk" class="pt-60">
+                        <h2>対談: 発言 <small><code>.blog__talk</code></small></h2>
+
+                        <div class="blog__body">
+                            
+
+                            <div class="blog__talk">
+                                    <h2 class="blog__talk__title">対談の見出しが入ります</h2>
+                                    <div class="blog__talk__content">
+                                            <div class="blog__talk__avatar">
+                                                <figure class="blog__talk__avatar-figure">
+                                                    <picture>
+        <source type="image/avif" srcset="/assets/images/dummy-480.avif 480w, /assets/images/dummy-768.avif 768w, /assets/images/dummy-1024.avif 1024w, /assets/images/dummy-1440.avif 1440w, /assets/images/dummy.avif 1920w" sizes="120px">
+        <source type="image/webp" srcset="/assets/images/dummy-480.webp 480w, /assets/images/dummy-768.webp 768w, /assets/images/dummy-1024.webp 1024w, /assets/images/dummy-1440.webp 1440w, /assets/images/dummy.webp 1920w" sizes="120px">
+        <img src="/assets/images/dummy.jpg" srcset="/assets/images/dummy-480.jpg 480w, /assets/images/dummy-768.jpg 768w, /assets/images/dummy-1024.jpg 1024w, /assets/images/dummy-1440.jpg 1440w, /assets/images/dummy.jpg 1920w" sizes="120px" width="1920" height="1200" alt class="blog__talk__avatar-image" loading="lazy" decoding="async">
+    </picture>
+                                                </figure>
+                                            </div>
+                                            <div class="blog__talk__body">
+                                                <div class="blog__talk__avatar-name">Yamada</div>
+                                                本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。
+                                            </div>
+                                        </div><div class="blog__talk__content blog__talk__content--reverse">
+                                            <div class="blog__talk__avatar">
+                                                <figure class="blog__talk__avatar-figure">
+                                                    <picture>
+        <source type="image/avif" srcset="/assets/images/dummy-480.avif 480w, /assets/images/dummy-768.avif 768w, /assets/images/dummy-1024.avif 1024w, /assets/images/dummy-1440.avif 1440w, /assets/images/dummy.avif 1920w" sizes="120px">
+        <source type="image/webp" srcset="/assets/images/dummy-480.webp 480w, /assets/images/dummy-768.webp 768w, /assets/images/dummy-1024.webp 1024w, /assets/images/dummy-1440.webp 1440w, /assets/images/dummy.webp 1920w" sizes="120px">
+        <img src="/assets/images/dummy.jpg" srcset="/assets/images/dummy-480.jpg 480w, /assets/images/dummy-768.jpg 768w, /assets/images/dummy-1024.jpg 1024w, /assets/images/dummy-1440.jpg 1440w, /assets/images/dummy.jpg 1920w" sizes="120px" width="1920" height="1200" alt class="blog__talk__avatar-image" loading="lazy" decoding="async">
+    </picture>
+                                                </figure>
+                                            </div>
+                                            <div class="blog__talk__body">
+                                                <div class="blog__talk__avatar-name">Sato</div>
+                                                本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。
+                                            </div>
+                                        </div>
+                                </div>
+
+                            
+
+                            
+
+                            
+
+                            
+
+                            
+
+                            
+                        </div>
+
+                        <details class="mt-20">
+                            <summary>▼ 変数一覧（10）</summary>
+                            <ul>
+                                <li><code>--blog-talk-margin: clamp(30px, 5vw, 60px);</code></li><li><code>--blog-talk-title-size: calc(18 / 16 * 1rem);</code></li><li><code>--blog-talk-line-color: var(--color-gray);</code></li><li><code>--blog-talk-gap: 15px;</code></li><li><code>--blog-talk-avatar-width: 90px;</code></li><li><code>--blog-talk-avatar-width-sm: 60px;</code></li><li><code>--blog-talk-avatar-radius: 50%;</code></li><li><code>--blog-talk-avatar-size: 50px;</code></li><li><code>--blog-talk-avatar-size-sm: 48px;</code></li><li><code>--blog-talk-name-color: var(--color-gray-dark);</code></li>
+                            </ul>
+                        </details>
+                    </section><section id="talkmember" class="pt-60">
+                        <h2>対談: 登壇者一覧 <small><code>.blog__talkmember</code></small></h2>
+
+                        <div class="blog__body">
+                            
+
+                            
+
+                            <div class="blog__talkmember">
+                                    <h2 class="blog__talkmember__title">(Talk member)</h2>
+                                    <div class="blog__talkmember__wrapper">
+                                        <ul class="blog__talkmember__ul">
+                                            <li class="blog__talkmember__li">
+                                                    <figure class="blog__talkmember__figure">
+                                                        <picture>
+        <source type="image/avif" srcset="/assets/images/dummy-480.avif 480w, /assets/images/dummy-768.avif 768w, /assets/images/dummy-1024.avif 1024w, /assets/images/dummy-1440.avif 1440w, /assets/images/dummy.avif 1920w" sizes="140px">
+        <source type="image/webp" srcset="/assets/images/dummy-480.webp 480w, /assets/images/dummy-768.webp 768w, /assets/images/dummy-1024.webp 1024w, /assets/images/dummy-1440.webp 1440w, /assets/images/dummy.webp 1920w" sizes="140px">
+        <img src="/assets/images/dummy.jpg" srcset="/assets/images/dummy-480.jpg 480w, /assets/images/dummy-768.jpg 768w, /assets/images/dummy-1024.jpg 1024w, /assets/images/dummy-1440.jpg 1440w, /assets/images/dummy.jpg 1920w" sizes="140px" width="1920" height="1200" alt class="blog__talkmember__image" loading="lazy" decoding="async">
+    </picture>
+                                                    </figure>
+                                                    <div class="blog__talkmember__content">
+                                                        <div class="blog__talkmember__position">会社名<br>役職</div>
+                                                        <div class="blog__talkmember__name">Yamada</div>
+                                                    </div>
+                                                </li><li class="blog__talkmember__li">
+                                                    <figure class="blog__talkmember__figure">
+                                                        <picture>
+        <source type="image/avif" srcset="/assets/images/dummy-480.avif 480w, /assets/images/dummy-768.avif 768w, /assets/images/dummy-1024.avif 1024w, /assets/images/dummy-1440.avif 1440w, /assets/images/dummy.avif 1920w" sizes="140px">
+        <source type="image/webp" srcset="/assets/images/dummy-480.webp 480w, /assets/images/dummy-768.webp 768w, /assets/images/dummy-1024.webp 1024w, /assets/images/dummy-1440.webp 1440w, /assets/images/dummy.webp 1920w" sizes="140px">
+        <img src="/assets/images/dummy.jpg" srcset="/assets/images/dummy-480.jpg 480w, /assets/images/dummy-768.jpg 768w, /assets/images/dummy-1024.jpg 1024w, /assets/images/dummy-1440.jpg 1440w, /assets/images/dummy.jpg 1920w" sizes="140px" width="1920" height="1200" alt class="blog__talkmember__image" loading="lazy" decoding="async">
+    </picture>
+                                                    </figure>
+                                                    <div class="blog__talkmember__content">
+                                                        <div class="blog__talkmember__position">会社名<br>役職</div>
+                                                        <div class="blog__talkmember__name">Sato</div>
+                                                    </div>
+                                                </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            
+
+                            
+
+                            
+
+                            
+
+                            
+                        </div>
+
+                        <details class="mt-20">
+                            <summary>▼ 変数一覧（6）</summary>
+                            <ul>
+                                <li><code>--blog-talkmember-border-color: var(--color-border);</code></li><li><code>--blog-talkmember-title-color: var(--color-gray);</code></li><li><code>--blog-talkmember-avatar-radius: 50%;</code></li><li><code>--blog-talkmember-avatar-size: 70px;</code></li><li><code>--blog-talkmember-avatar-size-sm: 56px;</code></li><li><code>--blog-talkmember-position-color: var(--color-gray);</code></li>
+                            </ul>
+                        </details>
+                    </section><section id="box" class="pt-60">
+                        <h2>囲みボックス <small><code>.blog__box</code></small></h2>
+
+                        <div class="blog__body">
+                            
+
+                            
+
+                            
+
+                            <div class="blog__box">
+                                    <h2 class="blog__box__title">囲みボックスのタイトル</h2>
+                                    <div class="blog__box__body">
+                                        <div class="lazyblock-inner-blocks">
+                                            <ul class="wp-block-list">
+                                                <li>リストが入ります</li>
+                                                <li>リストが入ります</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            
+
+                            
+
+                            
+
+                            
+                        </div>
+
+                        <details class="mt-20">
+                            <summary>▼ 変数一覧（3）</summary>
+                            <ul>
+                                <li><code>--blog-box-bg: var(--color-bg-gray-light);</code></li><li><code>--blog-box-padding: 20px 24px;</code></li><li><code>--blog-box-title-size: calc(18 / 16 * 1rem);</code></li>
+                            </ul>
+                        </details>
+                    </section><section id="outline" class="pt-60">
+                        <h2>概要 <small><code>.blog__outline</code></small></h2>
+
+                        <div class="blog__body">
+                            
+
+                            
+
+                            
+
+                            
+
+                            <div class="blog__outline">
+                                    <h2 class="blog__outline__title">概要のタイトルが入ります</h2>
+                                    <div class="blog__outline__body">本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。本文が入ります。</div>
+                                </div>
+
+                            
+
+                            
+
+                            
+                        </div>
+
+                        <details class="mt-20">
+                            <summary>▼ 変数一覧（5）</summary>
+                            <ul>
+                                <li><code>--blog-outline-bg: var(--color-bg-gray-light);</code></li><li><code>--blog-outline-padding: clamp(20px, 3vw, 40px);</code></li><li><code>--blog-outline-title-size: calc(16 / 16 * 1rem);</code></li><li><code>--blog-outline-color: var(--color-gray-dark);</code></li><li><code>--blog-outline-font-size: calc(13 / 16 * 1rem);</code></li>
+                            </ul>
+                        </details>
+                    </section><section id="details" class="pt-60">
+                        <h2>定義リスト <small><code>.blog__details</code></small></h2>
+
+                        <div class="blog__body">
+                            
+
+                            
+
+                            
+
+                            
+
+                            
+
+                            <dl class="blog__details">
+                                    <div class="blog__details__row">
+                                            <dt class="blog__details__dt">項目名</dt>
+                                            <dd class="blog__details__dd"><p>内容が入ります。</p></dd>
+                                        </div><div class="blog__details__row">
+                                            <dt class="blog__details__dt">項目名</dt>
+                                            <dd class="blog__details__dd"><p>内容が入ります。</p></dd>
+                                        </div>
+                                </dl>
+
+                            
+
+                            
+                        </div>
+
+                        <details class="mt-20">
+                            <summary>▼ 変数一覧（3）</summary>
+                            <ul>
+                                <li><code>--blog-details-border-color: var(--color-border);</code></li><li><code>--blog-details-dt-width: 30%;</code></li><li><code>--blog-details-font-size: calc(15 / 16 * 1rem);</code></li>
+                            </ul>
+                        </details>
+                    </section><section id="highlight" class="pt-60">
+                        <h2>コードハイライト <small><code>.blog__highlight</code></small></h2>
+
+                        <div class="blog__body">
+                            
+
+                            
+
+                            
+
+                            
+
+                            
+
+                            
+
+                            <div class="blog__highlight" data-highlight>
+                                    <h4 class="blog__highlight__title">タイトル</h4>
+                                    <pre><code class="language-javascript" data-scrollbars>const message = &#39;Hello&#39;;
+console.log(message);</code></pre>
+                                    <p class="blog__highlight__notice">※配色を付けるには utilities/index.js の Highlight を有効にします</p>
+                                </div>
+
+                            
+                        </div>
+
+                        <details class="mt-20">
+                            <summary>▼ 変数一覧（2）</summary>
+                            <ul>
+                                <li><code>--blog-highlight-title-size: calc(15 / 16 * 1rem);</code></li><li><code>--blog-highlight-notice-color: var(--color-gray);</code></li>
+                            </ul>
+                        </details>
+                    </section><section id="slider" class="pt-60">
+                        <h2>記事内スライダー <small><code>.blog__slider</code></small></h2>
+
+                        <div class="blog__body">
+                            
+
+                            
+
+                            
+
+                            
+
+                            
+
+                            
+
+                            
+
+                            <div class="blog__slider" data-blog-slider>
+                                    <div class="splide" data-main-slider>
+                                        <div class="splide__track">
+                                            <div class="splide__list">
+                                                <div class="splide__slide"><img src="/assets/images/dummy.jpg" alt=""></div><div class="splide__slide"><img src="/assets/images/dummy.jpg" alt=""></div><div class="splide__slide"><img src="/assets/images/dummy.jpg" alt=""></div>
+                                            </div>
+                                        </div>
+                                        <div class="blog__slider-progress">
+                                            <div class="blog__slider-progress-bar"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                        </div>
+
+                        <details class="mt-20">
+                            <summary>▼ 変数一覧（4）</summary>
+                            <ul>
+                                <li><code>--blog-slider-image-max-width: 800px;</code></li><li><code>--blog-slider-arrow-color: var(--color-base);</code></li><li><code>--blog-slider-progress-bg: var(--color-bg-gray);</code></li><li><code>--blog-slider-progress-color: var(--color-gray-dark);</code></li>
+                            </ul>
+                        </details>
+                    </section>
+            </div>
+        </div>
+    </main>
+
+                <!--astro-page:end-->
+            </div>
+            <footer class="l-footer">
+    <div class="l-footer__wrapper">
+        
+        <div class="l-footer__content">
+            
+        </div>
+    </div>
+</footer>
+        </div>
+	</body></html>

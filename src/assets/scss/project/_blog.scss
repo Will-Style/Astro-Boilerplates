@@ -4,6 +4,8 @@
 // __Boilerplates/component/_bp-blog.scss、WordPressブロックそのものは
 // __Boilerplates/component/_bp-wp-blocks.scss が持つ。
 // ここは案件ごとに作り替える前提の土台なので、必要なパーツだけ残して削って使う。
+// 記事内ブロックの色やサイズは --blog-* 変数で調整できる（一覧は global/_root.scss、
+// 見た目の確認は /-examples/blocks/）。
 .blog {
     &__content {
         max-width: 840px;
@@ -342,27 +344,29 @@
         }
         &__row {
             display: flex;
-            border-bottom: 1px solid var(--color-border);
+            border-bottom: 1px solid
+                var(--blog-details-border-color, var(--color-border));
             padding: 0.8rem 0;
             @include mq-up(md) {
                 padding: 1.2rem 0;
             }
             &:first-child {
-                border-top: 1px solid var(--color-border);
+                border-top: 1px solid
+                    var(--blog-details-border-color, var(--color-border));
             }
             &:not(:first-child) {
                 margin-top: 0.5rem;
             }
         }
         &__dt {
-            flex: 0 0 30%;
+            flex: 0 0 var(--blog-details-dt-width, 30%);
             font-weight: var(--font-bold);
-            font-size: calc(15 / 16 * 1rem);
+            font-size: var(--blog-details-font-size, calc(15 / 16 * 1rem));
             line-height: 1.4;
         }
         &__dd {
             font-weight: var(--font-normal);
-            font-size: calc(15 / 16 * 1rem);
+            font-size: var(--blog-details-font-size, calc(15 / 16 * 1rem));
             line-height: 1.4;
             :first-child {
                 margin-top: 0;
@@ -374,29 +378,29 @@
     }
 
     &__outline {
-        background-color: var(--color-bg-gray-light);
+        background-color: var(--blog-outline-bg, var(--color-bg-gray-light));
         margin-top: clamp(15px, 2vw, 24px);
-        padding: clamp(20px, 3vw, 40px);
+        padding: var(--blog-outline-padding, clamp(20px, 3vw, 40px));
 
         &__title {
-            font-size: calc(16 / 16 * 1rem);
+            font-size: var(--blog-outline-title-size, calc(16 / 16 * 1rem));
         }
 
         &__body {
-            color: var(--color-gray-dark);
-            font-size: calc(13 / 16 * 1rem);
+            color: var(--blog-outline-color, var(--color-gray-dark));
+            font-size: var(--blog-outline-font-size, calc(13 / 16 * 1rem));
             line-height: 170%;
             margin-top: clamp(10px, 2vw, 15px);
         }
     }
 
     &__box {
-        background-color: var(--color-bg-gray-light);
-        padding: 20px 24px;
+        background-color: var(--blog-box-bg, var(--color-bg-gray-light));
+        padding: var(--blog-box-padding, 20px 24px);
         margin-top: clamp(15px, 2vw, 24px);
         &__title {
             margin-top: 0 !important;
-            font-size: calc(18 / 16 * 1rem);
+            font-size: var(--blog-box-title-size, calc(18 / 16 * 1rem));
             line-height: 1.2;
         }
     }
@@ -405,11 +409,11 @@
     &__highlight {
         margin-top: clamp(15px, 2vw, 24px);
         &__title {
-            font-size: calc(15 / 16 * 1rem);
+            font-size: var(--blog-highlight-title-size, calc(15 / 16 * 1rem));
             margin-bottom: 0.5rem;
         }
         &__notice {
-            color: var(--color-gray);
+            color: var(--blog-highlight-notice-color, var(--color-gray));
             font-size: calc(12 / 16 * 1rem) !important;
             margin-top: 5px !important;
         }
@@ -517,7 +521,7 @@
             }
         }
         .splide__slide img {
-            max-width: 800px;
+            max-width: var(--blog-slider-image-max-width, 800px);
             max-height: 100%;
             height: 100%;
             object-fit: cover;
@@ -561,7 +565,7 @@
                 svg {
                     width: 13px;
                     height: 12px;
-                    fill: var(--color-base);
+                    fill: var(--blog-slider-arrow-color, var(--color-base));
                 }
             }
         }
@@ -581,7 +585,7 @@
         }
 
         &-progress {
-            background: var(--color-bg-gray);
+            background: var(--blog-slider-progress-bg, var(--color-bg-gray));
             border-radius: 4px;
             max-width: 100%;
             margin-top: 50px;
@@ -614,7 +618,10 @@
         }
 
         &-progress-bar {
-            background: var(--color-gray-dark);
+            background: var(
+                --blog-slider-progress-color,
+                var(--color-gray-dark)
+            );
             border-radius: 4px;
             height: 1px;
             transition:
@@ -627,8 +634,10 @@
 
     /* 対談記事用（登壇者一覧 / 発言） */
     &__talkmember {
-        border-top: 1px solid var(--color-border);
-        border-bottom: 1px solid var(--color-border);
+        border-top: 1px solid
+            var(--blog-talkmember-border-color, var(--color-border));
+        border-bottom: 1px solid
+            var(--blog-talkmember-border-color, var(--color-border));
         display: flex;
         flex-wrap: wrap;
         gap: 15px;
@@ -642,7 +651,7 @@
             font-weight: normal;
             margin-bottom: 1rem;
             margin-top: 0 !important;
-            color: var(--color-gray);
+            color: var(--blog-talkmember-title-color, var(--color-gray));
 
             @include mq-down(xl) {
                 flex: 0 0 100%;
@@ -695,18 +704,18 @@
         }
 
         &__figure {
-            border-radius: 50%;
-            flex: 0 0 70px;
+            border-radius: var(--blog-talkmember-avatar-radius, 50%);
+            flex: 0 0 var(--blog-talkmember-avatar-size, 70px);
             overflow: hidden;
             position: relative;
-            width: 70px;
-            height: 70px;
+            width: var(--blog-talkmember-avatar-size, 70px);
+            height: var(--blog-talkmember-avatar-size, 70px);
             aspect-ratio: 1 / 1;
 
             @include mq-down(sm) {
-                flex: 0 0 56px;
-                width: 56px;
-                height: 56px;
+                flex: 0 0 var(--blog-talkmember-avatar-size-sm, 56px);
+                width: var(--blog-talkmember-avatar-size-sm, 56px);
+                height: var(--blog-talkmember-avatar-size-sm, 56px);
             }
         }
 
@@ -722,18 +731,25 @@
 
         &__content {
             padding-top: 4px;
-            flex: 0 0 calc(100% - 90px - 15px);
-            width: calc(100% - 90px - 15px);
+            flex: 0 0
+                calc(100% - var(--blog-talkmember-avatar-size, 70px) - 35px);
+            width: calc(100% - var(--blog-talkmember-avatar-size, 70px) - 35px);
 
             @include mq-down(sm) {
                 padding: 0;
-                flex: 0 0 calc(100% - 56px - 15px);
-                width: calc(100% - 56px - 15px);
+                flex: 0 0
+                    calc(
+                        100% - var(--blog-talkmember-avatar-size-sm, 56px) -
+                            15px
+                    );
+                width: calc(
+                    100% - var(--blog-talkmember-avatar-size-sm, 56px) - 15px
+                );
             }
         }
 
         &__position {
-            color: var(--color-gray);
+            color: var(--blog-talkmember-position-color, var(--color-gray));
             font-size: calc(11 / 16 * 1rem);
             line-height: 1.3;
             margin-bottom: 3px;
@@ -746,10 +762,13 @@
     }
 
     &__talk {
-        margin: clamp(30px, 5vw, 60px) 0;
+        margin: var(--blog-talk-margin, clamp(30px, 5vw, 60px)) 0;
         &__title {
             border-bottom: 0 !important;
-            font-size: calc(18 / 16 * 1rem) !important;
+            font-size: var(
+                --blog-talk-title-size,
+                calc(18 / 16 * 1rem)
+            ) !important;
             font-weight: var(--font-bold);
             margin-top: 0 !important;
             margin-bottom: clamp(1.25rem, 0.568rem + 3.41vw, 3.125rem);
@@ -766,7 +785,10 @@
 
             &::before {
                 content: '';
-                background-color: var(--color-gray);
+                background-color: var(
+                    --blog-talk-line-color,
+                    var(--color-gray)
+                );
                 display: inline-block;
                 width: 120px;
                 height: 1px;
@@ -786,32 +808,37 @@
 
         &__content {
             display: flex;
-            gap: 15px;
+            gap: var(--blog-talk-gap, 15px);
             margin-bottom: clamp(1.875rem, 1.42rem + 2.27vw, 3.125rem);
+
+            // アイコンを右側に置く
+            &--reverse {
+                flex-direction: row-reverse;
+            }
         }
 
         &__avatar {
-            flex: 0 0 90px;
+            flex: 0 0 var(--blog-talk-avatar-width, 90px);
 
             @include mq-down(sm) {
-                flex: 0 0 60px;
-                width: 60px;
+                flex: 0 0 var(--blog-talk-avatar-width-sm, 60px);
+                width: var(--blog-talk-avatar-width-sm, 60px);
                 height: 60px;
             }
 
             &-figure {
-                border-radius: 50%;
-                flex: 0 0 50px;
+                border-radius: var(--blog-talk-avatar-radius, 50%);
+                flex: 0 0 var(--blog-talk-avatar-size, 50px);
                 overflow: hidden;
-                width: 50px;
-                height: 50px;
+                width: var(--blog-talk-avatar-size, 50px);
+                height: var(--blog-talk-avatar-size, 50px);
                 margin: 0 auto;
                 position: relative;
 
                 @include mq-down(sm) {
-                    flex: 0 0 48px;
-                    width: 48px;
-                    height: 48px;
+                    flex: 0 0 var(--blog-talk-avatar-size-sm, 48px);
+                    width: var(--blog-talk-avatar-size-sm, 48px);
+                    height: var(--blog-talk-avatar-size-sm, 48px);
                 }
             }
 
@@ -825,7 +852,7 @@
             }
 
             &-name {
-                color: var(--color-gray-dark);
+                color: var(--blog-talk-name-color, var(--color-gray-dark));
                 font-size: calc(12 / 16 * 1rem);
                 line-height: 130%;
                 padding: 6px 0;
@@ -840,6 +867,113 @@
 
             @include mq-down(sm) {
                 flex: calc(100% - 60px - 15px);
+            }
+        }
+    }
+
+    /* 吹き出し（アイコン + 発言）。--reverse でアイコンが右側になる */
+    &__balloon {
+        --_avatar-size: var(--blog-balloon-avatar-size, 60px);
+        --_tail-size: var(--blog-balloon-tail-size, 12px);
+        --_bg: var(--blog-balloon-bg, var(--color-bg-gray-light));
+        --_color: var(--blog-balloon-color, var(--color-base));
+        --_border-color: var(--blog-balloon-border-color, transparent);
+        display: flex;
+        align-items: flex-start;
+        gap: var(--blog-balloon-gap, 24px);
+        margin: var(--blog-balloon-margin, clamp(20px, 3vw, 30px)) 0;
+
+        @include mq-down(sm) {
+            --_avatar-size: var(--blog-balloon-avatar-size-sm, 48px);
+            gap: var(--blog-balloon-gap-sm, 18px);
+        }
+
+        &__avatar {
+            flex: 0 0 var(--_avatar-size);
+            width: var(--_avatar-size);
+        }
+
+        &__figure {
+            border-radius: var(--blog-balloon-avatar-radius, 50%);
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            margin: 0;
+            aspect-ratio: 1 / 1;
+        }
+
+        &__image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        &__name {
+            color: var(--blog-balloon-name-color, var(--color-gray-dark));
+            font-size: var(--blog-balloon-name-size, calc(11 / 16 * 1rem));
+            line-height: 1.3;
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        &__body {
+            background-color: var(--_bg);
+            border: 1px solid var(--_border-color);
+            border-radius: var(--blog-balloon-radius, 8px);
+            color: var(--_color);
+            // 短い発言は文字幅に合わせて縮み、長い発言は残り幅いっぱいまで広がる
+            flex: 0 1 auto;
+            min-width: 0;
+            padding: var(--blog-balloon-padding, 16px 20px);
+            position: relative;
+
+            // しっぽ。45度回した正方形の外側2辺だけに枠線を付け、アイコンの中央に合わせる
+            &::before {
+                content: '';
+                background-color: inherit;
+                border: solid var(--_border-color);
+                border-width: 0 0 1px 1px;
+                box-sizing: border-box;
+                position: absolute;
+                top: calc((var(--_avatar-size) - var(--_tail-size)) / 2 - 1px);
+                left: calc(var(--_tail-size) / -2 - 1px);
+                width: var(--_tail-size);
+                height: var(--_tail-size);
+                transform: rotate(45deg);
+            }
+
+            > :first-child,
+            .lazyblock-inner-blocks > :first-child {
+                margin-top: 0;
+            }
+            > :last-child,
+            .lazyblock-inner-blocks > :last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        &--reverse {
+            --_bg: var(
+                --blog-balloon-reverse-bg,
+                var(--blog-balloon-bg, var(--color-bg-gray-light))
+            );
+            --_color: var(
+                --blog-balloon-reverse-color,
+                var(--blog-balloon-color, var(--color-base))
+            );
+            --_border-color: var(
+                --blog-balloon-reverse-border-color,
+                var(--blog-balloon-border-color, transparent)
+            );
+            flex-direction: row-reverse;
+
+            .blog__balloon__body::before {
+                border-width: 1px 1px 0 0;
+                right: calc(var(--_tail-size) / -2 - 1px);
+                left: auto;
             }
         }
     }
