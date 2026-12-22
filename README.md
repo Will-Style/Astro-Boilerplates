@@ -62,8 +62,15 @@ pnpm preview
 
 ## Deploy（GitHub Pages）
 
-`main` へ push すると `.github/workflows/deploy.yml` がビルドして公開します。
-初回だけ、リポジトリの Settings > Pages > Source を **GitHub Actions** にしてください。
+[Astro-Boilerplates](https://github.com/Will-Style/Astro-Boilerplates) の `docs` ブランチへ push すると、
+`.github/workflows/deploy.yml` がビルドして https://will-style.github.io/Astro-Boilerplates/ に公開します。
+
+```
+git remote add github git@github.com:Will-Style/Astro-Boilerplates.git   # 初回のみ
+git push github main:docs
+```
+
+本体の `main` ブランチには push しないでください。
 
 サブパス（`/リポジトリ名/`）は `BASE_PATH` で渡しています。ページ内のリンクは今までどおり
 `/theme/` のように書けば、ビルド時に補われます。手元で確認する場合は次のとおりです。
