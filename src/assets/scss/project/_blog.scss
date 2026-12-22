@@ -814,9 +814,6 @@
             // アイコンを右側に置く
             &--reverse {
                 flex-direction: row-reverse;
-                .blog__talk__avatar-name {
-                    text-align: right;
-                }
             }
         }
 
